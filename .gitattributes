@@ -37,3 +37,4 @@ Assets/V29/Resources/NH29/*.hdr filter=lfs diff=lfs merge=lfs -text
 Assets/V29/Resources/NH29/*.jpg filter=lfs diff=lfs merge=lfs -text
 "Assets/Library30.asset" filter=lfs diff=lfs merge=lfs -text
 Assets/Library32.asset filter=lfs diff=lfs merge=lfs -text
+Assets/Library33*.asset filter=lfs diff=lfs merge=lfs -text

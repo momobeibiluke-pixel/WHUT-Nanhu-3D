@@ -1,0 +1,29 @@
+{
+  "base": [
+    5.989,
+    8262812.0,
+    1678.0,
+    8.44
+  ],
+  "A": [
+    5.185,
+    7909604.0,
+    1678.5,
+    7.427
+  ],
+  "Import33": [
+    "IMPORT33 NanhuBlender27 6 99886 => 71950",
+    "IMPORT33 NanhuWalk 6 99886 => 71950"
+  ],
+  "Walk33": [
+    "ROUTE33 side=0 finish=(-41.62, 6.03, 28.05) grounded=True",
+    "ROUTE33 side=1 finish=(41.62, 6.03, -28.05) grounded=True",
+    "V33 entered (0.00, 6.03, -21.98)",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.03, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.03, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.03, -32.00) closed=True"
+  ],
+  "Review33": [
+    "RESULT33 A 58"
+  ]
+}
