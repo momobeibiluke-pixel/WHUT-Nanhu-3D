@@ -24,7 +24,7 @@ public static class Walk33{
  last=Time.frameCount;
  var w=Object.FindFirstObjectByType<NanhuWalk>();
  if(!w)return;
- if(side<(File.ReadAllText("pass33").Trim()[0]>='C'?4:2)){Flank(w);return;} if(mode<0){Route(w);return;}
+ if(side<(File.ReadAllText("pass33").Trim()[0]=='D'?6:File.ReadAllText("pass33").Trim()[0]>='C'?4:2)){Flank(w);return;} if(mode<0){Route(w);return;}
  if(n==0){
  Directory.CreateDirectory("shots33");
  enter=leave=middle=false;
@@ -79,18 +79,18 @@ public static class Walk33{
  static int side,step;
  static void Flank(NanhuWalk w){
  string log="shots33/sides.csv";
- bool north=side>=2;int dir=side==0?1:-1;
+ bool reading=side>=4,north=side==2||side==3;int dir=side==0?1:-1;
  if(step==0){
  if(side==0)File.WriteAllText(log,"side,frame,x,y,z,grounded,blocked\n");
  Time.captureFramerate=60;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;
- w.motor.enabled=false;w.transform.position=north?w.hall.TransformPoint(side==2?-27:27,.065f,46):w.hall.TransformPoint(-dir*41.62f,6.065f,-dir*28);w.motor.enabled=true;
+ w.motor.enabled=false;w.transform.position=reading?w.hall.TransformPoint(side==4?-36.64f:36.64f,6.065f,13):north?w.hall.TransformPoint(side==2?-27:27,.065f,46):w.hall.TransformPoint(-dir*41.62f,6.065f,-dir*28);w.motor.enabled=true;
  }
  var flags=w.motor.Move(w.hall.TransformDirection(new Vector3(0,-.022f,step<6?0:.095f*dir)));
  var q=w.hall.InverseTransformPoint(w.transform.position);
  if(step%10==0)File.AppendAllText(log,System.FormattableString.Invariant($"{side},{step},{q.x:F3},{q.y:F3},{q.z:F3},{w.motor.isGrounded},{flags.HasFlag(CollisionFlags.Sides)}\n"));
- if(step++>=(north?165:595)){
+ if(step++>=(reading?278:north?165:595)){
  Debug.Log("ROUTE33 side="+side+" finish="+q+" grounded="+w.motor.isGrounded);
- if((north?(q.z>31.5f||q.z<29||Mathf.Abs(q.y)>.15f||Mathf.Abs(Mathf.Abs(q.x)-27)>.1f):(q.z*dir<27||Mathf.Abs(q.y-6)>.15f))||!w.motor.isGrounded){EditorApplication.Exit(5);return;}
+ if((reading?(q.z> -12.6f||q.z< -13.5f||Mathf.Abs(q.y-6)>.15f||Mathf.Abs(Mathf.Abs(q.x)-36.64f)>.1f):north?(q.z>31.5f||q.z<29||Mathf.Abs(q.y)>.15f||Mathf.Abs(Mathf.Abs(q.x)-27)>.1f):(q.z*dir<27||Mathf.Abs(q.y-6)>.15f))||!w.motor.isGrounded){EditorApplication.Exit(5);return;}
  step=0;side++;
  }
  }

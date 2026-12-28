@@ -16,7 +16,7 @@ for name in names[s].split():
   shutil.copyfile(src,d/(tag+'-'+name+'.jpg'))
 for name in ['sides','route','trip0','trip1','trip2']:
  rows=list(csv.DictReader((p/(name+'.csv')).open()))
- if name=='sides':assert len(rows)==(154 if s in "CD" else 120) and all(r['blocked']=='False' for r in rows[1:])
+ if name=='sides':assert len(rows)==(210 if s=='D' else 154 if s=='C' else 120) and all(r['blocked']=='False' for r in rows[1:])
  if name=='route':assert float(rows[-1]['z'])>-22
  if name.startswith('trip'):assert float(rows[-1]['z'])<-31 and float(rows[-1]['right'])==0
  shutil.copyfile(p/(name+'.csv'),d/(name+'.csv'))

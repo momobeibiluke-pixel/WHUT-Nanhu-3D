@@ -55,6 +55,18 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   foreach(var r in lib.parent.GetComponentsInChildren<MeshRenderer>()){
    if(!r.enabled||!r.sharedMaterial)continue;
    string g=r.transform.parent.name,k=r.sharedMaterial.name;
+   if(g=="09 Patterned baffles" || g=="6F Skylight" && r.name=="Diffuser" || g=="07 Shelves and ceiling lights" && r.name=="Light"){
+    var m=r.material;
+    bool skylight=g=="6F Skylight", cloth=r.name=="Fabric";
+    if(skylight||cloth){
+     m.color=skylight?new Color(.69f,.75f,.7f,.92f):new Color(.41f,.79f,.51f,.26f);
+     m.renderQueue=skylight?2970:2980;
+     if(m.HasProperty("_Glossiness"))m.SetFloat("_Glossiness",skylight?.35f:.1f);
+    }
+    m.EnableKeyword("_EMISSION");
+    m.SetColor("_EmissionColor",skylight?new Color(.19f,.24f,.207f):cloth?new Color(.07f,.2f,.095f):r.name=="Mint"?new Color(.135f,.24f,.155f):new Color(1.5f,1.38f,1.22f));
+   }
+   if(g=="07 Shelves and ceiling lights" && r.name=="Frame")r.sharedMaterial=Finish("414342",2);
    if(k=="Nanhu24SharedGlass"){
     if(g=="South portal")r.sharedMaterial=Glass(1);
     else if(g=="South doors"||g.StartsWith("Slide "))r.sharedMaterial=Glass(2);
