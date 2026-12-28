@@ -54,7 +54,7 @@ public class NanhuWalk:MonoBehaviour {
   if(Input.GetKeyDown(KeyCode.Escape)){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;if(!Application.isEditor)Application.Quit();}
   if(Input.GetKeyDown(KeyCode.H))help=!help;
   if(Input.GetKeyDown(KeyCode.F)){first=!first;skin.shadowCastingMode=first?UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly:UnityEngine.Rendering.ShadowCastingMode.On;}
-  if(Input.GetKeyDown(KeyCode.L))LightMode(!night);
+  if(Input.GetKeyDown(KeyCode.L)&&!eye.GetComponent<NanhuVisual29>())LightMode(!night);
   if(Input.GetKeyDown(KeyCode.R))JumpTo(0);
   for(int i=0;i<stops.Length;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))JumpTo(i);
   if(Input.GetMouseButton(1)){
@@ -128,8 +128,8 @@ public class NanhuWalk:MonoBehaviour {
   if(label==null)label=new GUIStyle(GUI.skin.label){font=font,fontSize=16,alignment=TextAnchor.MiddleLeft};
   GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Clamp(Screen.width/1350f,.65f,1.65f));
   GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,540,76),Texture2D.whiteTexture);
-  GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,504,26),"南湖图书馆   /   "+(night?"暮色":"日光")+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架",label);
-  GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   Shift 跑   右键转向   滚轮缩放   F 视角   L 光影   H 隐藏",label);
+  GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,504,26),"南湖图书馆   /   "+(eye.TryGetComponent<NanhuVisual29>(out var visual)?visual.Label:(night?"暮色":"日光"))+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架",label);
+  GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   Shift 跑   右键转向   滚轮缩放   F 视角   L 天气   H 隐藏",label);
  }
  void Test(ref Vector3 move,ref bool fast){
   int f=++testFrame;move=Vector3.zero;fast=false;

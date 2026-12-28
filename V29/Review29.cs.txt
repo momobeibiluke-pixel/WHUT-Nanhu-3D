@@ -1,0 +1,100 @@
+using UnityEngine;
+using Unity.Profiling;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using Prof=UnityEngine.Profiling.Profiler;
+public static class Review29{
+ static bool Arg(string name)=>System.Array.IndexOf(System.Environment.GetCommandLineArgs(),name)>=0;
+ static bool tour=>Arg("-tour29");
+ static string root="shots29/";
+ public static void Run(){
+ Directory.CreateDirectory(root);
+ EditorSceneManager.OpenScene("Assets/"+(tour?"NanhuWalk":"NanhuBlender27")+".unity");
+ double start=EditorApplication.timeSinceStartup;
+ void Ready(){if(EditorApplication.timeSinceStartup-start<2)return;EditorApplication.update-=Ready;EditorApplication.isPlaying=true;}
+ EditorApplication.update+=Ready;
+ }
+ [InitializeOnEnterPlayMode] static void Boot(EnterPlayModeOptions op){
+ if(Arg("-check29"))EditorApplication.update+=Tick;
+ }
+ static ProfilerRecorder tri,dc,gpu;
+ static Camera cam;static Transform t;static NanhuWalk w;static MonoBehaviour weather;
+ static RenderTexture rt;static Texture2D pixel;
+ static double startTime;static long triangles,calls;static double avg;
+ static int last=-1,frame,mode;
+ static string[] tag={"day","sunset","rain"};
+ static string prefix;
+ static List<float> times=new List<float>();
+ static void View(Vector3 p,Vector3 look,float fov){
+ cam.transform.position=t.TransformPoint(p);cam.transform.LookAt(t.TransformPoint(look));cam.fieldOfView=fov;
+ }
+ static void Snap(string name){
+ cam.Render();RenderTexture.active=rt;
+ var tex=new Texture2D(rt.width,rt.height,TextureFormat.RGB24,false);
+ tex.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);tex.Apply();
+ File.WriteAllBytes(root+prefix+"-"+name+".jpg",tex.EncodeToJPG(96));Object.Destroy(tex);RenderTexture.active=null;
+ }
+ static void Plaza()=>View(new Vector3(0,1.65f,-123),new Vector3(0,23,-34),45);
+ static void Set(int i){
+ cam.enabled=true;mode=i;frame=0;times.Clear();
+ if(weather)weather.GetType().GetMethod("SetWeather").Invoke(weather,new object[]{i});
+ prefix=weather?tag[i]:"v28";
+ }
+ static void Tick(){
+ if(!EditorApplication.isPlaying||Time.frameCount==last||Time.frameCount<6)return;
+ last=Time.frameCount;
+ try{Step();}catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+ }
+ static void Step(){
+ if(!cam){
+ t=GameObject.Find("Library V4").transform;
+ w=Object.FindFirstObjectByType<NanhuWalk>();
+ cam=tour?w.eye:GameObject.Find("Campus").GetComponent<Camera>();
+ if(tour){
+ var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+ typeof(NanhuWalk).GetMethod("JumpTo",flags).Invoke(w,new object[]{3});
+ typeof(NanhuWalk).GetField("first",flags).SetValue(w,true);
+ typeof(NanhuWalk).GetField("pitch",flags).SetValue(w,-6f);
+ }else{cam.GetComponent<NanhuOrbit>().enabled=false;}
+ cam.enabled=true;cam.orthographic=false;cam.ResetProjectionMatrix();cam.aspect=16f/9;cam.nearClipPlane=.06f;cam.farClipPlane=1600;
+ QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;QualitySettings.shadowDistance=200;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;
+ rt=new RenderTexture(1920,1080,24,RenderTextureFormat.ARGB32);rt.antiAliasing=4;rt.Create();cam.targetTexture=rt;
+ tri=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count",16);dc=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count",16);gpu=ProfilerRecorder.StartNew(ProfilerCategory.Memory,"Gfx Used Memory",16);
+ pixel=new Texture2D(1,1,TextureFormat.RGB24,false);
+ weather=cam.GetComponents<MonoBehaviour>().FirstOrDefault(x=>x&&x.GetType().Name=="NanhuVisual29");
+ if(!tour){
+ Plaza();
+ File.WriteAllLines(root+"ground.txt",Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Where(r=>r.enabled&&r.bounds.size.x>4&&r.bounds.min.y<1&&r.bounds.max.y<7&&r.bounds.SqrDistance(t.TransformPoint(0,0,-70))<1600).Select(r=>r.name+" "+r.transform.parent?.name+" "+t.InverseTransformPoint(r.bounds.center)+" "+r.bounds.size+" "+r.sharedMaterial?.name));
+ }
+ Set(0);return;
+ }
+ frame++;
+ if(!tour)Plaza();
+ if(frame<15){if(frame==13)Debug.Log("RESULT29 auto "+UnityStats.drawCalls+" "+dc.LastValue+" "+dc.CurrentValue+" tri "+tri.LastValue);return;}
+ if(frame==15)startTime=Time.realtimeSinceStartupAsDouble;
+ if(frame<45)return;
+ if(frame==45){avg=(Time.realtimeSinceStartupAsDouble-startTime)*1000/30;triangles=tri.LastValue;calls=dc.LastValue;cam.enabled=false;}
+ if(frame<75){
+ var sw=System.Diagnostics.Stopwatch.StartNew();cam.Render();RenderTexture.active=rt;pixel.ReadPixels(new Rect(960,540,1,1),0,0);RenderTexture.active=null;sw.Stop();times.Add((float)sw.Elapsed.TotalMilliseconds);return;
+ }
+ string report=prefix+(tour?"-walk":"-main");
+ Debug.Log("RESULT29 "+report+" ms "+avg+" tri "+triangles+" draw "+calls);
+ File.WriteAllText(root+report+".txt",System.FormattableString.Invariant($"{SystemInfo.graphicsDeviceName} {SystemInfo.graphicsMemorySize}MB quality={QualitySettings.GetQualityLevel()} MSAA={rt.antiAliasing} {SystemInfo.graphicsDeviceType}\nframeMs={avg:F3} fps={1000/avg:F2} renderReadbackMs={times.Average():F3} triangles={triangles} drawCalls={calls} gpuBytes={gpu.LastValue} driverBytes={Prof.GetAllocatedMemoryForGraphicsDriver()}\n")+string.Join(",",times.Select(x=>x.ToString("F3"))));
+ if(tour){Snap("first");}
+ else{
+ Snap("front");
+ if(weather){foreach(var sh in Resources.LoadAll<Shader>("NH29"))if(!sh.isSupported||ShaderUtil.ShaderHasError(sh))throw new System.Exception("shader check "+sh.name);}
+ View(new Vector3(-9,1.65f,-66),new Vector3(0,6,-37),63);Snap("court");
+ View(new Vector3(73,1.65f,-104),new Vector3(0,32,0),54);Snap("corner");
+ View(new Vector3(-5.1f,1.65f,-53),new Vector3(0,7,-40),42);Snap("steps");
+ View(new Vector3(7,7.65f,-41.8f),new Vector3(5,16,-34),68);Snap("joint");
+ View(new Vector3(1.2f,7.65f,-35.5f),new Vector3(0,9.5f,-26.8f),58);Snap("hall");
+ View(new Vector3(93,100,-129),new Vector3(0,19,-7),45);Snap("aerial");
+ }
+ if(!weather||mode==2){EditorApplication.Exit(0);return;}
+ Set(mode+1);
+ }
+}

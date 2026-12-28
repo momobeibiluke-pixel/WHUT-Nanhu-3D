@@ -1,0 +1,29 @@
+Shader "Nanhu29/Glazing" {
+ Properties{_Portal("Portal",Float)=0 _Door("Door",Float)=0}
+ SubShader{ Tags{"Queue"="Transparent" "RenderType"="Transparent"}
+ Pass{Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Back
+ CGPROGRAM
+ #pragma vertex vert
+ #pragma fragment frag
+ #pragma multi_compile_fog
+ #include "UnityCG.cginc"
+ float _NHNight,_Portal,_Door;float4x4 _NHLocal;
+ struct data{float4 pos:SV_POSITION;float3 world:TEXCOORD0;float3 normal:TEXCOORD1;UNITY_FOG_COORDS(2)};
+ data vert(appdata_base v){data o;o.world=mul(unity_ObjectToWorld,v.vertex).xyz;o.pos=UnityObjectToClipPos(v.vertex);o.normal=UnityObjectToWorldNormal(v.normal);UNITY_TRANSFER_FOG(o,o.pos);return o;}
+ float4 frag(data i):SV_Target{
+ float3 p=mul(_NHLocal,float4(i.world,1)).xyz;
+ float lobby=max(_Door,_Portal*step(abs(p.z+26.82),.04)*step(abs(p.x),13.01));
+ float3 n=normalize(i.normal),v=normalize(_WorldSpaceCameraPos-i.world);
+ float f=.045+.955*pow(1-saturate(dot(n,v)),5);
+ float3 env=DecodeHDR(UNITY_SAMPLE_TEXCUBE_LOD(unity_SpecCube0,reflect(-v,n),1.6),unity_SpecCube0_HDR);
+ float band=floor((p.y-6)/4.5);
+ float rooms=frac(sin(dot(float2(floor((p.x+p.z)*.2),band),float2(31.4,17.1)))*1207);
+ float glow=lerp(.28,1,smoothstep(.24,.36,rooms));
+ float3 glass=lerp(float3(.19,.28,.33),float3(.045,.09,.16),_NHNight)+env*(.26+f*.62);
+ glass+=_NHNight*float3(1,.68,.36)*glow*(.98-.29*lobby);
+ UNITY_APPLY_FOG(i.fogCoord,glass);
+ return float4(glass,saturate(lerp(.46,.095,lobby)+.62*f+_NHNight*(.33-lobby*.19)));
+ }
+ ENDCG
+ }}
+}
