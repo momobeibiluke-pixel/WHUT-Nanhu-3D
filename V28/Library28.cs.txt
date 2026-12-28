@@ -1,0 +1,153 @@
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+public static class Library28{
+ static string dest="v28/";
+ static Camera cam;
+ static void Shot(Transform t,string name,Vector3 p,Vector3 target,float fov){
+ cam.transform.position=t.TransformPoint(p);cam.transform.LookAt(t.TransformPoint(target));cam.fieldOfView=fov;
+ var rt=RenderTexture.GetTemporary(2400,1500,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
+ cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;var tex=new Texture2D(2400,1500,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,2400,1500),0,0);tex.Apply();File.WriteAllBytes(dest+name+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);
+ }
+ public static void Run(){
+ Directory.CreateDirectory(dest);
+ var sc=EditorSceneManager.OpenScene("Assets/NanhuBlender27.unity");
+ var t=GameObject.Find("Library V4").transform;
+ var sun=GameObject.Find("Sun").GetComponent<Light>();
+ cam=new GameObject("Review").AddComponent<Camera>();cam.nearClipPlane=.055f;cam.farClipPlane=1200;cam.aspect=1.6f;
+ QualitySettings.shadowDistance=210;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;
+ sun.transform.rotation=t.rotation*Quaternion.Euler(31,32,0);
+ var all=t.parent.GetComponentsInChildren<MeshFilter>().Where(f=>f.sharedMesh&&f.GetComponent<MeshRenderer>()&&f.GetComponent<MeshRenderer>().enabled).ToArray();
+ File.WriteAllLines(dest+(File.Exists("verify28")?"final.tsv":"map.tsv"),all.Select(f=>f.transform.parent.name+"|"+f.name+"|"+f.sharedMesh.name+"|"+f.sharedMesh.triangles.Length/3+"|"+f.GetComponent<Renderer>().sharedMaterial?.name+"|"+f.GetComponent<Renderer>().sharedMaterial?.color+"|"+t.InverseTransformPoint(f.GetComponent<Renderer>().bounds.center)));
+ string stage=File.Exists("verify28")?"after":"before";
+ void Views(string s){
+ Shot(t,"front-"+s,new Vector3(0,1.65f,-117),new Vector3(0,23,-34),46);
+ Shot(t,"corner-"+s,new Vector3(73,1.65f,-104),new Vector3(0,32,0),54);
+ Shot(t,"sign-"+s,new Vector3(-5.1f,1.65f,-53),new Vector3(0,7,-40),42);
+ Shot(t,"hall-"+s,new Vector3(1.2f,7.65f,-35.5f),new Vector3(0,9.5f,-26.8f),58);
+ Shot(t,"joint-"+s,new Vector3(7,7.65f,-41.8f),new Vector3(5,16,-34),68);
+ }
+ if(stage=="before"){
+ var gray=new Material(Shader.Find("Standard"));gray.color=Color.gray;gray.SetFloat("_Glossiness",0);
+ var rs=all.Select(f=>f.GetComponent<Renderer>()).ToArray();var prev=rs.Select(r=>r.sharedMaterials).ToArray();
+ foreach(var r in rs)r.sharedMaterials=Enumerable.Repeat(gray,r.sharedMaterials.Length).ToArray();
+ Shot(t,"gray",new Vector3(73,1.65f,-104),new Vector3(0,32,0),54);
+ for(int j=0;j<rs.Length;j++)rs[j].sharedMaterials=prev[j];
+ }
+ Views(stage);
+  if(stage=="before" && File.Exists("entry.bin")){
+ // Test only the 52 frontal panes. No live asset or shared glass is edited.
+ var portal=all.Single(x=>x.transform.parent.name=="South portal"&&x.name=="Glass");
+ var r=portal.GetComponent<Renderer>();var old=r.sharedMaterial;var g=new Material(old);
+ g.color=new Color(.73f,.8f,.82f,.095f);g.SetFloat("_Glossiness",.68f);
+ var src=portal.sharedMesh;var m=Object.Instantiate(src);var v=m.vertices;var tri=m.triangles;
+ var a=new System.Collections.Generic.List<int>();var b=new System.Collections.Generic.List<int>();
+ for(int i=0;i<tri.Length;i+=3){
+ bool front=true;
+ for(int k=0;k<3;k++){
+ var p=t.InverseTransformPoint(portal.transform.TransformPoint(v[tri[i+k]]));
+ front&=Mathf.Abs(p.x)<13.01f&&Mathf.Abs(p.z+26.821f)<.02f;
+ }
+ for(int k=0;k<3;k++)(front?b:a).Add(tri[i+k]);
+ }
+ if(b.Count!=52*44*3||a.Count!=6*44*3||all.Count(x=>x.GetComponent<Renderer>().sharedMaterial==old)!=15)throw new System.Exception("glass mapping");
+ m.subMeshCount=2;m.SetTriangles(a,0);m.SetTriangles(b,1);portal.sharedMesh=m;r.sharedMaterials=new[]{old,g};
+ Shot(t,"hall-test",new Vector3(1.2f,7.65f,-35.5f),new Vector3(0,9.5f,-26.8f),58);
+ portal.sharedMesh=src;r.sharedMaterials=new[]{old};
+ Build();
+ }
+ if(stage=="after"){
+ if(all.Count(x=>AssetDatabase.GetAssetPath(x.sharedMesh)=="Assets/Library28.asset")!=77)throw new System.Exception("mesh count");
+ sun.transform.rotation=t.rotation*Quaternion.Euler(10,51,0);sun.color=new Color(1,.64f,.39f);sun.intensity=.28f;sun.shadows=LightShadows.None;QualitySettings.pixelLightCount=12;
+ RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;
+ RenderSettings.ambientSkyColor=new Color(.4f,.47f,.64f);RenderSettings.ambientEquatorColor=new Color(.355f,.32f,.38f);RenderSettings.ambientGroundColor=new Color(.21f,.18f,.21f);
+ cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.26f,.33f,.5f);
+ for(int j=-1;j<=1;j++){
+ var lamp=new GameObject("Evening preview").AddComponent<Light>();lamp.type=LightType.Point;
+ lamp.transform.position=t.TransformPoint(j*6,9.45f,-25.2f);lamp.color=new Color(1,.78f,.52f);lamp.range=9;lamp.intensity=1.45f;
+ }
+ // Simulate warm spill from the existing recessed stair fixtures, preview only.
+ foreach(int side in new[]{-1,1})foreach(int j in new[]{1,3,5}){
+ var p=new GameObject("Stair preview").AddComponent<Light>();p.type=LightType.Point;
+ p.transform.position=t.TransformPoint(9.2f*side,1.0f/6+j+3,-51.70f+2.52f*j-.29f);
+ p.color=new Color(1,.73f,.43f);p.range=9f;p.intensity=1.85f;
+ }
+ var fixture=all.Single(f=>f.sharedMesh.name=="BL27C_24").GetComponent<Renderer>();
+ var lampMat=new Material(fixture.sharedMaterial);lampMat.EnableKeyword("_EMISSION");lampMat.SetColor("_EmissionColor",new Color(3,1.9f,1));fixture.sharedMaterial=lampMat;
+ Shot(t,"dusk",new Vector3(-5.1f,1.65f,-53),new Vector3(0,7,-40),42);
+ Shot(t,"hall-dusk",new Vector3(1.2f,7.65f,-35.5f),new Vector3(0,9.5f,-26.8f),58);
+ }
+ }
+ static string Ref(Object obj){
+ if(!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj,out string guid,out long id))throw new System.Exception(obj.name);
+ return "{fileID: "+id+", guid: "+guid+", type: 2}";
+ }
+ static void Build(){
+ var names=File.ReadAllLines("parts.tsv").Select(x=>x.Split('\t')).ToDictionary(x=>int.Parse(x[0]),x=>x[1]);
+ var mats=new System.Collections.Generic.Dictionary<string,Material>();
+ var meshMap=new System.Collections.Generic.Dictionary<int,Mesh>();
+ var slots=new System.Collections.Generic.Dictionary<int,Material[]>();
+ string path="Assets/Library28.asset";
+ if(File.Exists(path))throw new System.Exception("use a clean V27 copy");
+ foreach(var scene in new[]{"NanhuBlender27","NanhuWalk"}){
+ EditorSceneManager.OpenScene("Assets/"+scene+".unity");
+ var t=GameObject.Find("Library V4").transform;
+ var fs=t.parent.GetComponentsInChildren<MeshFilter>().Where(f=>f.sharedMesh&&f.GetComponent<MeshRenderer>()&&f.GetComponent<MeshRenderer>().enabled).ToArray();
+ int n0=0,n1=0;
+ using(var r=new BinaryReader(File.OpenRead("entry.bin")))
+ while(r.BaseStream.Position<r.BaseStream.Length){
+ int id=r.ReadInt32(),ns=r.ReadInt32();
+ var f=fs.Single(x=>id>=201?x.name==names[id]:x.sharedMesh.name.EndsWith("_"+id));
+ n0+=f.sharedMesh.triangles.Length/3;
+ var pos=new System.Collections.Generic.List<Vector3>();var indices=new int[ns][];var material=new Material[ns];
+ for(int j=0;j<ns;j++){
+ var key=System.Text.Encoding.ASCII.GetString(r.ReadBytes(16)).TrimEnd((char)0);var hex=System.Text.Encoding.ASCII.GetString(r.ReadBytes(6));
+ float metal=r.ReadSingle(),gloss=r.ReadSingle();int count=r.ReadInt32();
+ if(!mats.ContainsKey(key)){
+ var m=new Material(Shader.Find("Standard")){name="V28_"+key};ColorUtility.TryParseHtmlString("#"+hex,out var color);m.color=color;
+ m.SetFloat("_Glossiness",gloss);m.SetFloat("_Metallic",metal);mats.Add(key,m);
+ }
+ material[j]=mats[key];indices[j]=Enumerable.Range(pos.Count,count).ToArray();
+ for(int k=0;k<count;k++){
+ var p=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
+ pos.Add(f.transform.InverseTransformPoint(t.TransformPoint(p)));
+ }
+ }
+ if(!meshMap.ContainsKey(id)){
+ var mesh=new Mesh{name="V28_"+id,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+ mesh.SetVertices(pos);mesh.subMeshCount=ns;for(int j=0;j<ns;j++)mesh.SetTriangles(indices[j],j);
+ mesh.RecalculateNormals();mesh.RecalculateBounds();
+ if(meshMap.Count==0)AssetDatabase.CreateAsset(mesh,path);else AssetDatabase.AddObjectToAsset(mesh,path);
+ meshMap.Add(id,mesh);slots.Add(id,material);
+ }else if(!meshMap[id].vertices.Zip(pos,(x,y)=>(x-y).sqrMagnitude).All(d=>d<.000001f))throw new System.Exception("transform "+id);
+ n1+=pos.Count/3;
+ }
+ if(scene=="NanhuBlender27"){
+ foreach(int key in new[]{13,72}){
+ var f=fs.Single(x=>key==13?x.name=="Paving"&&x.transform.parent.name=="Entry stair":x.sharedMesh.name=="BL27C_72");
+ var mat=new Material(f.GetComponent<MeshRenderer>().sharedMaterial){name="V28_Local"+key};
+ if(key==13){mat.color=new Color(.76f,.735f,.69f);mat.SetFloat("_Glossiness",.12f);}
+ else{mat.color=new Color(1,.89f,.72f);mat.EnableKeyword("_EMISSION");mat.SetColor("_EmissionColor",new Color(2.3f,1.77f,1.15f));}
+ mats.Add("Local"+key,mat);
+ }
+ foreach(var m in mats.Values)AssetDatabase.AddObjectToAsset(m,path);
+ AssetDatabase.SaveAssets();AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+ }
+ using(var w=new StreamWriter(dest+scene+".tsv")){
+ foreach(int key in new[]{13,72}){
+ var f=fs.Single(x=>key==13?x.name=="Paving"&&x.transform.parent.name=="Entry stair":x.sharedMesh.name=="BL27C_72");
+ w.WriteLine("-\t"+GlobalObjectId.GetGlobalObjectIdSlow(f.GetComponent<MeshRenderer>()).targetObjectId+"\t-\t"+Ref(mats["Local"+key]));
+ }
+ foreach(var pair in meshMap){
+ int id=pair.Key;
+ var f=fs.Single(x=>id>=201?x.name==names[id]:x.sharedMesh.name.EndsWith("_"+id));
+ var r=f.GetComponent<MeshRenderer>();
+ w.WriteLine(GlobalObjectId.GetGlobalObjectIdSlow(f).targetObjectId+"\t"+GlobalObjectId.GetGlobalObjectIdSlow(r).targetObjectId+"\t"+Ref(pair.Value)+"\t"+string.Join("\t",slots[id].Select(m=>Ref(m))));
+ }
+ }
+ Debug.Log("V28 "+scene+" "+n0+" -> "+n1);
+ }
+ }
+}

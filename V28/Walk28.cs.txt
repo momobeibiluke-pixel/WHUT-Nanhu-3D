@@ -1,0 +1,45 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using System.Linq;
+public static class Walk28{
+ public static void Run(){
+ EditorSceneManager.OpenScene("Assets/NanhuWalk.unity");
+ var w=Object.FindFirstObjectByType<NanhuWalk>();
+ if(!w||!w.motor||!w.hall||w.sliding.Length!=2||w.sliding.Any(s=>s.GetComponentsInChildren<MeshCollider>().Length==0))throw new System.Exception("door linkage");
+ var fs=w.hall.parent.GetComponentsInChildren<MeshFilter>().Where(f=>f.sharedMesh&&AssetDatabase.GetAssetPath(f.sharedMesh)=="Assets/Library28.asset").ToArray();
+ if(fs.Length!=77||fs.Any(f=>f.GetComponent<Renderer>().sharedMaterials.Any(m=>!m)))throw new System.Exception("walk assets");
+ double start=EditorApplication.timeSinceStartup;
+ void Ready(){if(EditorApplication.timeSinceStartup-start<3)return;EditorApplication.update-=Ready;EditorApplication.isPlaying=true;}
+ EditorApplication.update+=Ready;
+ }
+ static int n,last=-1;
+ static bool enter,leave,middle;
+ [InitializeOnEnterPlayMode]static void StartTest(EnterPlayModeOptions options){
+ if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-roundtrip28")>=0)EditorApplication.update+=Step;
+ }
+ static void Step(){
+ if(!EditorApplication.isPlaying||Time.frameCount<5||last==Time.frameCount)return;
+ last=Time.frameCount;
+ var w=Object.FindFirstObjectByType<NanhuWalk>();
+ if(!w)return;
+ if(n==0){
+ Time.captureFramerate=60;
+ typeof(NanhuWalk).GetMethod("JumpTo",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(w,new object[]{3});
+ File.WriteAllText("v28/walk.csv","tick,z,y,left,right,grounded,sideHit\n");
+ }
+ int dir=n>=25&&n<385?1:n>=445&&n<805?-1:0;
+ var flags=w.motor.Move(w.hall.forward*dir*.027f+Vector3.down*.012f);
+ var p=w.hall.InverseTransformPoint(w.transform.position);
+ float a=w.sliding[0].localPosition.x,b=w.sliding[1].localPosition.x;
+ if(n%10==0||flags.HasFlag(CollisionFlags.Sides))File.AppendAllText("v28/walk.csv",System.FormattableString.Invariant($"{n},{p.z:F3},{p.y:F3},{a:F3},{b:F3},{w.motor.isGrounded},{flags.HasFlag(CollisionFlags.Sides)}\n"));
+ if(Mathf.Abs(p.z+26.82f)<.15f&&a< -1.94f&&b>1.94f&&w.motor.isGrounded){if(dir==1)enter=true;if(dir==-1)leave=true;}
+ if(n==430)middle=p.z> -23&&Mathf.Abs(a)+Mathf.Abs(b)<.001f;
+ if(n++>=850){
+ bool ok=enter&&leave&&middle&&p.z< -31.5f&&Mathf.Abs(a)+Mathf.Abs(b)<.001f&&w.motor.isGrounded;
+ Debug.Log("V28 walk enter="+enter+" close inside="+middle+" leave="+leave+" finish="+p+" closed="+(b==0));
+ EditorApplication.Exit(ok?0:1);
+ }
+ }
+}
