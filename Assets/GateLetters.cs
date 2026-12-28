@@ -5,7 +5,7 @@ public class GateLetters:MonoBehaviour {
  static Font font;
  static Material depth;
  public void Bind(){
- if(!font || !transform.parent || transform.parent.name!="Library V4")return;
+ if(!font || !transform.parent || (transform.parent.name!="Library V4" && name!="Inscription"))return;
  if(!depth){var s=Shader.Find("Nanhu/DepthLetters");if(!s)return;depth=new Material(s){hideFlags=HideFlags.HideAndDontSave};}
  depth.mainTexture=font.material.mainTexture;
  GetComponent<MeshRenderer>().sharedMaterial=depth;
@@ -17,4 +17,5 @@ public class GateLetters:MonoBehaviour {
  if(font){t.font=font;GetComponent<MeshRenderer>().sharedMaterial=font.material;Bind();}
  }
 }
+
 

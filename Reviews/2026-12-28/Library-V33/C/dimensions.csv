@@ -1,0 +1,5 @@
+part,Xmin,Xmax,Ymin,Ymax,Zmin,Zmax,source
+central,-22.5,22.5,34.215,45.215,5.72,6.1,043+existing
+west,-31.5,-22.5,33,38.25,0,3.2,043 approx
+east,22.5,31.5,33,38.25,0,3.2,043 approx
+passage,25.66,28.34,34.39,34.53,0,2.64,proxy both sides

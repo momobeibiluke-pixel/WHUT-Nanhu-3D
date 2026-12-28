@@ -78,7 +78,7 @@ public class NanhuWalk:MonoBehaviour {
   bool fast=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
   if(testing){dt=1/60f;Test(ref move,ref fast);}
   Vector3 local=hall.InverseTransformPoint(transform.position);
-  if(local.y<-.4||local.y>63||Mathf.Abs(local.x)>44||local.z < -67.6f||local.z>37)JumpTo(0);
+  if(local.y<-.4||local.y>63||Mathf.Abs(local.x)>44||local.z < -67.6f||(local.z>37 && (local.z>47 || Mathf.Abs(local.x)<22.5f || Mathf.Abs(local.x)>31.5f) && (local.z>45.2f || Mathf.Abs(local.x)>22.5f || local.y<5.9f)))JumpTo(0);
   float opening=Mathf.Abs(local.x)<3.4f&&Mathf.Abs(local.z+26.82f)<2.45f&&local.y<8 ? 1:0;
   door=Mathf.MoveTowards(door,opening,3.4f*dt);
   for(int j=0;j<sliding.Length;j++)sliding[j].localPosition=Vector3.right*(j==0?-1:1)*door*1.96f;

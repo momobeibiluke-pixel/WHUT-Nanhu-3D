@@ -55,7 +55,7 @@ elif stage=='B':
  draw('return',0,-11.87,(-37,12,-25,27))
 elif stage=='C':
  draw('plan',2,2.11,(-43,-38,43,49))
- draw('detail',0,19.4,(28,-2,49,13))
+ draw('detail',0,26.9,(28,-2,49,13))
  draw('center',0,.1,(28,-2,49,13))
 elif stage=='D':
  draw('plan',2,27.1,(-37,-28,37,28))

@@ -5,7 +5,7 @@ from PIL import Image
 s=sys.argv[1];root=Path(sys.argv[2]);p=root/'shots33'
 base='base' if s=='A' else chr(ord(s)-1)
 R=Path('Reviews/2026-12-28/Library-V33');d=R/s
-names=dict(A='westBase westN westS eastN eastS westIn eastIn core corner westOrtho eastOrtho wZoomOrtho eZoomOrtho',B='fit match endL endR lowL lowR soffit fromHall joint doors gate stair photo1 photo2 southOrtho',C='northOrtho northWord northOver northDoor northSide lower core hall',D='southOrtho northOrtho steps middle spiral read court patio roof sky atrium terrace westIn eastIn handrail rail front')
+names=dict(A='westBase westN westS eastN eastS westIn eastIn core corner westOrtho eastOrtho wZoomOrtho eZoomOrtho',B='fit match endL endR lowL lowR soffit fromHall joint doors gate stair photo1 photo2 southOrtho',C='northOrtho northWord northOver northDoor northSide nEast nWest nLink nHall nRoom lower core hall',D='southOrtho northOrtho steps middle spiral read court patio roof sky atrium terrace westIn eastIn handrail rail front sample eSample')
 for name in names[s].split():
  for tag,phase in [('before',base),('after',s)]:
   src=p/(phase+'-'+name+'.jpg')
@@ -16,7 +16,7 @@ for name in names[s].split():
   shutil.copyfile(src,d/(tag+'-'+name+'.jpg'))
 for name in ['sides','route','trip0','trip1','trip2']:
  rows=list(csv.DictReader((p/(name+'.csv')).open()))
- if name=='sides':assert len(rows)==120 and all(r['blocked']=='False' for r in rows[1:])
+ if name=='sides':assert len(rows)==(154 if s in "CD" else 120) and all(r['blocked']=='False' for r in rows[1:])
  if name=='route':assert float(rows[-1]['z'])>-22
  if name.startswith('trip'):assert float(rows[-1]['z'])<-31 and float(rows[-1]['right'])==0
  shutil.copyfile(p/(name+'.csv'),d/(name+'.csv'))
@@ -44,9 +44,10 @@ if s in 'BCD':
  scale=1080/68
  def line(x,z,X,Z):return (960+x*scale,540+(30-z)*scale,960+X*scale,540+(30-Z)*scale)
  if s=='B':overlay('southOrtho',[line(x,6,x,25.5) for x in [-13,13]]+[line(-13,z,13,z) for z in [15.5,20.45,25.5]])
- if s=='C':overlay('northOrtho',[line(-22.5,6,22.5,6)]+[line(x,0,x,3.5) for x in [-30,-22.5,22.5,30]])
+ if s=='C':overlay('northOrtho',[line(-22.5,6,22.5,6)]+[line(x,0,x,3.2) for x in [-31.5,-22.5,22.5,31.5]])
  if s=='D':overlay('southOrtho',[line(-42.4,59.4-i*4.8,42.4,59.4-i*4.8) for i in range(11)])
 with (d/'pairs.md').open('w',encoding='utf8') as f:
  print(f'# {s} · 同机位晴天对照\n\n|机位|前 · {base}|后 · {s}|\n|---|---|---|',file=f)
  for name in names[s].split():print(f'|{name}|![前](before-{name}.jpg)|![后](after-{name}.jpg)|',file=f)
+
 

@@ -25,5 +25,9 @@ for scene in ['NanhuBlender27','NanhuWalk']:
   return m[0]
  data=re.sub(r'(?m)^--- !u!64 &\d+\n[\s\S]*?(?=^--- !u!|\Z)',collider,data)
  print(scene,len(refs),len(links),sum(i!=j for i,j in zip(src.splitlines(),data.splitlines())))
+ if sys.argv[2]=='C':
+  data,n=re.subn(r'(?m)(^--- !u!1 &291052965\nGameObject:[^&]*?m_Name: Library inscription[^&]*?m_IsActive: )0',r'\g<1>1',data)
+  assert n==1
  p.write_bytes(data.encode())
+
 
