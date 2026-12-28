@@ -1,0 +1,2 @@
+© OpenStreetMap contributors | ODbL 1.0 | https://www.openstreetmap.org/copyright
+WHUT-Nanhu-Phase1 EPSG:32650 E0 243528 N0 3378456. Flat inspection only.

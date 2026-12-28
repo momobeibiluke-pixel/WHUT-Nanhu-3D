@@ -1,0 +1,146 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/4724277637",
+    "name": "南湖食堂外卖点",
+    "source": "https://www.openstreetmap.org/node/4724277637",
+    "tags": {
+     "entrance": "yes",
+     "name": "南湖食堂外卖点"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3241176,
+     30.5135406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/4724277638",
+    "name": "南湖食堂出入口1",
+    "source": "https://www.openstreetmap.org/node/4724277638",
+    "tags": {
+     "entrance": "yes",
+     "name": "南湖食堂出入口1"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3240028,
+     30.5133624
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/4724277639",
+    "name": "南湖食出入口2",
+    "source": "https://www.openstreetmap.org/node/4724277639",
+    "tags": {
+     "entrance": "yes",
+     "name": "南湖食出入口2"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3246708,
+     30.5134369
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/4724277640",
+    "name": "北门",
+    "source": "https://www.openstreetmap.org/node/4724277640",
+    "tags": {
+     "entrance": "yes",
+     "name": "北门"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.328007,
+     30.5122282
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/4724285940",
+    "name": "南门",
+    "source": "https://www.openstreetmap.org/node/4724285940",
+    "tags": {
+     "entrance": "yes",
+     "name": "南门"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3278463,
+     30.5115901
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/10102467745",
+    "name": "南湖校区北大门",
+    "source": "https://www.openstreetmap.org/node/10102467745",
+    "tags": {
+     "access": "permit",
+     "barrier": "gate",
+     "bicycle": "yes",
+     "foot": "yes",
+     "horse": "no",
+     "locked": "no",
+     "motor_vehicle": "yes",
+     "name": "南湖校区北大门",
+     "official_name": "雄楚门",
+     "opening_hours": "06:00-22:30"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.333467,
+     30.5148982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/10102467746",
+    "name": "南湖校区东大门",
+    "source": "https://www.openstreetmap.org/node/10102467746",
+    "tags": {
+     "barrier": "gate",
+     "name": "南湖校区东大门"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3324061,
+     30.5105794
+    ]
+   }
+  }
+ ]
+}

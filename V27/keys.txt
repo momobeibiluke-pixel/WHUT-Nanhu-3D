@@ -1,0 +1,117 @@
+0|North fins|Glass|Glass
+1|North fins|Frame|Frame
+2|North fins|Ivory|Ivory
+3|East returns|Glass|Glass
+4|East returns|Frame|Frame
+5|East returns|Ivory|Ivory
+6|East returns|Shade|Shade
+7|East returns|Wood|Wood
+8|West returns|Glass|Glass
+9|West returns|Frame|Frame
+10|West returns|Ivory|Ivory
+11|West returns|Shade|Shade
+12|West returns|Wood|Wood
+13|Entry stair|Paving|Paving
+14|Entry stair|Stone|Stone
+15|Entry stair|Lawn|Lawn
+16|Entry stair|Wood|Wood
+17|Entry stair|Cap|Cap
+18|Terrace beds|Lawn|Lawn
+19|Terrace beds|Leaves|Leaves
+20|Terrace beds|Sage|Sage
+21|Approach|Paving|Paving
+22|Approach|Shade|Shade
+23|Approach|Wood|Wood
+24|Approach|Cap|Cap
+25|Approach|Stone|Stone
+26|01 Terrace ring|Stone|Inside-Stone
+27|02 Slabs and galleries|Paving|Inside-Paving
+28|02 Slabs and galleries|Ivory|Inside-Ivory
+29|02 Slabs and galleries|Brass|Inside-Brass
+30|02 Slabs and galleries|Frame|Inside-Frame
+31|02 Slabs and galleries|Clear|Inside-Clear
+32|02 Slabs and galleries|Stone|Inside-Stone
+33|03 Atrium stairs NW SE|Stone|Inside-Stone
+34|03 Atrium stairs NW SE|Oak|Inside-Oak
+35|03 Atrium stairs NW SE|Brass|Inside-Brass
+36|03 Atrium stairs NW SE|Frame|Inside-Frame
+37|03 Atrium stairs NW SE|Clear|Inside-Clear
+38|04 Core stairs|Stone|Inside-Stone
+39|04 Core stairs|Oak|Inside-Oak
+40|04 Core stairs|Brass|Inside-Brass
+41|04 Core stairs|Frame|Inside-Frame
+42|04 Core stairs|Clear|Inside-Clear
+43|04 Core stairs|Ivory|Inside-Ivory
+44|05 Spiral stairs|Brass|Inside-Brass
+45|05 Spiral stairs|Oak|Inside-Oak
+46|05 Spiral stairs|Frame|Inside-Frame
+47|05 Spiral stairs|Stone|Inside-Stone
+48|05 Spiral stairs|Clear|Inside-Clear
+49|06 Reading platforms|Oak|Inside-Oak
+50|06 Reading platforms|Paving|Inside-Paving
+51|06 Reading platforms|Brass|Inside-Brass
+52|06 Reading platforms|Frame|Inside-Frame
+53|06 Reading platforms|Clear|Inside-Clear
+54|06 Reading platforms|Wood|Inside-Wood
+55|06 Reading platforms|Light|Inside-Light
+56|06 Reading platforms|Stone|Inside-Stone
+57|06 Reading platforms|Ivory|Inside-Ivory
+58|07 Shelves and ceiling lights|Oak|Inside-Oak
+59|07 Shelves and ceiling lights|Shade|Inside-Shade
+60|07 Shelves and ceiling lights|Light|Inside-Light
+61|07 Shelves and ceiling lights|Frame|Inside-Frame
+62|07 Shelves and ceiling lights|Stone|Inside-Stone
+63|South portal|Glass|Inside-Glass
+64|South portal|Frame|Inside-Frame
+65|South portal|Wood|Inside-Wood
+66|South portal|Ivory|Inside-Ivory
+67|South portal|Cap|Inside-Cap
+68|South doors|Frame|Inside-Frame
+69|South doors|Clear|Inside-Clear
+70|South doors|Brass|Inside-Brass
+71|South doors|Shade|Inside-Shade
+72|South doors|Light|Inside-Light
+73|South doors|Mat|Inside-Mat
+74|North portal|Glass|Inside-Glass
+75|North portal|Frame|Inside-Frame
+76|North portal|Wood|Inside-Wood
+77|North portal|Ivory|Inside-Ivory
+78|North portal|Cap|Inside-Cap
+79|North doors|Frame|Inside-Frame
+80|North doors|Clear|Inside-Clear
+81|North doors|Brass|Inside-Brass
+82|North doors|Shade|Inside-Shade
+83|North doors|Light|Inside-Light
+84|North doors|Mat|Inside-Mat
+85|08 Roof cores|Stone|Inside-Stone
+86|09 Patterned baffles|Fabric|Inside-Fabric
+87|09 Patterned baffles|Mint|Inside-Mint
+88|09 Patterned baffles|Mint|Inside-Mint
+89|6F Skylight|Diffuser|Inside-Diffuser
+90|6F Skylight|Frame|Inside-Frame
+91|Upper open court|Glass|Inside-Glass
+92|Upper open court|Frame|Inside-Frame
+93|Upper open court|Ivory|Inside-Ivory
+94|Upper open court|Stone|Inside-Stone
+95|Upper open court|Lawn|Inside-Lawn
+96|Upper open court|Wood|Inside-Wood
+97|Upper open court|Leaves|Inside-Leaves
+98|Upper open court|Sage|Inside-Sage
+99|Upper open court|Shade|Inside-Shade
+100|South relief|Glass|Glass
+101|South relief|Frame|Frame
+102|South relief|White|White
+103|South relief|Reveal|Reveal
+104|East openwork|Oxide|Oxide
+105|East openwork|Amber|Amber
+106|East openwork|Russet|Russet
+107|East openwork|Clay|Clay
+108|West openwork|Oxide|Oxide
+109|West openwork|Russet|Russet
+110|West openwork|Clay|Clay
+111|West openwork|Amber|Amber
+112|Bracket returns|Russet|Russet
+113|Bracket returns|Clay|Clay
+114|Bracket returns|Amber|Amber
+115|Terrace planting|Green|Green
+116|Terrace planting|Olive|Olive

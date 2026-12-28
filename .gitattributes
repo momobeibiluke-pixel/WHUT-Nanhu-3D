@@ -1,0 +1,34 @@
+* -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.bytes filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+Assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+"Assets/BL24C_109.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL24C_78.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL25B_90.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL25B_93.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL26C_102.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL26C_105.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL27C_114.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL27C_15.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/BL27C_64.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Boxue02D/Steel.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/CampusData.json" filter=lfs diff=lfs merge=lfs -text
+"Assets/District8/338-Site-Forest-Fir.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryDetail/12-04 Core stairs-Stone.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryDetail/13-04 Core stairs-Oak.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryDetail/15-04 Core stairs-Frame.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryDetail/61-09 Patterned baffles-Mint.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryInteriorV6/12-04 Core stairs-Stone.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryInteriorV6/13-04 Core stairs-Oak.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryInteriorV6/15-04 Core stairs-Frame.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryInteriorV6/57-09 Patterned baffles-Mint.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryV4/28-East bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/LibraryV4/34-West bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/NanhuBlender27.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/NanhuDistrict.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/NanhuSurvey.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/NanhuWalk.unity" filter=lfs diff=lfs merge=lfs -text

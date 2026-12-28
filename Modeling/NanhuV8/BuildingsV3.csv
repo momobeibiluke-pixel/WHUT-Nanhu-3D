@@ -1,0 +1,96 @@
+﻿编号,ID,名称,地上层数,层数来源,像元,有效像元,遥感中位数m,示意高度m,状态,依据,轮廓
+2,NH-W240747675,学生公寓附2楼,,,7,7,15.3,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240747675
+3,NH-W240747676,南湖校区服务楼,,,6,6,14.6,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240747676
+4,NH-W240079811,博学北楼,5,OSM 未复核,12,12,20.1,20,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240079811
+5,NH-W1103992455,智园9舍,,,12,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1103992455
+6,NH-W240373316,智园1舍,6,OSM 未复核,10,10,14.5,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240373316
+7,NH-W240373362,智园8舍,6,OSM 未复核,6,6,13.7,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240373362
+8,NH-W1528337495,未核名·NH-W1528337495,,,2,2,19.5,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337495
+9,NH-W1528337487,未核名·NH-W1528337487,,,2,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337487
+10,NH-W240079810,博学西楼,5,OSM 未复核,41,41,17.8,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240079810
+11,NH-W240372957,智园2舍,6,OSM 未复核,11,11,14.2,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240372957
+12,NH-W1103992454,智园10舍,,,10,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1103992454
+13,NH-W240370956,博学主楼,5,OSM 未复核,53,53,18.0,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240370956
+14,NH-W1528337488,未核名·NH-W1528337488,,,2,2,14.1,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337488
+15,NH-W1528337486,未核名·NH-W1528337486,,,2,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337486
+16,NH-W240372593,智园3舍,6,OSM 未复核,5,5,14.6,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240372593
+17,NH-W1103992453,智园11舍,,,9,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1103992453
+18,NH-W240371064,博学东楼,5,OSM 未复核,38,38,22.2,22,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240371064
+19,NH-W240372568,智园4舍,6,OSM 未复核,7,7,14.8,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240372568
+20,NH-W1528337489,未核名·NH-W1528337489,,,2,2,14.3,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337489
+22,NH-W240372003,智园5舍,6,OSM 未复核,10,10,14.3,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240372003
+23,NH-W240371250,智苑食堂,2,OSM 未复核,37,37,13.7,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240371250
+25,NH-W1518721476,智苑12舍,,,19,1,12.3,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721476
+26,NH-W240371886,智园6舍,6,OSM 未复核,11,11,13.5,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240371886
+27,NH-W1518721473,未核名·NH-W1518721473,,,15,1,13.6,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721473
+28,NH-W1528337490,未核名·NH-W1528337490,,,1,1,12.6,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1528337490
+29,NH-W850367637,立心楼,,,37,34,15.2,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/850367637
+30,NH-W240371692,智园7舍,6,OSM 未复核,5,5,12.5,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240371692
+31,NH-W1103980861,资环学院楼,,,34,33,17.3,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103980861
+33,NH-W1518721474,智苑13舍,,,19,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721474
+34,NH-W1518721475,智苑14舍,,,9,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721475
+35,NH-W257049624,武汉理工大学教育超市,1,OSM 未复核,18,11,11.9,,Pending,1层超市与遥感值存疑,https://www.openstreetmap.org/way/257049624
+36,NH-W1104003566,立行楼,,,9,9,17.6,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1104003566
+38,NH-W240451925,理学院办公楼,5,OSM 未复核,10,10,17.8,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240451925
+39,NH-W1527960247,未核名·NH-W1527960247,,,7,7,16.4,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960247
+40,NH-W267612561,管理学院楼,,,35,33,14.3,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/267612561
+41,NH-W240451884,数学与统计楼,5,OSM 未复核,10,10,16.5,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240451884
+42,NH-W1104003567,立言楼,,,8,8,17.3,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1104003567
+43,NH-R20963987,南湖图书馆（心至楼）,11,ARCH 地上层,97,88,19.9,,Section,分段标高见 StudyNotes，顶端 +59.400，非统一楼高,https://www.openstreetmap.org/relation/20963987
+44,NH-W1527960248,未核名·NH-W1527960248,,,2,2,16.7,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960248
+45,NH-W1527960249,立功楼,,,9,9,17.7,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960249
+46,NH-W1518721472,慧苑食堂,,,15,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721472
+47,NH-W240451885,力学楼,5,OSM 未复核,18,18,15.1,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240451885
+48,NH-W1527960250,未核名·NH-W1527960250,,,1,1,17.5,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960250
+49,NH-W850367634,化学化工与生命科学楼,,,43,43,15.2,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/850367634
+50,NH-W1104003569,立德楼,,,11,11,16.4,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1104003569
+51,NH-W1527960256,未核名·NH-W1527960256,,,2,2,14.3,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960256
+52,NH-W240451890,物理楼,5,OSM 未复核,19,15,13.0,13,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240451890
+53,NH-W1103984327,慧园1舍,,,7,7,17.2,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984327
+54,NH-W850367639,越苑食堂,,,41,37,16.8,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/850367639
+55,NH-W1527960270,未核名·NH-W1527960270,,,2,2,16.5,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960270
+56,NH-W240451893,化学楼,5,OSM 未复核,21,21,14.3,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/240451893
+57,NH-W1103984328,慧园2舍,,,11,11,16.1,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984328
+58,NH-W1103984329,慧园3舍,,,8,8,16.6,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984329
+59,NH-W1518721470,土木工程教学实验中心,,,18,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721470
+60,NH-W1527960271,未核名·NH-W1527960271,,,2,2,14.2,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960271
+61,NH-W1527960245,越园1舍,,,15,15,14.6,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960245
+62,NH-W1103984330,慧园4舍,,,7,7,17.5,18,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984330
+63,NH-W1527960244,未核名·NH-W1527960244,,,3,3,13.6,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960244
+64,NH-W1518721477,未核名·NH-W1518721477,,,44,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721477
+65,NH-W1527960246,越园2舍,,,13,13,13.8,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960246
+66,NH-W1527960243,未核名·NH-W1527960243,,,2,2,20.4,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960243
+67,NH-W1527960242,未核名·NH-W1527960242,,,1,1,23.2,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960242
+68,NH-W1103984331,慧园5舍,,,14,14,17.0,17,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984331
+69,NH-W1527960272,未核名·NH-W1527960272,,,4,4,14.6,15,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960272
+70,NH-W1103984332,慧园6舍,,,15,15,16.3,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103984332
+71,NH-W1103982944,越园3舍,,,18,17,13.8,14,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103982944
+72,NH-W1527960286,未核名·NH-W1527960286,,,2,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960286
+73,NH-W1518721478,未核名·NH-W1518721478,,,22,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1518721478
+74,NH-W1527960267,未核名·NH-W1527960267,,,2,2,19.3,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960267
+75,NH-W1103982945,越园4舍,,,13,13,12.6,13,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103982945
+76,NH-W1527960287,未核名·NH-W1527960287,,,3,2,12.4,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960287
+77,NH-W1103982946,越园5舍,,,11,11,12.3,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103982946
+78,NH-W1103982942,越园6舍,,,11,10,12.0,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103982942
+79,NH-W1527960291,未核名·NH-W1527960291,,,3,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960291
+80,NH-W1527960388,未核名·NH-W1527960388,,,40,39,9.7,10,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960388
+81,NH-W1527960389,未核名·NH-W1527960389,,,69,54,15.5,16,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1527960389
+82,NH-W1103982943,越园7舍,,,12,12,12.0,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1103982943
+83,NH-W1028365831,南湖体育馆,,,145,137,12.4,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1028365831
+84,NH-W1104003558,卓园 1 舍,,,14,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1104003558
+85,NH-W1527960414,未核名·NH-W1527960414,,,2,2,11.4,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960414
+86,NH-W1527960306,未核名·NH-W1527960306,,,4,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960306
+87,NH-W1527960311,未核名·NH-W1527960311,,,4,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960311
+88,NH-W1527960415,未核名·NH-W1527960415,,,1,1,11.7,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960415
+89,NH-W1104003559,卓园 2 舍,,,13,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1104003559
+90,NH-W1527960307,未核名·NH-W1527960307,,,3,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960307
+91,NH-W1527960310,未核名·NH-W1527960310,,,5,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960310
+93,NH-W1104003560,卓园 3 舍,,,12,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1104003560
+94,NH-W1028365832,南湖游泳馆,,,70,66,12.0,12,Estimated,CNBH 2020 遥感估算，取整米,https://www.openstreetmap.org/way/1028365832
+95,NH-W1527960305,未核名·NH-W1527960305,,,2,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960305
+96,NH-W1104003561,卓园 4 舍,,,14,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1104003561
+97,NH-W1527960303,未核名·NH-W1527960303,,,4,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960303
+98,NH-W1527960304,未核名·NH-W1527960304,,,4,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1527960304
+99,NH-W1104003562,卓园 5 舍,,,11,0,,,Pending,覆盖不足或少于4个有效像元,https://www.openstreetmap.org/way/1104003562
+100,NH-W1527960405,南门西侧候选,,,2,1,16.6,,PhotoEstimate,假定轮廓为屋盖，按实景比例示意，未核实,https://www.openstreetmap.org/way/1527960405
+101,NH-W688038718,南门东侧候选,,,2,2,17.3,,PhotoEstimate,假定轮廓为屋盖，按实景比例示意，未核实,https://www.openstreetmap.org/way/688038718

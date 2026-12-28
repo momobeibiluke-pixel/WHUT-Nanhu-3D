@@ -1,0 +1,1 @@
+[out:json][timeout:90];(nwr[~"^(building|building:part|highway|amenity|name|landuse|natural|water|waterway|leisure|surface|place|entrance|barrier|railway|sport|area:highway)$"~"."](30.5035,114.3205,30.5185,114.3353);way(240494784););out body geom;

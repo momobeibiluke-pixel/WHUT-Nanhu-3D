@@ -1,0 +1,5 @@
+南湖校区 V8 · 外轮廓核查版
+Unity 6000.3.31f1。打开 Assets/NanhuDistrict.unity，Nanhu → District 可切换校区和分区机位。本检查场景采用固定正交相机，关闭了原观察相机脚本。原图书馆版本 NanhuLibraryV7.unity 保留。本轮无内部施工。
+Audit.csv 比较 95 处 GIS 原始占地与 Unity 场景零标高基础网格的平面边界。图书馆使用退台和首层楼板，体育馆和南门100、101用保留的底图轮廓，非其可见外观。误差仅代表格式转换，不能视作实地精度或现状完整性。44个高度未知对象继续以橙色平面和描边呈现。
+Details.csv 的43栋仅更新外观表达。14 栋按未复核 OSM 层数显示等分层带，不主张实物层高或窗位。25 栋只显示屋面、墙面与边缘。大创园四栋咖啡色遮阳构件根据组团报道及照片近似，栋号对应、构件间距未核实。智苑食堂的2个出入口和1个外卖点依据 Entrances.geojson 定位，雨篷尺寸为显示示意。屋顶参考色取轮廓内缩3米后不少于3个卫星像元的中位数并与灰色混合，含树影和混合像元，不是装修原色。林木仅在森林多边形中示意分布，球场标线为符号，无现场尺寸依据。
+资料 © OpenStreetMap contributors ODbL 1.0 https://www.openstreetmap.org/copyright ，CNBH 2020 Wanben Wu https://zenodo.org/records/7824061 ，Contains modified Copernicus Sentinel data 2026。项目其他资料见 Assets/Evidence.txt。大创园 https://news.hubeidaily.net/pc/632794.html 。智园1舍维修 https://www.hbbidcloud.cn/hubei/jyxx/004001/004001001/20260420/87404972-06dd-4674-8991-d9e6c29ae26c.html 。仅作事实参考，不附原始照片。

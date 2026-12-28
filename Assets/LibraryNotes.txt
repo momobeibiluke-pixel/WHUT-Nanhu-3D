@@ -1,0 +1,12 @@
+NH-R20963987 南湖图书馆 · 心至楼 | V4
+Unity 6000.3.31f1。打开 Assets/NanhuLibrary.unity，编辑器 Nanhu → Library 里有南、北、东、西和中庭视角。旧场景 NanhuCampus.unity 保留。新增构件按 Reported → 图书馆 → Library V4 管理，老退台沿用，旧版楼体子节点关闭。
+外观依据华南理工大学建筑设计研究院公开项目，南北立面图42/43、剖面44、上层平面36–41及实景。仅查阅，未将原图作为贴图或收入压缩包。https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm
+平面由 OSM 主体矩形简化，中心 X44.43 Z92.47，旋转13.5度，约84.76×72.43米。© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/relation/20963987 。设计相对标高 0、6、11.4 至 54.6 每4.8米、顶端59.4米。高度与旧资料分歧见 StudyNotes.txt。图形水平进深、窗列位置、构件厚度、核心筒和玻璃顶范围、台阶分段、植物位置均为建模估算，不能用于测绘。东西立面共用相似构造，镂空网格未复刻校史篆字。南侧立字用系统字体近似。屋面、内庭和退台以外观为主，室内和地下室未建。无第一人称或新版碰撞验收，未做 Web 构建。
+东南转角　从斜角检查窗洞深度、退台和两面交接。
+南立面　以南立面图及主入口照片为依据，南侧连续柱列保留独立进深。
+北立面　依据北立面图分别布置门厅、馆名字墙和高窗。
+东立面　木色金属屏与白色外框分开建模，镂空纹样是抽象示意。
+西立面　东西侧参考同类构造，局部开窗差异待复核。
+南门近景　入口梁架、灯柱、阶梯与立字。字体以本机楷体示意。
+屋顶　屋顶绿化带、核心筒与中庭，植物为示意。
+内庭　庭院内壁、采光顶网格。下部阅览空间未建。

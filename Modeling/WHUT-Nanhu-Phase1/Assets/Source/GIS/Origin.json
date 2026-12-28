@@ -1,0 +1,11 @@
+{
+ "epsg": 32650,
+ "easting": 243528,
+ "northing": 3378456,
+ "axes": "X east, Z north; Y unverified",
+ "source": {
+  "timestamp_osm_base": "2026-12-26T10:20:36Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "note": "Served by backend: Overpass2"
+ }
+}

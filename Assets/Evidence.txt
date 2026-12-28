@@ -1,0 +1,21 @@
+# 南湖白模检查版
+Unity 6000.3.31f1，打开 Assets/NanhuWhite.unity。Nanhu 菜单中选择 Building lookup，按名称或 ID 检索，点击结果定位。Game 为全校视图。原 NanhuSurvey.unity 保留。
+白色 Estimated 为遥感示意，Reported 是图书馆主体。橙色 Pending 为缺高建筑，Podium 为基座，均未赋高。所有高度均未实测。图书馆内环在基座范围内，主体仅取 OSM 11 层分部和建筑轮廓的交集。按平地检查，地物层负偏移和线宽只为区分图层，不代表高程或路宽。未保证校界内现有建筑全部入图。
+## 数据
+- © OpenStreetMap contributors，ODbL 1.0，https://www.openstreetmap.org/copyright 。2026-12-26 数据快照，逐栋链接见 Buildings.csv。参考 WHUT-Nanhu-Phase1 中的 Origin.json。19 条 OSM 层数待复核，图书馆地上 11 层、地下 1 层。未按层数推算高度。
+- Wanben Wu，CNBH-10 m 2020，https://zenodo.org/records/7824061 ，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 。原文件 CNBH10m_X115Y31.tif MD5 a4600b0cfd4b97df42285f6a260db649。裁切为 CNBH_Nanhu.tif。取建筑内像元中心，0 至 200 米开区间筛选，至少 4 个且占比不低于 70%，中位数保留一位小数后取整。阈值为本项目质量筛选规则，不保证精度。教育超市一层与结果疑似冲突弃用。小楼、连廊、树木遮挡及年代差异均可造成偏差。不要作为测绘或施工依据。
+- 南湖图书馆 55.2 m 仅为二手线索，实际设计标高需核对。https://bkso.baidu.com/item/%E6%AD%A6%E6%B1%89%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%A6%E5%8D%97%E6%B9%96%E6%A0%A1%E5%8C%BA/3306899?fromModule=lemma_inlink 及 https://www.sohu.com/a/338196966_99975918
+## 实景资料
+- Lake.jpg，龙韵湖，2010-06-22，小满653200，原图未改，CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ ，https://commons.wikimedia.org/wiki/File%3A%E6%AD%A6%E6%B1%89%E7%90%86%E5%B7%A5_%E5%8D%97%E6%B9%96_%E9%BE%99%E9%9F%B5%E6%B9%96_-_panoramio_%281%29.jpg
+- 以下为实景和设计参考，版权归原作者，未取得贴图或再发布授权，仅记录入口。
+- 南湖图书馆外立面、剖面及平面 https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm?lang=en_US
+- 南湖体育馆和图书馆，白安宁摄影 https://news.sina.com.cn/c/2021-06-14/doc-ikqciyzi9509482.shtml
+- 南湖图书馆阶梯与校园小路，白安宁、王雨欣摄影 https://news.sina.cn/gn/2021-10-19/detail-iktzscyy0581368.d.html?wm=3049_0015
+- 体育中心、游泳馆场地 https://m.app.dawuhanapp.com/p/1520.html
+- 学校报道 2016 年南湖 9 号宿舍六层，有实景。旧楼号与今智园9舍尚需确认，未写入层数字段。https://news.whut.edu.cn/xysh/201603/t20160307_758587.shtml
+## 待匹配工程
+- 南湖工科综合实训中心二期，地上六层、地下一层，未匹配独立地块。https://www.hbbidcloud.cn/hubei/jyxx/004002/004002001/20260812/bc17e243-7df3-41c3-bcfa-5d9282e4e917.html
+- 学生食堂三期 24 m，未确认轮廓，未套用到已有食堂。https://www.hbtba.com/pro/pro.php?id=90fabe48-cc14-423e-a73c-8085e31ab60b
+- 东南侧学生宿舍一期，两栋宿舍与配电房，需核实位置及竣工情况。https://www.hbbidcloud.cn/shengbenji/jyxx/004002/004002001/20250908/fb8d5b06-2841-4eca-a15f-da247d11e7e6.html
+## 复算
+从 WHUT-Nanhu-Phase1 目录用 Work/lib 中的 Python 依赖运行 ../NanhuWhite/make.py，输入 BuildingDatabase.json、Assets/Source/GIS 和 Work/height.tif。该脚本只更新中间网格和清单，已有 Unity 场景不会自动覆盖。正式建模前需校方竣工图、楼牌和逐栋标高。当前内置渲染管线仅供检查。

@@ -1,0 +1,5 @@
+南湖图书馆 NH-R20963987 · 中庭剖面 V5
+Unity 6000.3.31f1，Assets/NanhuAtrium.unity。V4 对照场景 Assets/NanhuLibrary.unity。Nanhu → Atrium → Render section 导出三张检查图。剖面是实时相机裁切，能看到剖切面后方的墙，非测绘图。Reported 下的 Atrium V5 包含下部平台、结构、绿色垂幔、采光顶、上部露天庭院。外立面仍用 Library V4。
+资料 https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm
+华南理工大学建筑设计研究院，参考平面32–41、剖面44和室内、屋顶庭院实景。仅查阅，图纸和摄影未打包。© OpenStreetMap contributors ODbL 1.0，详见 Assets/Evidence.txt。
+剖面明示平台 +1.500、+3.000、+4.500 米，六层 +25.800 米。玻璃采光顶在六层附近，玻璃面自身标高、钢构截面及开间均为近似。图纸中的上部庭院开敞，下部室内中庭有顶。V4 的约30.6米顶面与下方实体块已停用，本版改为围合中庭，保留外围体块。中庭平面跨度、楼梯、栏杆、垂幔、座席及材质均为示意。未复原所有房间、家具、楼梯及地下室。没有新增第一人称。

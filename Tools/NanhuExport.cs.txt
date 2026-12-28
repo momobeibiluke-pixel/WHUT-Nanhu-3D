@@ -1,0 +1,23 @@
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+public class NanhuExport {
+ public static void Run(){
+  var scene=EditorSceneManager.OpenScene("Assets/NanhuBlender27.unity");
+  using(var w=new BinaryWriter(File.Create("campus.bin"))){
+   foreach(var f in scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<MeshFilter>())){
+    var r=f.GetComponent<MeshRenderer>();if(!r||!r.enabled||!f.sharedMesh)continue;
+    string key="Site";
+    for(var a=f.transform;a;a=a.parent)if(a.name.StartsWith("NH-"))key=a.name;
+    var m=f.sharedMesh;var col=r.sharedMaterial&&r.sharedMaterial.HasProperty("_Color")?r.sharedMaterial.color:Color.white;
+    var vs=m.vertices;var tris=m.triangles;
+    var b=System.Text.Encoding.UTF8.GetBytes(key);w.Write(b.Length);w.Write(b);
+    w.Write(col.r);w.Write(col.g);w.Write(col.b);w.Write(col.a);w.Write(tris.Length);
+    var matrix=f.transform.localToWorldMatrix;
+    foreach(var j in tris){var p=matrix.MultiplyPoint3x4(vs[j]);w.Write(p.x);w.Write(p.z);w.Write(p.y);}
+   }
+  }
+ }
+}

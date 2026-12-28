@@ -1,0 +1,603 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2483137389",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/2483137389",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3275472,
+     30.5134952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2483137390",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/2483137390",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3290246,
+     30.5132255
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2483137391",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/2483137391",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3273242,
+     30.5125881
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2483137392",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/2483137392",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3288018,
+     30.5123193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2733250601",
+    "name": "中信银行",
+    "source": "https://www.openstreetmap.org/node/2733250601",
+    "tags": {
+     "amenity": "atm",
+     "brand": "中信银行",
+     "brand:en": "China CITIC Bank",
+     "brand:wikidata": "Q38960",
+     "brand:zh": "中信银行",
+     "name": "中信银行",
+     "operator": "中信银行",
+     "operator:wikidata": "Q38960"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3231682,
+     30.5123358
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2733250602",
+    "name": "中国电信",
+    "source": "https://www.openstreetmap.org/node/2733250602",
+    "tags": {
+     "brand": "中国电信",
+     "brand:en": "China Telecom",
+     "brand:wikidata": "Q1073540",
+     "brand:zh": "中国电信",
+     "name": "中国电信",
+     "name:en": "China Telecom",
+     "name:zh": "中国电信",
+     "shop": "telecommunication"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3234798,
+     30.5123378
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2733250603",
+    "name": "中国移动",
+    "source": "https://www.openstreetmap.org/node/2733250603",
+    "tags": {
+     "brand": "中国移动",
+     "brand:en": "China Mobile",
+     "brand:wikidata": "Q741618",
+     "brand:zh": "中国移动",
+     "name": "中国移动",
+     "name:en": "China Mobile",
+     "name:zh": "中国移动",
+     "shop": "telecommunication"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3241312,
+     30.5144209
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2733250604",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/2733250604",
+    "tags": {
+     "amenity": "cafe"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3235007,
+     30.5124308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2733250605",
+    "name": "打印店",
+    "source": "https://www.openstreetmap.org/node/2733250605",
+    "tags": {
+     "name": "打印店",
+     "shop": "yes"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3234477,
+     30.5122981
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/2742035036",
+    "name": "尨韵湖石刻",
+    "source": "https://www.openstreetmap.org/node/2742035036",
+    "tags": {
+     "artwork_type": "sculpture",
+     "name": "尨韵湖石刻",
+     "tourism": "artwork"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3310572,
+     30.5146907
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/13860604488",
+    "name": "麦当劳",
+    "source": "https://www.openstreetmap.org/node/13860604488",
+    "tags": {
+     "amenity": "fast_food",
+     "brand": "麦当劳",
+     "brand:en": "McDonald's",
+     "brand:wikidata": "Q38076",
+     "brand:zh": "麦当劳",
+     "cuisine": "burger",
+     "name": "麦当劳",
+     "name:en": "McDonald's",
+     "name:zh": "麦当劳",
+     "takeaway": "yes"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3320638,
+     30.5110056
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/13860604489",
+    "name": "星巴克",
+    "source": "https://www.openstreetmap.org/node/13860604489",
+    "tags": {
+     "amenity": "cafe",
+     "brand": "星巴克",
+     "brand:en": "Starbucks",
+     "brand:wikidata": "Q37158",
+     "brand:zh": "星巴克",
+     "cuisine": "coffee_shop",
+     "name": "星巴克",
+     "name:en": "Starbucks",
+     "name:zh": "星巴克",
+     "takeaway": "yes"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3320603,
+     30.5109502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/13924074655",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/13924074655",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3304762,
+     30.5077752
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/13924074738",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/13924074738",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3297058,
+     30.5065573
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "node/13924074740",
+    "name": "",
+    "source": "https://www.openstreetmap.org/node/13924074740",
+    "tags": {
+     "amenity": "parking_entrance",
+     "parking": "underground"
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3304655,
+     30.5072968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/240617296",
+    "name": "",
+    "source": "https://www.openstreetmap.org/way/240617296",
+    "tags": {
+     "amenity": "parking",
+     "orientation": "perpendicular",
+     "parking": "street_side"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.330533,
+       30.5121174
+      ],
+      [
+       114.3304585,
+       30.5118096
+      ],
+      [
+       114.3304003,
+       30.5118201
+      ],
+      [
+       114.3304748,
+       30.5121279
+      ],
+      [
+       114.330533,
+       30.5121174
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/240617297",
+    "name": "",
+    "source": "https://www.openstreetmap.org/way/240617297",
+    "tags": {
+     "amenity": "parking",
+     "orientation": "perpendicular",
+     "parking": "street_side"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.3302262,
+       30.5114997
+      ],
+      [
+       114.3301689,
+       30.5115101
+      ],
+      [
+       114.330225,
+       30.5117395
+      ],
+      [
+       114.3302824,
+       30.5117291
+      ],
+      [
+       114.3302262,
+       30.5114997
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/240617298",
+    "name": "",
+    "source": "https://www.openstreetmap.org/way/240617298",
+    "tags": {
+     "amenity": "parking",
+     "orientation": "perpendicular",
+     "parking": "street_side"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.3301299,
+       30.5111043
+      ],
+      [
+       114.3300722,
+       30.5111148
+      ],
+      [
+       114.3301283,
+       30.5113441
+      ],
+      [
+       114.330186,
+       30.5113336
+      ],
+      [
+       114.3301299,
+       30.5111043
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/266507907",
+    "name": "将军桥",
+    "source": "https://www.openstreetmap.org/way/266507907",
+    "tags": {
+     "layer": "1",
+     "man_made": "bridge",
+     "name": "将军桥"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.3287908,
+       30.5156001
+      ],
+      [
+       114.3288958,
+       30.5155802
+      ],
+      [
+       114.3289934,
+       30.5155617
+      ],
+      [
+       114.3289824,
+       30.5155187
+      ],
+      [
+       114.3289399,
+       30.5153521
+      ],
+      [
+       114.3289256,
+       30.5152959
+      ],
+      [
+       114.3288703,
+       30.5153064
+      ],
+      [
+       114.3288327,
+       30.5153135
+      ],
+      [
+       114.3287281,
+       30.5153333
+      ],
+      [
+       114.3286753,
+       30.5153433
+      ],
+      [
+       114.3286308,
+       30.5153518
+      ],
+      [
+       114.3286424,
+       30.5153972
+      ],
+      [
+       114.3286882,
+       30.5155765
+      ],
+      [
+       114.3286986,
+       30.5156176
+      ],
+      [
+       114.3287908,
+       30.5156001
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/1518633075",
+    "name": "综合配电房",
+    "source": "https://www.openstreetmap.org/way/1518633075",
+    "tags": {
+     "name": "综合配电房",
+     "power": "substation"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.3273306,
+       30.5159255
+      ],
+      [
+       114.3276401,
+       30.5159626
+      ],
+      [
+       114.3276661,
+       30.5158012
+      ],
+      [
+       114.3273566,
+       30.5157642
+      ],
+      [
+       114.3273306,
+       30.5159255
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OSM": "way/1528623925",
+    "name": "",
+    "source": "https://www.openstreetmap.org/way/1528623925",
+    "tags": {
+     "amenity": "parking",
+     "orientation": "perpendicular",
+     "parking": "street_side"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.331868,
+       30.5138681
+      ],
+      [
+       114.3313654,
+       30.5135739
+      ],
+      [
+       114.3313033,
+       30.5136528
+      ],
+      [
+       114.3318059,
+       30.513947
+      ],
+      [
+       114.331868,
+       30.5138681
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

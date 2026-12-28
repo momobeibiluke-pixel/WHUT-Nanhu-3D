@@ -1,0 +1,12 @@
+# 南湖校区 V2 | NanhuStudy
+Unity 6000.3.31f1 内置渲染管线。打开 Assets/NanhuStudy.unity。NanhuWhite 和 NanhuSurvey 是旧版对照场景。
+在 Game 中按播放，右键拖动旋转，滚轮拉近远离，WASD 平移，M 在全校和图书馆之间切换，Home 复位。这是查看模型的轨道相机。Nanhu 菜单的 Building lookup 适用于编辑状态。
+## 图书馆 NH-R20963987
+设计单位为华南理工大学建筑设计研究院。核对已公开的平面、南北立面和剖面图（图 36–44），只保存建模参数，图纸没有获得再发布授权。来源 https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm
+剖面相对标高（米）为 B1 -4.800，1F ±0，2F 6，3F 11.4，4F 16.2，5F 21，6F 25.8，7F 30.6，8F 35.4，9F 40.2，10F 45，11F 49.8，12F 54.6，顶端 59.4。室外地面另标 -0.600。本文采用首层为场景零点，未作室外竖向调整。12F 标注与项目文字地上11层并存，不推定多一层常规使用楼层。55.2 仅留在旧版台账，未用于本版几何。地下层未建。
+基座与主体按 OSM 轮廓定向。以立面和剖面比例估算五级退台、入口玻璃和竖梃、南面窗带、中庭和四个上部体块。楼梯为示意分段，和细节厚度一样不代表实测尺寸。没有完成北、东、西三面幕墙和室内，未核对竣工状态。南面原图未用作贴图。
+## 范围与约束
+沿用 95 处候选，48 处 CNBH 2020 估算，1 处设计剖面，46 处继续留橙。继续核查的卓园、土木教学实验中心未获得能一一对应的高度。资料及授权参见 Assets/Evidence.txt，HeightEvidence.csv 为 V1。仅显示范围内已收录对象。
+道路 154 条线、慢行 58 条线，按校界裁切并融合。3 米和 1.4 米均为可视化符号宽度，无法用于测量。DEM 组默认隐藏。约30米栅格按源坐标转本地网格，高程减中心像元20米，不做夸张。仅检查起伏，不与平面模型叠用。高程来源 Mapzen Terrain Tiles / Skadi，详见 TerrainAttribution.txt。© OpenStreetMap contributors，ODbL 1.0。https://www.openstreetmap.org/copyright
+## 验收
+Unity 编辑器内生成并保存场景，导出近景和全校 PNG。短时播放检查 NanhuOrbit 和 Camera 启用成功。未逐键测试，也未构建 Web。运行时视角与编辑器截图的阴影距离可能不同。
