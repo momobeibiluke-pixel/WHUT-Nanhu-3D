@@ -30,20 +30,37 @@ Shader "Nanhu29/Fabric" {
  float2 uv=a.y>.65?p.xz:(a.x>a.z?p.zy:p.xy);
  float stone=step(.5,_Kind)*step(_Kind,1.5);
  float metal=step(1.5,_Kind)*step(_Kind,2.5);
+ float wood=step(3.5,_Kind)*step(_Kind,4.5);
  float2 q=uv/(1+stone);
+ if(wood>.5)q=uv*float2(1.7,.31);
  float3 base=_Color.rgb;
  float3 tex=tex2D(_Grain,q).rgb;
  float rough=tex2D(_Rough,q).r;
  float2 micro=tex2D(_NormalTex,q).rg-.5;
  float macro=tex2D(_Grain,uv*.073+float2(.17,.21)).r;
  float variation=dot(tex,float3(.3,.6,.1))-.5;
- base*=1+variation*(stone*.58+.24)+(macro-.5)*.12;
+ base*=1+variation*(stone*.58+.24-.20*metal)+(macro-.5)*(.12-.10*metal);
  float2 cell=uv/float2(1.5,1.2);
  float2 edge=min(frac(cell),1-frac(cell));
  float2 seam=saturate((.003+fwidth(cell)*.38-edge)/max(.0001,fwidth(cell)));
  if(_Kind<.5)base*=1-.26*max(seam.x,seam.y)*saturate(1-5*max(fwidth(cell.x),fwidth(cell.y)));
- if(metal>.5)base*=.99+.045*sin(uv.x*123+tex.g*4);
- n=normalize(n+float3(micro.x,micro.y,micro.y)*(.085+.11*stone));
+ if(metal>.5){
+  rough=.26+.22*rough; base*=1+.026*variation;
+ }
+ if(wood>.5){
+  float grain=tex2D(_Grain,q*float2(5,.65)).r;
+  base*=.96+.095*grain;rough=.43+.24*rough;
+ }
+ if(_Kind>4.5)base*=.91+.12*tex2D(_Grain,q*8).g;
+ if(stone>.5){
+  float2 st=uv/float2(1.2,.84);
+  float2 gap=abs(frac(st+.5)-.5);
+  float2 width=max(fwidth(st),.00001);
+  float2 lines=saturate((.0018-gap)/width+.5)*saturate(.012/width);
+  base*=1-.36*max(lines.x,lines.y);
+ }
+ float3 bump=a.y>.65?float3(micro.x,0,micro.y):(a.x>a.z?float3(0,micro.y,micro.x):float3(micro,0));
+ n=normalize(n+mul(bump,(float3x3)_NHLocal)*(.065+.14*stone-.042*metal));
  float3 view=normalize(_WorldSpaceCameraPos-i.world);
  float3 l=normalize(_WorldSpaceLightPos0.xyz);
  float shadow=SHADOW_ATTENUATION(i);
@@ -53,11 +70,11 @@ Shader "Nanhu29/Fabric" {
  float3 lit=base*(sky*occ*1.10+_LightColor0.rgb*lambert*shadow*.77);
  float3 h=normalize(view+l);
  float gloss=pow(saturate(dot(h,n)),lerp(23,95,1-rough));
- lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.36);
+ lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.27);
  float f=pow(1-saturate(dot(view,n)),4);
  if(metal>.5){
  float3 env=DecodeHDR(UNITY_SAMPLE_TEXCUBE_LOD(unity_SpecCube0,reflect(-view,n),4),unity_SpecCube0_HDR);
- lit+=env*(.07+.27*f);
+ lit+=env*(.082+.32*f);
  }
   float3 signDelta=(p-float3(0,7,-40))*float3(.135,.295,.31);
  float3 entryDelta=(p-float3(0,14,-34))*float3(.058,.084,.117);
@@ -65,7 +82,7 @@ Shader "Nanhu29/Fabric" {
  lit+=base*float3(1,.69,.37)*_NHNight*flood;
  float warm=saturate(1-abs(abs(p.x)-9.2)*.13)*saturate(1-abs(p.z+44)*.1);
  lit+=_NHNight*base*float3(1,.65,.34)*(.44*warm+.3*saturate(1-length(float2(p.x*.10,(p.z+40)*.16))));
- if(_Kind>2.5)lit+=_NHNight*float3(1,.71,.38);
+ if(_Kind>2.5&&_Kind<3.5)lit+=_NHNight*float3(1,.71,.38);
  if(stone>.5&&_NHWet>.1&&n.y>.6){
  float wet=saturate(.47+2.3*(macro-.43)+(.52-rough)*.84);
  float wave=ripple(p.xz*2.65)+ripple(p.zx*1.6+24);

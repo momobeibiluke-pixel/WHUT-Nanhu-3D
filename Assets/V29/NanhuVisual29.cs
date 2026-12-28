@@ -62,11 +62,20 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    }
    if(r.name=="Continuous white envelope")r.sharedMaterial=Finish("dedbd0");
    if(k=="V28_Steel"||k=="V28_Edge"||k=="V28_Lamp"||k=="BL18_112"){
-    var ms=r.sharedMaterials;ms[0]=Finish(k=="V28_Edge"?"b57e56":"885438",2);r.sharedMaterials=ms;
+    var ms=r.sharedMaterials;ms[0]=Finish(k=="V28_Edge"?"995e45":"80503e",4);r.sharedMaterials=ms;
    }
-   if(k=="V28_Rim")r.sharedMaterials=new[]{Finish("b89464",2),Finish("efdcb7",2)};
-   if(k=="V28_Plinth"||k=="V28_Base")r.sharedMaterial=Finish(k=="V28_Plinth"?"d0beaa":"91806f",1);
+   if(k=="V28_Rim")r.sharedMaterials=new[]{Finish("dad6cf",2),Finish("b6b3ac",2)};
+   if(k=="V28_Plinth"||k=="V28_Base")r.sharedMaterial=Finish(k=="V28_Plinth"?"c9c5bc":"817e78",1);
    if(k=="V28_Local13"||g=="Approach"&&r.name=="Stone"||g=="Entry stair"&&r.name=="Stone")r.sharedMaterial=Finish("b5ada2",1);
+   var mf=r.GetComponent<MeshFilter>();
+   string mesh=mf&&mf.sharedMesh?mf.sharedMesh.name:"";
+   if(mesh=="NH32_65"||mesh=="NH32_113"||g=="South portal"&&r.name=="Cap")r.sharedMaterial=Finish(mesh=="NH32_113"?"ab7053":"82503d",4);
+   if(mesh=="NH32_64"||mesh=="NH32_30"||mesh.StartsWith("NH32_68"))r.sharedMaterial=Finish("464745",2);
+   if(mesh.StartsWith("NH32_70"))r.sharedMaterial=Finish("bd9968",2);
+   if(mesh=="NH32_71")r.sharedMaterial=Finish("585756",2);
+   if(mesh=="NH32_73")r.sharedMaterial=Finish("55585a",5);
+   if(mesh=="NH32_13")r.sharedMaterial=Finish("b8b5af",1);
+   if(g=="02 Slabs and galleries"&&r.name=="Brass")r.sharedMaterial=Finish("99978e",2);
    if(k=="BL27C_24")r.sharedMaterial=Finish("ddcaae",3);
   }
   Garden();Plant();
@@ -75,7 +84,7 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    l.range=11;l.color=new Color(1,.73f,.45f);bulbs.Add(l);
   }
   probe=Child("South court reflection",new Vector3(0,9,-44)).AddComponent<ReflectionProbe>();
-  probe.size=new Vector3(115,92,112);probe.resolution=128;probe.mode=ReflectionProbeMode.Realtime;
+  probe.size=new Vector3(115,92,112);probe.resolution=256;probe.mode=ReflectionProbeMode.Realtime;
   probe.refreshMode=ReflectionProbeRefreshMode.ViaScripting;probe.timeSlicingMode=ReflectionProbeTimeSlicingMode.NoTimeSlicing;
   probe.farClipPlane=350;probe.boxProjection=true;
   water=new RenderTexture(640,360,16,RenderTextureFormat.ARGB32){useMipMap=true,autoGenerateMips=true};water.Create();
@@ -90,7 +99,7 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   Shader.SetGlobalFloat("_NHNight",day?0:rain?1:.65f);Shader.SetGlobalFloat("_NHWet",rain?1:0);
   sun.transform.rotation=lib.rotation*Quaternion.Euler(day?36:rain?43:12,day?31:rain?-20:61,0);
   sun.color=day?new Color(1,.947f,.86f):rain?new Color(.49f,.64f,.91f):new Color(1,.58f,.31f);
-  sun.intensity=day?.86f:rain?.2f:.78f;sun.shadows=LightShadows.Soft;sun.shadowStrength=rain?.35f:.85f;
+  sun.intensity=day?.86f:rain?.2f:.78f;sun.shadows=LightShadows.Soft;sun.shadowBias=.028f;sun.shadowNormalBias=.23f;sun.shadowStrength=rain?.35f:.85f;
   RenderSettings.ambientMode=AmbientMode.Trilight;
   RenderSettings.ambientSkyColor=day?new Color(.62f,.69f,.79f):rain?new Color(.214f,.287f,.39f):new Color(.51f,.48f,.59f);
   RenderSettings.ambientEquatorColor=day?new Color(.47f,.45f,.423f):rain?new Color(.137f,.18f,.26f):new Color(.4f,.31f,.32f);

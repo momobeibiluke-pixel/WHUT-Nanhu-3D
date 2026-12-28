@@ -32,6 +32,18 @@ public class NanhuWalk:MonoBehaviour {
   path=Application.persistentDataPath;
   if(testing){path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Walk"));Directory.CreateDirectory(path);File.WriteAllText(path+"/test.txt","start\n");}
 
+  // Extend the approach collision surface to the visible plaza.
+  var approach=new GameObject("South approach collision");
+  approach.transform.SetParent(hall,false);approach.layer=28;
+  var paving=approach.AddComponent<BoxCollider>();
+  paving.center=new Vector3(0,-.09f,-60f);paving.size=new Vector3(22,.18f,16.17f);
+  foreach(var f in hall.parent.GetComponentsInChildren<MeshFilter>()){
+   if(!f.sharedMesh||!f.sharedMesh.name.StartsWith("NH32_"))continue;
+   string group=f.transform.parent.name;
+   if(group=="South doors"||group.StartsWith("Slide ")){
+    var c=f.GetComponent<MeshCollider>();if(c)c.sharedMesh=f.sharedMesh;
+   }
+  }
   LightMode(false);JumpTo(0);
  }
  void JumpTo(int i){
@@ -66,7 +78,7 @@ public class NanhuWalk:MonoBehaviour {
   bool fast=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
   if(testing){dt=1/60f;Test(ref move,ref fast);}
   Vector3 local=hall.InverseTransformPoint(transform.position);
-  if(local.y<-.4||local.y>63||Mathf.Abs(local.x)>44||local.z < -52||local.z>37)JumpTo(0);
+  if(local.y<-.4||local.y>63||Mathf.Abs(local.x)>44||local.z < -67.6f||local.z>37)JumpTo(0);
   float opening=Mathf.Abs(local.x)<3.4f&&Mathf.Abs(local.z+26.82f)<2.45f&&local.y<8 ? 1:0;
   door=Mathf.MoveTowards(door,opening,3.4f*dt);
   for(int j=0;j<sliding.Length;j++)sliding[j].localPosition=Vector3.right*(j==0?-1:1)*door*1.96f;
@@ -116,7 +128,7 @@ public class NanhuWalk:MonoBehaviour {
    shade.gameObject.SetActive(ground);
    if(ground)shade.position=floor.point+Vector3.up*.009f;
   }
-  Vector3 pivot=transform.position+Vector3.up*(first?1.21f:1.10f);
+  Vector3 pivot=transform.position+Vector3.up*(first?1.65f:1.10f);
   var rotation=Quaternion.Euler(pitch,yaw,0);var dir=rotation*Vector3.back;
   float d=first?0:zoom;
   if(d>0&&Physics.SphereCast(pivot,.14f,dir,out var hit,d,Solid,QueryTriggerInteraction.Ignore))d=Mathf.Max(.05f,hit.distance-.07f);

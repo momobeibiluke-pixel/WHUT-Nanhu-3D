@@ -65,3 +65,7 @@ V29 在 V28 模型之上增加运行时材质、广场铺装、实例化植被�
 
 ## 2026-12-28 · 图书馆 V30
 [复查与同机位对比](Reviews/2026-12-28/Library-V30/README.md)。保留 archive/library-v29。V30/NanhuLibrary.blend 修正馆名凹底、南门侧墙、顶棚竖件、幕墙转角、楼板、台基、栏杆及重复屏风。Assets/Library30.asset 已接入 NanhuBlender27 和 NanhuWalk。下一步核实字面实测深度，扩大台阶与屋顶碰撞走测，评估近景新增三角面开销。
+
+
+## 2026-12-28 · 图书馆 V32
+[入口近景、走查与性能记录](Reviews/2026-12-28/Library-V32/README.md)。合并 3b24bd8 和本地 V30 后，更新馆名、支座、幕墙、自动门、踏步和栏杆。V32/NanhuLibrary.blend 与 Assets/Library32.asset 已接入主场景和漫游场景。下一步获取南门五金与檐底细部依据，补独立客户端性能测试。
