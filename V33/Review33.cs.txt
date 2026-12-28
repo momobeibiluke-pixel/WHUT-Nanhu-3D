@@ -96,12 +96,12 @@ public static class Review33{
  foreach(string line in poses){
  var a=line.Split(' ');var v=a.Skip(1).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
  cam.orthographic=a[0].EndsWith("Ortho");cam.orthographicSize=v[6];
- if(a[0].StartsWith("photo")||a[0]=="match"||a[0]=="endL"){
+ if(a[0].StartsWith("photo")||(a[0]=="match"||a[0]=="fit")||a[0]=="endL"){
  cam.targetTexture=null;rt.Release();
- int height=a[0]=="photo1"?1322:a[0]=="photo2"?1602:a[0]=="match"?1211:1080;int width=a[0]=="match"?1700:a[0]=="endL"?1920:2160;
+ int height=a[0]=="photo1"?1322:a[0]=="photo2"?1602:(a[0]=="match"||a[0]=="fit")?1211:1080;int width=(a[0]=="match"||a[0]=="fit")?1700:a[0]=="endL"?1920:2160;
  rt=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32);rt.antiAliasing=4;rt.Create();cam.targetTexture=rt;cam.aspect=(float)width/height;
  }
- View(new Vector3(v[0],v[1],v[2]),new Vector3(v[3],v[4],v[5]),v[6]);cam.ResetProjectionMatrix();var mat=cam.projectionMatrix;if(a[0]=="match")mat.m12=.742f;if(a[0].StartsWith("low"))mat.m12=.42f;cam.projectionMatrix=mat;Snap(a[0]);
+ View(new Vector3(v[0],v[1],v[2]),new Vector3(v[3],v[4],v[5]),v[6]);cam.ResetProjectionMatrix();var mat=cam.projectionMatrix;if((a[0]=="match"||a[0]=="fit"))mat.m12=.742f;if(a[0]=="fit"){mat.m02=1f-829f/850f;mat.m12=1054f/605.5f-1f;}if(a[0].StartsWith("low"))mat.m12=.42f;cam.projectionMatrix=mat;Snap(a[0]);
  }
  Debug.Log("RESULT33 "+prefix+" "+poses.Length);
  EditorApplication.Exit(0);

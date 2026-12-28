@@ -5,7 +5,7 @@ from PIL import Image
 s=sys.argv[1];root=Path(sys.argv[2]);p=root/'shots33'
 base='base' if s=='A' else chr(ord(s)-1)
 R=Path('Reviews/2026-12-28/Library-V33');d=R/s
-names=dict(A='westBase westN westS eastN eastS westIn eastIn core corner westOrtho eastOrtho wZoomOrtho eZoomOrtho',B='match endL endR lowL lowR soffit fromHall joint doors gate stair photo1 photo2 southOrtho',C='northOrtho northWord northOver northDoor northSide lower core hall',D='southOrtho northOrtho steps middle spiral read court patio roof sky atrium terrace westIn eastIn handrail rail front')
+names=dict(A='westBase westN westS eastN eastS westIn eastIn core corner westOrtho eastOrtho wZoomOrtho eZoomOrtho',B='fit match endL endR lowL lowR soffit fromHall joint doors gate stair photo1 photo2 southOrtho',C='northOrtho northWord northOver northDoor northSide lower core hall',D='southOrtho northOrtho steps middle spiral read court patio roof sky atrium terrace westIn eastIn handrail rail front')
 for name in names[s].split():
  for tag,phase in [('before',base),('after',s)]:
   src=p/(phase+'-'+name+'.jpg')
@@ -49,3 +49,4 @@ if s in 'BCD':
 with (d/'pairs.md').open('w',encoding='utf8') as f:
  print(f'# {s} · 同机位晴天对照\n\n|机位|前 · {base}|后 · {s}|\n|---|---|---|',file=f)
  for name in names[s].split():print(f'|{name}|![前](before-{name}.jpg)|![后](after-{name}.jpg)|',file=f)
+
