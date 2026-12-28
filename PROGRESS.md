@@ -61,3 +61,7 @@ python Tools/index_reviews.py 2026-12-28
 [31 张同机位对照与实测](Reviews/2026-12-28/Library-V29/README.md) · [素材许可](V29/LICENSES.md)
 
 V29 在 V28 模型之上增加运行时材质、广场铺装、实例化植被、天空、反射探针与雨夜效果。打开 NanhuBlender27 或 NanhuWalk 进入播放模式，按 L 切换晴天、黄昏和雨夜。V28 的场景文件、Blender 模型和碰撞体保留。两场景已切换天气，漫游三轮双向穿行和自动门复核通过。广场雨夜帧时间由晴天的 5.385 ms 升至 8.423 ms，优先优化镜像渲染。独立构建、实际显存驻留与极端角度玻璃排序仍待验证。博学主楼未动。
+
+
+## 2026-12-28 · 图书馆 V30
+[复查与同机位对比](Reviews/2026-12-28/Library-V30/README.md)。保留 archive/library-v29。V30/NanhuLibrary.blend 修正馆名凹底、南门侧墙、顶棚竖件、幕墙转角、楼板、台基、栏杆及重复屏风。Assets/Library30.asset 已接入 NanhuBlender27 和 NanhuWalk。下一步核实字面实测深度，扩大台阶与屋顶碰撞走测，评估近景新增三角面开销。
