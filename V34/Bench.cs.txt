@@ -1,0 +1,29 @@
+using UnityEngine;
+using System.IO;
+using System.Reflection;
+[DefaultExecutionOrder(400)]
+public class Bench:MonoBehaviour{
+ [RuntimeInitializeOnLoadMethod] static void Boot(){
+ var a=System.Environment.GetCommandLineArgs();int j=System.Array.IndexOf(a,"-bench34");
+ if(j>=0)new GameObject("Test").AddComponent<Bench>().tag34=a[j+1];}
+ string tag34;int f;NanhuWalk w;StreamWriter log;
+ void Set(string n,object v)=>typeof(NanhuWalk).GetField(n,BindingFlags.NonPublic|BindingFlags.Instance).SetValue(w,v);
+ void Start(){Application.runInBackground=true;QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;w=FindFirstObjectByType<NanhuWalk>();log=new StreamWriter(tag34+".csv");log.WriteLine("frame,ms,x,y,z,hit,grounded,eye,door,width,height");log.AutoFlush=true;}
+ RenderTexture rt;
+ void LateUpdate(){
+ if(!rt){rt=new RenderTexture(1280,720,24);rt.antiAliasing=4;rt.Create();w.eye.targetTexture=rt;}
+ w.eye.Render();
+ if(f==150||f==615||f==778||f==915||f==1000){
+ RenderTexture.active=rt;var t=new Texture2D(1280,720,TextureFormat.RGB24,false);t.ReadPixels(new Rect(0,0,1280,720),0,0);t.Apply();File.WriteAllBytes(tag34+f+".png",t.EncodeToPNG());Destroy(t);RenderTexture.active=null;}
+ }
+ void Update(){
+ if(f==0){w.motor.enabled=false;w.transform.position=w.hall.TransformPoint(5.62f,.07f,-60);w.motor.enabled=true;Set("first",true);Set("help",false);}
+ var p=w.hall.InverseTransformPoint(w.transform.position);
+ float dx=p.z> -38.4f?Mathf.Clamp(-p.x,-.044f,.044f):0;
+ Vector3 d=f<65?Vector3.zero:p.z< -28.45f?new Vector3(dx,0,.044f):p.x<9?new Vector3(.042f,0,0):Vector3.zero;
+ Set("yaw",w.hall.eulerAngles.y+(p.z< -28.45?0:Mathf.Clamp(p.x*23,0,202)));Set("pitch",p.z< -39?-9f:3f);
+ if(f==885)Set("first",false);if(f==940)Set("first",true);
+ var flags=w.motor.Move(w.hall.TransformDirection(d+Vector3.down*.018f));
+ if(f>=64)log.WriteLine(System.FormattableString.Invariant($"{f},{Time.unscaledDeltaTime*1000:F3},{p.x:F3},{p.y:F3},{p.z:F3},{flags.HasFlag(CollisionFlags.Sides)},{w.motor.isGrounded},{w.hall.InverseTransformPoint(w.eye.transform.position).y:F2},{w.sliding[1].localPosition.x:F2},{Screen.width},{Screen.height}"));
+ if(f++==1050){log.Close();Application.Quit();}}
+}

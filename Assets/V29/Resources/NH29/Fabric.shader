@@ -54,6 +54,14 @@ Shader "Nanhu29/Fabric" {
  if(_Kind>4.5)base*=.91+.12*tex2D(_Grain,q*8).g;
  if(stone>.5){
   float2 st=uv/float2(1.2,.84);
+  if(a.y>.65 && p.z>=-32.666 && p.z<=-26.899 && abs(p.x)<=10.701 && abs(p.y-6)<.03){
+   st.y=uv.y/.84;
+   float2 tile=floor(st);
+   float2 offset=float2(hash(tile),hash(tile+31));
+   float3 chip=tex2D(_Grain,q+offset).rgb;
+   base*=.88+.18*chip+.038*(offset.x-.5);
+   rough=saturate(rough+.08);
+  }
   float2 gap=abs(frac(st+.5)-.5);
   float2 width=max(fwidth(st),.00001);
   float2 lines=saturate((.0018-gap)/width+.5)*saturate(.012/width);

@@ -1,0 +1,30 @@
+{
+  "pre": {
+    "median": 4.142,
+    "p95": 5.084,
+    "max": 81.09,
+    "door": 1.96
+  },
+  "post": {
+    "median": 4.03,
+    "p95": 4.931,
+    "max": 83.889,
+    "door": 1.96
+  },
+  "Walk33": [
+    "ROUTE33 side=0 finish=(-41.62, 6.03, 28.05) grounded=True",
+    "ROUTE33 side=1 finish=(41.62, 6.03, -28.05) grounded=True",
+    "ROUTE33 side=2 finish=(-27.00, 0.02, 30.80) grounded=True",
+    "ROUTE33 side=3 finish=(27.00, 0.02, 30.80) grounded=True",
+    "ROUTE33 side=4 finish=(-36.64, 6.03, -12.94) grounded=True",
+    "ROUTE33 side=5 finish=(36.64, 6.03, -12.94) grounded=True",
+    "V33 entered (0.00, 6.03, -21.98)",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True"
+  ],
+  "Import33": [
+    "IMPORT33 NanhuBlender27 8 74832 => 78406",
+    "IMPORT33 NanhuWalk 8 74832 => 78406"
+  ]
+}
