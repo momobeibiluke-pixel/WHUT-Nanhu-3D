@@ -36,7 +36,7 @@ Shader "Nanhu29/Fabric" {
  bool entrance=abs(p.x)<13.1 && p.z< -26.7 && p.z> -52.1 && p.y<25.6;
  float2 slab=floor(uv/float2(1.2,.84));
  float2 seed=frac(sin(float2(dot(slab,float2(12.23,37.78)),dot(slab,float2(39.32,97.31))))*1345.75);
- if(stone>.5&&entrance)q+=seed;
+ if(stone>.5)q+=seed;
  float3 base=_Color.rgb;
  float3 tex=tex2D(_Grain,q).rgb;
  float rough=tex2D(_Rough,q).r;
@@ -47,7 +47,7 @@ Shader "Nanhu29/Fabric" {
  float2 cell=uv/float2(1.5,1.2);
  float2 edge=min(frac(cell),1-frac(cell));
  float2 seam=saturate((.003+fwidth(cell)*.38-edge)/max(.0001,fwidth(cell)));
- if(_Kind<.5)base*=1-.26*max(seam.x,seam.y)*saturate(1-5*max(fwidth(cell.x),fwidth(cell.y)));
+ if(_Kind<.5)base*=1-.085*max(seam.x,seam.y)*saturate(1-5*max(fwidth(cell.x),fwidth(cell.y)));
  if(metal>.5){
   rough=.26+.22*rough; base*=1+.026*variation;
  }
@@ -63,7 +63,11 @@ Shader "Nanhu29/Fabric" {
    micro*=float2(1.2,.23);rough=.74+.15*rough;
   }else{float grain=tex2D(_Grain,q*float2(5,.65)).r;base*=.96+.095*grain;rough=.43+.24*rough;}
  }
- if(_Kind>4.5)base*=.91+.12*tex2D(_Grain,q*8).g;
+ if(_Kind>5.5){
+  float moss=tex2D(_Grain,uv*.17).r;
+  base*=lerp(float3(.72,.78,.69),float3(1.12,1.07,.92),moss);
+  base*=.64+.37*macro+.34*tex2D(_Grain,q*2).g;
+ } else if(_Kind>4.5)base*=.91+.12*tex2D(_Grain,q*8).g;
  if(stone>.5){
   float2 st=uv/float2(1.2,.84);
   if(entrance){
@@ -86,6 +90,20 @@ Shader "Nanhu29/Fabric" {
  float3 sky=lerp(unity_AmbientGround.rgb,unity_AmbientSky.rgb,saturate(.54+.46*n.y));
  float lambert=saturate(dot(n,l));
  float3 lit=base*(sky*occ*1.10+_LightColor0.rgb*lambert*shadow*.77);
+ if(_Kind<.5){
+  float recess=max(saturate((42.32-abs(p.x))*.44),0);
+  recess=min(recess,saturate((36.15-abs(p.z))*.46));
+  float wash=tex2D(_Grain,float2(uv.x*.45,uv.y*.062)).g;
+  if(abs(p.x)<34&&abs(p.z)<25)recess*=.22;
+  lit*=lerp(float3(1,1,1),float3(.72,.755,.80),recess*(1-shadow*.45));
+  lit*=.965+.065*wash;
+ }
+ // Indirect daylight in covered spaces, attenuated over the distance to the exterior.
+ float edgeDistance=min(40-abs(p.x),33-abs(p.z));
+ if(edgeDistance>0&&p.y>5.5&&p.y<54){
+  float bounce=saturate(edgeDistance*.65)*(.105+.15*exp(-.16*edgeDistance));
+  lit+=base*float3(1,.96,.88)*bounce*(1-saturate(_NHNight));
+ }
  float3 h=normalize(view+l);
  float gloss=pow(saturate(dot(h,n)),lerp(23,95,1-rough));
  lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.27)*(wood>.5&&entrance?.24:1);

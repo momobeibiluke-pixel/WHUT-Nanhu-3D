@@ -1,0 +1,31 @@
+{
+  "B": {
+    "median": 4.043,
+    "p95": 5.094,
+    "max": 85.336
+  },
+  "C": {
+    "median": 3.668,
+    "p95": 4.242,
+    "max": 78.755
+  },
+  "Walk33": [
+    "ROUTE33 side=0 finish=(-41.62, 6.03, 28.05) grounded=True",
+    "ROUTE33 side=1 finish=(41.62, 6.03, -28.05) grounded=True",
+    "ROUTE33 side=2 finish=(-27.00, 0.02, 30.80) grounded=True",
+    "ROUTE33 side=3 finish=(27.00, 0.02, 30.80) grounded=True",
+    "ROUTE33 side=4 finish=(-36.64, 6.03, -12.94) grounded=True",
+    "ROUTE33 side=5 finish=(36.64, 6.03, -12.94) grounded=True",
+    "V33 entered (0.00, 6.03, -21.98)",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True",
+    "V33 walk enter=True close inside=True leave=True finish=(0.00, 6.02, -32.00) closed=True"
+  ],
+  "finalC": [
+    "SH34 Fabric True False",
+    "SH34 Leaves True False",
+    "SH34 Glazing True False",
+    "SH34 Sky True False",
+    "RESULT33 finalC 28"
+  ]
+}

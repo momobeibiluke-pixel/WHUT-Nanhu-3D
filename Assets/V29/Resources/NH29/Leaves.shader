@@ -11,7 +11,7 @@ Shader "Nanhu29/Leaves" {
 
  struct Input{float2 uv_MainTex;float4 color:COLOR;};
  void surf(Input i,inout SurfaceOutput o){
- o.Albedo=tex2D(_MainTex,i.uv_MainTex).rgb*i.color.rgb;
+ o.Albedo=tex2D(_MainTex,i.uv_MainTex).rgb*i.color.rgb*float3(.81,.89,1.04);
  o.Alpha=tex2D(_Cutout,i.uv_MainTex).r;
  }
  ENDCG

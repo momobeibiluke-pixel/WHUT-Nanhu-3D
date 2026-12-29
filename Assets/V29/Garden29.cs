@@ -24,12 +24,15 @@ public sealed partial class NanhuVisual29{
   leaf.SetTexture("_MainTex",Tex("shrub_01_diff_1k"));leaf.SetTexture("_Cutout",Tex("shrub_01_alpha_1k"));
   var close=Foliage(555);var far=Foliage(115);
   void Cluster(Vector3 p,float scale,float height){
+   float f=Mathf.Sin(p.x*1.71f+p.z*3.39f);
+   if(scale>1.2f){scale*=1+.16f*f;height*=1-.13f*f;}
+   else {height*=1+.19f*f;p.y+=.06f*f;}
    var plant=Child("Leaf cluster",p);plant.transform.localRotation=Quaternion.Euler(0,Random.Range(0,360),0);
    plant.transform.localScale=new Vector3(scale,height,scale*Random.Range(.79f,1.07f));
    Renderer Part(Mesh m){
     var obj=new GameObject("Leaves");obj.transform.SetParent(plant.transform,false);
     obj.AddComponent<MeshFilter>().sharedMesh=m;var r=obj.AddComponent<MeshRenderer>();r.sharedMaterial=leaf;
-    r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off;return r;
+    r.shadowCastingMode=scale>1.22f?UnityEngine.Rendering.ShadowCastingMode.TwoSided:UnityEngine.Rendering.ShadowCastingMode.Off;r.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off;return r;
    }
    var lod=plant.AddComponent<LODGroup>();lod.SetLODs(new[]{new LOD(.055f,new[]{Part(close)}),new LOD(.004f,new[]{Part(far)})});lod.RecalculateBounds();
   }
@@ -941,6 +944,27 @@ public sealed partial class NanhuVisual29{
    Cluster(new Vector3(44.009f,5.344f,-33.509f),0.461f,0.310f);
    Cluster(new Vector3(41.259f,5.444f,-39.452f),0.652f,0.438f);
    Cluster(new Vector3(38.874f,5.440f,-39.784f),0.643f,0.433f);
+  // Three planting beds per side, separated by two paths. Retain entrance sightlines.
+  Random.InitState(34419);
+  foreach(int side in new[]{-1,1}){
+   foreach(float z in new[]{-52f,-44f,-36f,-28f,-14f,-5f,4f,12f,28f,37f,44f}){
+    var root=new Vector3(side*Random.Range(58.8f,65.3f),-.515f,z+Random.Range(-1.2f,1.2f));
+    float h=Random.Range(6.3f,11.7f);
+    var fork=root+new Vector3(Random.Range(-.33f,.33f),h*.39f,.19f);
+    Branch(root,fork,h*.035f);
+    for(int j=0;j<6;j++){
+     float az=j*60+Random.Range(-22,22);
+     Vector3 dir=Quaternion.Euler(0,az,0)*Vector3.right;
+     var tip=fork+dir*h*Random.Range(.13f,.29f)+Vector3.up*h*Random.Range(.17f,.40f);
+     Branch(fork,tip,h*.014f);
+     Cluster(tip,h*Random.Range(.145f,.248f),h*Random.Range(.16f,.245f));
+     var twig=tip+dir*(h*.125f)+Vector3.up*(.6f+.43f*Mathf.Sin(j+z));
+     Branch(tip,twig,.052f);Cluster(twig,.91f,.86f);
+    }
+    Cluster(fork+Vector3.up*h*.45f,h*.26f,h*.25f);
+    for(int j=0;j<4;j++)Cluster(root+new Vector3(Random.Range(-1.6f,1.6f),.38f,Random.Range(-1.2f,1.2f)),Random.Range(.48f,1.2f),Random.Range(.48f,.78f));
+   }
+  }
   Random.state=saved;
  }
 }

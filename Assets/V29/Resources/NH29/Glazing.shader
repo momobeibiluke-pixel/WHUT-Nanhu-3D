@@ -3,11 +3,13 @@ Shader "Nanhu29/Glazing" {
  SubShader{ Tags{"Queue"="Transparent" "RenderType"="Transparent"}
  Pass{Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Back
  CGPROGRAM
+ #pragma target 3.5
  #pragma vertex vert
  #pragma fragment frag
  #pragma multi_compile_fog
  #include "UnityCG.cginc"
  #include "UnityStandardUtils.cginc"
+ samplerCUBE _WestCourt,_EastCourt;float _SideBound;
  float _NHNight,_Portal,_Door;float4x4 _NHLocal;
  struct data{float4 pos:SV_POSITION;float3 world:TEXCOORD0;float3 normal:TEXCOORD1;UNITY_FOG_COORDS(2)};
  data vert(appdata_base v){data o;o.world=mul(unity_ObjectToWorld,v.vertex).xyz;o.pos=UnityObjectToClipPos(v.vertex);o.normal=UnityObjectToWorldNormal(v.normal);UNITY_TRANSFER_FOG(o,o.pos);return o;}
@@ -21,6 +23,11 @@ Shader "Nanhu29/Glazing" {
  ray=BoxProjectedCubemapDirection(ray,i.world,unity_SpecCube0_ProbePosition,unity_SpecCube0_BoxMin,unity_SpecCube0_BoxMax);
  #endif
  float3 env=DecodeHDR(UNITY_SAMPLE_TEXCUBE_LOD(unity_SpecCube0,ray,.85),unity_SpecCube0_HDR);
+ if(_SideBound>.5 && abs(p.x)>37 && abs(p.z)<33 && p.y<17){
+  float3 dir=reflect(-v,n);
+  float3 court=p.x<0?texCUBElod(_WestCourt,float4(dir,1)).rgb:texCUBElod(_EastCourt,float4(dir,1)).rgb;
+  env=lerp(env,court,.85*saturate((17-p.y)/6));
+ }
  float band=floor((p.y-6)/4.5);
  float rooms=frac(sin(dot(float2(floor((p.x+p.z)*.2),band),float2(31.4,17.1)))*1207);
  float glow=lerp(.28,1,smoothstep(.24,.36,rooms));
@@ -30,6 +37,15 @@ Shader "Nanhu29/Glazing" {
   float grazing=pow(1-saturate(dot(n,v)),2);
   glass=lerp(glass,env*(.73+.39*grazing)+float3(.072,.108,.124),.8);
   f=.16+.69*grazing;
+ }
+ if(lobby<.5){
+  float angle=pow(1-saturate(dot(n,v)),3);
+  float horizon=saturate(.52+.48*ray.y);
+  float3 sky=lerp(float3(.115,.148,.165),float3(.49,.63,.765),horizon);
+  glass=lerp(.61*env+.24*sky+float3(.036,.056,.066),glass,saturate(_NHNight));
+  float inner=step(abs(p.x),34)*step(abs(p.z),19);
+  f=lerp(.138+.76*angle,-.234+.77*angle,inner);
+  glass*=lerp(1,.84,inner);
  }
  UNITY_APPLY_FOG(i.fogCoord,glass);
  return float4(glass,saturate(lerp(.39,.128,lobby)+.82*f+_NHNight*(.33-lobby*.19)));

@@ -20,7 +20,20 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
  Transform lib;
  Light sun;
  Material grade,sky;
- ReflectionProbe probe;
+ ReflectionProbe probe,westProbe,eastProbe;
+ ReflectionProbe SideProbe(float x){
+  var r=Child("Side court reflection",new Vector3(x,9,-3)).AddComponent<ReflectionProbe>();
+  r.size=Vector3.one;r.resolution=256;r.mode=ReflectionProbeMode.Realtime;
+  r.refreshMode=ReflectionProbeRefreshMode.ViaScripting;r.timeSlicingMode=ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+  r.farClipPlane=250;r.nearClipPlane=.4f;return r;
+ }
+ void LateUpdate(){
+  if(westProbe&&westProbe.texture&&eastProbe.texture){
+   Shader.SetGlobalTexture("_WestCourt",westProbe.texture);
+   Shader.SetGlobalTexture("_EastCourt",eastProbe.texture);
+   Shader.SetGlobalFloat("_SideBound",1);
+  }
+ }
  RenderTexture water;
  NanhuWalk walk;
  readonly List<Material> owned=new List<Material>();
@@ -67,12 +80,21 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
     m.SetColor("_EmissionColor",skylight?new Color(.19f,.24f,.207f):cloth?new Color(.07f,.2f,.095f):r.name=="Mint"?new Color(.135f,.24f,.155f):new Color(1.5f,1.38f,1.22f));
    }
    if(g=="07 Shelves and ceiling lights" && r.name=="Frame")r.sharedMaterial=Finish("414342",2);
+   if(g=="Upper open court"||g=="01 Terrace ring"||g=="02 Slabs and galleries"||g=="North portal"||g=="East returns"||g=="West returns"||g=="South relief"||g=="North fins"){
+    if(r.name=="Frame")r.sharedMaterial=Finish("45494b",2);
+    if(r.name=="Ivory")r.sharedMaterial=Finish("e6e5df");
+    if(r.name=="Wood")r.sharedMaterial=Finish("745343",4);
+    if(r.name=="Stone")r.sharedMaterial=Finish("b9b5aa",1);
+    if(r.name=="Paving")r.sharedMaterial=Finish("c3bfb7",1);
+    if(r.name=="Lawn")r.sharedMaterial=Finish("647448",6);
+    if(g=="Upper open court"&&r.name=="Glass")r.sharedMaterial=Glass(0);
+   }
    if(k=="Nanhu24SharedGlass"){
     if(g=="South portal")r.sharedMaterial=Glass(1);
     else if(g=="South doors"||g.StartsWith("Slide "))r.sharedMaterial=Glass(2);
     else if(g=="South relief"||g=="North fins"||g=="East returns"||g=="West returns"||g=="North portal")r.sharedMaterial=Glass(0);
    }
-   if(r.name=="Continuous white envelope")r.sharedMaterial=Finish("dedbd0");
+   if(r.name=="Continuous white envelope")r.sharedMaterial=Finish("ebeae5");
    if(k=="V28_Steel"||k=="V28_Edge"||k=="V28_Lamp"||k=="BL18_112"){
     var ms=r.sharedMaterials;ms[0]=Finish(k=="V28_Edge"?"995e45":"80503e",4);r.sharedMaterials=ms;
    }
@@ -90,18 +112,51 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    if(g=="02 Slabs and galleries"&&r.name=="Brass")r.sharedMaterial=Finish("99978e",2);
    if(k=="BL27C_24")r.sharedMaterial=Finish("ddcaae",3);
   }
-  Garden();Plant();
+  if(walk){QualitySettings.shadowDistance=102;QualitySettings.shadowCascades=4;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;}
+  var apron=Garden();Plant();
+  // Locally surface the white site boundary below GIS lawns and paths.
+  var path=Child("Library perimeter paving",new Vector3(0,-.555f,-10));
+  path.AddComponent<MeshFilter>().sharedMesh=apron.GetComponent<MeshFilter>().sharedMesh;
+  path.transform.localScale=new Vector3(183,.034f,159);
+  path.AddComponent<MeshRenderer>().sharedMaterial=Finish("a49e93",1);
+  var verge=Child("Street verge",new Vector3(0,-.584f,-9));
+  verge.AddComponent<MeshFilter>().sharedMesh=apron.GetComponent<MeshFilter>().sharedMesh;
+  verge.transform.localScale=new Vector3(226,.018f,193);
+  verge.AddComponent<MeshRenderer>().sharedMaterial=Finish("839062",6);
+  // Follow source plaza polygons; keep the gaps around landscape islands.
+  foreach(var mf in FindObjectsByType<MeshFilter>(FindObjectsSortMode.None)){
+   if(!mf.transform.parent||mf.transform.parent.name!="Plazas"||!mf.sharedMesh||!mf.sharedMesh.isReadable)continue;
+   var v=mf.sharedMesh.vertices;var idx=mf.sharedMesh.triangles;
+   var map=lib.worldToLocalMatrix*mf.transform.localToWorldMatrix;
+   var pts=new List<Vector3>();var faces=new List<int>();
+   for(int j=0;j<idx.Length;j+=3){
+    var a=map.MultiplyPoint3x4(v[idx[j]]);var b=map.MultiplyPoint3x4(v[idx[j+1]]);var c=map.MultiplyPoint3x4(v[idx[j+2]]);
+    var center=(a+b+c)/3;
+    if(Mathf.Abs(center.x)>83||center.z<48||center.z>150)continue;
+    foreach(var pt in new[]{a,b,c}){faces.Add(pts.Count);pts.Add(pt+Vector3.up*.018f);}
+   }
+   if(pts.Count==0)continue;
+   var north=Child("North plaza finish",Vector3.zero);
+   var paving=new Mesh{name="North plaza surface"};paving.SetVertices(pts);paving.SetTriangles(faces,0);paving.RecalculateNormals();meshes.Add(paving);
+   north.AddComponent<MeshFilter>().sharedMesh=paving;
+   north.AddComponent<MeshRenderer>().sharedMaterial=Finish("aba79e",1);
+  }
+  foreach(var lawn in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)){
+   if(lawn.transform.parent==null||lawn.transform.parent.name!="Green")continue;
+   var q=lib.InverseTransformPoint(lawn.bounds.center);
+   if(Mathf.Abs(q.x)<75&&Mathf.Abs(q.z)<63)lawn.sharedMaterial=Finish("708454",6);
+  }
   for(int i=-1;i<=1;i++){
    var l=Child("Lobby spill",new Vector3(i*6,9.35f,-25.2f)).AddComponent<Light>();
    l.range=11;l.color=new Color(1,.73f,.45f);bulbs.Add(l);
   }
   probe=Child("South court reflection",new Vector3(0,9,-44)).AddComponent<ReflectionProbe>();
-  probe.size=new Vector3(115,92,112);probe.resolution=256;probe.mode=ReflectionProbeMode.Realtime;
+  probe.size=new Vector3(115,92,112);probe.resolution=512;probe.mode=ReflectionProbeMode.Realtime;
   probe.refreshMode=ReflectionProbeRefreshMode.ViaScripting;probe.timeSlicingMode=ReflectionProbeTimeSlicingMode.NoTimeSlicing;
   probe.farClipPlane=350;probe.boxProjection=true;
   water=new RenderTexture(640,360,16,RenderTextureFormat.ARGB32){useMipMap=true,autoGenerateMips=true};water.Create();
   mirror=Child("Rain reflection",Vector3.zero).AddComponent<Camera>();mirror.enabled=false;
-  SetWeather(0);
+  westProbe=SideProbe(-43);eastProbe=SideProbe(43);SetWeather(0);
  }
  GameObject Child(string name,Vector3 p){
   var o=new GameObject(name);o.transform.SetParent(lib,false);o.transform.localPosition=p;return o;
@@ -111,17 +166,17 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   Shader.SetGlobalFloat("_NHNight",day?0:rain?1:.65f);Shader.SetGlobalFloat("_NHWet",rain?1:0);
   sun.transform.rotation=lib.rotation*Quaternion.Euler(day?36:rain?43:12,day?31:rain?-20:61,0);
   sun.color=day?new Color(1,.947f,.86f):rain?new Color(.49f,.64f,.91f):new Color(1,.58f,.31f);
-  sun.intensity=day?.86f:rain?.2f:.78f;sun.shadows=LightShadows.Soft;sun.shadowBias=.028f;sun.shadowNormalBias=.23f;sun.shadowStrength=rain?.35f:.85f;
+  sun.intensity=day?.81f:rain?.2f:.78f;sun.shadows=LightShadows.Soft;sun.shadowBias=.028f;sun.shadowNormalBias=.145f;sun.shadowStrength=rain?.35f:.85f;
   RenderSettings.ambientMode=AmbientMode.Trilight;
-  RenderSettings.ambientSkyColor=day?new Color(.62f,.69f,.79f):rain?new Color(.214f,.287f,.39f):new Color(.51f,.48f,.59f);
-  RenderSettings.ambientEquatorColor=day?new Color(.47f,.45f,.423f):rain?new Color(.137f,.18f,.26f):new Color(.4f,.31f,.32f);
-  RenderSettings.ambientGroundColor=day?new Color(.32f,.29f,.25f):rain?new Color(.055f,.08f,.12f):new Color(.23f,.164f,.14f);
+  RenderSettings.ambientSkyColor=day?new Color(.65f,.72f,.82f):rain?new Color(.214f,.287f,.39f):new Color(.51f,.48f,.59f);
+  RenderSettings.ambientEquatorColor=day?new Color(.506f,.518f,.536f):rain?new Color(.137f,.18f,.26f):new Color(.4f,.31f,.32f);
+  RenderSettings.ambientGroundColor=day?new Color(.38f,.355f,.33f):rain?new Color(.055f,.08f,.12f):new Color(.23f,.164f,.14f);
   RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
   RenderSettings.fogColor=day?new Color(.81f,.858f,.915f):rain?new Color(.14f,.219f,.318f):new Color(.94f,.55f,.34f);
-  RenderSettings.fogDensity=day?.00155f:rain?.0047f:.0023f;
+  RenderSettings.fogDensity=day?.00265f:rain?.0047f:.0023f;
   foreach(var l in bulbs)l.intensity=day?.23f:1.5f;
   if(walk)foreach(var l in walk.lamps)l.intensity=day?.26f:1.06f;
-  Shader.SetGlobalFloat("_NHReflect",0);probe.RenderProbe();
+  Shader.SetGlobalFloat("_NHReflect",0);probe.RenderProbe();Shader.SetGlobalFloat("_SideBound",0);westProbe.RenderProbe();eastProbe.RenderProbe();
  }
  void Update(){if(Input.GetKeyDown(KeyCode.L))SetWeather(Weather+1);}
  void OnPreCull(){
@@ -148,9 +203,9 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   var glow=RenderTexture.GetTemporary(Mathf.Max(1,source.width/6),Mathf.Max(1,source.height/6),0);
   Graphics.Blit(source,glow,grade,0);grade.SetTexture("_Halo",glow);Graphics.Blit(source,dest,grade,1);RenderTexture.ReleaseTemporary(glow);
  }
- void OnDestroy(){foreach(var m in owned)Destroy(m);foreach(var mesh in meshes)Destroy(mesh);if(water){water.Release();Destroy(water);}}
- void Garden(){
+ void OnDestroy(){Shader.SetGlobalFloat("_SideBound",0);foreach(var m in owned)Destroy(m);foreach(var mesh in meshes)Destroy(mesh);if(water){water.Release();Destroy(water);}}
+ GameObject Garden(){
   var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.GetComponent<Collider>().enabled=false;Destroy(o.GetComponent<Collider>());o.name="Granite apron";o.transform.SetParent(lib,false);o.transform.localPosition=new Vector3(0,-.255f,-59.9f);o.transform.localScale=new Vector3(87,.5f,16.1f);o.layer=2;
-  o.GetComponent<Renderer>().sharedMaterial=Finish("a49e95",1);
+  o.GetComponent<Renderer>().sharedMaterial=Finish("a49e95",1);return o;
  }
 }

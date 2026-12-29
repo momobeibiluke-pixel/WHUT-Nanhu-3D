@@ -13,8 +13,8 @@ Shader "Nanhu29/Sky"{
  float3 d=normalize(i.dir);float h=saturate(d.y);
  float2 uv=float2(atan2(d.z,d.x)*.159155+.5,asin(h)*.31831+.5);
  float3 e=tex2D(_Clouds,uv).rgb;
- float3 day=lerp(float3(.83,.88,.91),float3(.25,.48,.75),pow(h,.55));
- float c=saturate((e.r-e.b*.58)*1.8);day=lerp(day,float3(.96,.96,.95),c*.75);
+ float3 day=lerp(float3(.795,.846,.902),float3(.31,.515,.747),pow(h,.55));
+ float c=saturate((e.r-e.b*.58)*1.8);day=lerp(day,float3(.96,.96,.95),c*.58);
  float3 eve=lerp(float3(1,.64,.4),float3(.22,.26,.52),smoothstep(0,.56,h))+.14*c;
  float3 night=lerp(float3(.18,.255,.35),float3(.038,.071,.14),sqrt(h))+.04*c;
  return float4(lerp(lerp(day,eve,saturate(_NHNight*1.7)),night,_NHWet),1);}
