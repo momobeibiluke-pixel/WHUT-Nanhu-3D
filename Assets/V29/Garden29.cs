@@ -25,6 +25,20 @@ public sealed partial class NanhuVisual29{
   var saved=Random.state;Random.InitState(29013);
   var leaf=Make("Leaves");leaf.enableInstancing=true;
   leaf.SetTexture("_MainTex",Tex("shrub_01_diff_1k"));leaf.SetTexture("_Cutout",Tex("shrub_01_alpha_1k"));
+  var crown=new[]{PlantSkin("tree_small_02_branch",false,Color.white),PlantSkin("tree_small_02_leaves",true,new Color(.84f,.98f,.78f)),PlantSkin("tree_small_02",false,Color.white)};
+  var islandSkin=new[]{PlantSkin("island_tree_01",false,Color.white),PlantSkin("island_tree_01_leaves",true,new Color(.85f,.94f,.77f)),PlantSkin("island_tree_01_branches",false,Color.white)};
+  var hedge=new[]{PlantSkin("shrub_01",true,new Color(.81f,.91f,.71f))};
+  var bushes=new[]{PlantSkin("shrub_02",true,new Color(.8f,.99f,.73f))};
+  var herbs=new[]{PlantSkin("shrub_03",true,Color.white)};
+  var tufts=new[]{PlantSkin("grass_medium_01",true,new Color(.75f,.88f,.62f))};
+  void Broadleaf(Vector3 root,float h){
+   if(Mathf.Sin(root.z*2.31f+root.x)>-.26f){
+    float u=h/5.03f;
+    Specimen("island",root,new Vector3(u*.87f,u,u*.96f),Random.Range(0,360),islandSkin);return;
+   }
+   float w=h/4.56f;
+   Specimen("canopy",root,new Vector3(w*Random.Range(.83f,1.19f),w,w*Random.Range(.72f,1.02f)),Random.Range(0,360),crown);
+  }
   var close=Foliage(555);var far=Foliage(115);
   void Cluster(Vector3 p,float scale,float height){
    float f=Mathf.Sin(p.x*1.71f+p.z*3.39f);
@@ -32,6 +46,11 @@ public sealed partial class NanhuVisual29{
    else {height*=1+.19f*f;p.y+=.06f*f;}
    if(Mathf.Abs(p.x)>51 && Mathf.Abs(p.x)<54 && Mathf.Abs(p.z)<30 && p.y<2){
     scale*=.72f;height*=.84f;p.y-=.08f;
+   }
+   if(Mathf.Abs(p.x)>51&&Mathf.Abs(p.x)<55&&Mathf.Abs(p.z)<44&&p.y<2){
+    var ground=new Vector3(Mathf.Sign(p.x)*Mathf.Min(53.38f,Mathf.Abs(p.x)),1.29f,p.z);
+    Specimen(f>0?"shrub_020":"shrub_021",ground,new Vector3(scale*1.46f,height*1.6f,scale*1.6f),f*173,bushes,.012f);
+    return;
    }
    var plant=Child("Leaf cluster",p);plant.transform.localRotation=Quaternion.Euler(16*f,Random.Range(0,360),11*f);
    plant.transform.localScale=new Vector3(scale,height,scale*Random.Range(.79f,1.07f));
@@ -66,6 +85,7 @@ public sealed partial class NanhuVisual29{
      float a=k*6.283f/7;Cluster(p+new Vector3(Mathf.Cos(a)*1.19f,.54f,Mathf.Sin(a)*1.19f),.59f,.39f);
     }
     float height=Random.Range(5.1f,8.7f);
+    if(j!=2){Broadleaf(p+Vector3.up*.26f,height);continue;}
     var joint=p+new Vector3(.18f,height*.4f,-.1f);Branch(p,joint,.32f);
     for(int k=0;k<7;k++){
      var dir=Quaternion.Euler(0,51*k+17*j,0)*Vector3.right;
@@ -956,6 +976,14 @@ public sealed partial class NanhuVisual29{
    foreach(float z in new[]{-52f,-44f,-36f,-28f,-14f,-5f,4f,12f,28f,37f,44f}){
     var root=new Vector3(side*Random.Range(58.8f,65.3f),-.515f,z+Random.Range(-1.2f,1.2f));
     float h=Random.Range(6.3f,11.7f);
+    if(Mathf.Abs(z)<40 || z==-44){
+     root.x=side*Mathf.Max(60.5f,Mathf.Abs(root.x));Broadleaf(root,h);
+     for(int b=0;b<7;b++){
+      var pos=root+new Vector3(Mathf.Cos(b*2.4f),0,Mathf.Sin(b*2.4f))*(.54f+.13f*b);
+      Specimen("shrub_01"+(b%2),pos,Vector3.one*Random.Range(1.35f,2.3f),b*83,hedge,.009f);
+     }
+     continue;
+    }
     var fork=root+new Vector3(Random.Range(-.33f,.33f),h*.39f,.19f);
     Branch(root,fork,h*.035f);
     for(int j=0;j<6;j++){
@@ -990,7 +1018,8 @@ public sealed partial class NanhuVisual29{
     float z=-109-row*19+Random.Range(-6f,6f);
     if(row==0 && Mathf.Abs(x)<10)continue;
     float h=Random.Range(5.1f,14.2f);
-    Tree(new Vector3(x,-.55f,z),h);
+    if(row==0&&Mathf.Abs(x)<49)Broadleaf(new Vector3(x,-.55f,z),h);
+    else Tree(new Vector3(x,-.55f,z),h);
     if(Random.value<.69f){
      Tree(new Vector3(x+2.6f,-.55f,z-4),h*.69f);
      for(int j=0;j<7;j++)Cluster(new Vector3(x+Random.Range(-3f,4f),.24f,z+Random.Range(-2f,2f)),Random.Range(1.15f,2.45f),Random.Range(.9f,2.1f));
@@ -1058,6 +1087,53 @@ public sealed partial class NanhuVisual29{
    }
    Flush("Reading bay joinery");
   }
+  Random.InitState(3405);
+  foreach(int side in new[]{-1,1}){
+   // Connect the transverse paths along the inside of each lawn.
+   var lane=new Vector3(side*56.98f,-.31f,-.68f);
+   Box(lane,2.06f,.43f,35.58f,SiteSurface("pavement_03",2));
+   if(walk)Child("Garden walk",lane).AddComponent<BoxCollider>().size=new Vector3(2.06f,.43f,35.58f);
+   foreach(int edge in new[]{-1,1})Box(lane+new Vector3(edge*1.065f,.016f,0),.07f,.44f,35.58f,stone);
+   Flush("Garden walk paving");
+   // Low planting in the lawn. The path centre remains unobstructed.
+   for(int i=0;i<148;i++){
+    float z=-17.6f+i*.235f;
+    var pos=new Vector3(side*(53.15f+.39f*Mathf.Sin(z*2.3f)),1.245f,z);
+    Specimen("shrub_01"+(i%2),pos,new Vector3(2.83f,Random.Range(1.25f,1.91f),2.7f),i*139,hedge,.009f);
+   }
+   for(int j=0;j<180;j++){
+    var p=new Vector3(side*Random.Range(58.48f,64.5f),-.51f,Random.Range(-17.5f,16f));
+    Specimen("grass_medium_01"+(j%2),p,Vector3.one*Random.Range(1.26f,2.15f),j*137.5f,tufts,.011f);
+    if(j%7==0)Specimen("shrub_03"+(j%2),p,Vector3.one*Random.Range(.69f,1.35f),j*91,herbs,.014f);
+   }
+   // Measured end walls at 17.18, opening between 34.8 and 36.35.
+   foreach(int end in new[]{-1,1})foreach(float x in new[]{33.26f,38.02f}){
+    var wall=new Vector3(side*x,6,end*17.18f);
+    Vector3 At(float dx,float y,float depth)=>wall+new Vector3(dx,y,-end*depth);
+    Box(At(0,1.29f,.025f),2.58f,2.58f,.045f,slats);
+    foreach(float dx in new[]{-1.27f,0,1.27f})Box(At(dx,1.29f,.19f),.04f,2.58f,.38f,iron);
+    for(int row=0;row<7;row++){
+     float y=.13f+row*.40f;
+     Box(At(0,y,.20f),2.55f,.035f,.36f,slats);
+     if(row==6)break;
+     foreach(int half in new[]{-1,1}){
+      float dx=half<0?-1.23f:.04f;
+      float limit=dx+Random.Range(.67f,1.16f);
+      while(dx<limit){
+       float w=Random.Range(.031f,.075f),h=Random.Range(.215f,.345f);
+       var jacket=Finish(new[]{"885343","536066","c4b595","5c736c","967950"}[Random.Range(0,5)],5);
+       Box(At(dx+w*.5f,y+.0175f+h*.5f,.208f),w,h,Random.Range(.17f,.24f),jacket);
+       dx+=w+.003f;
+      }
+     }
+    }
+    if(walk)Child("Shelf clearance",At(0,1.29f,.19f)).AddComponent<BoxCollider>().size=new Vector3(2.58f,2.58f,.38f);
+   }
+   Flush("Gallery end stacks");
+  }
+  // Layer the western perimeter on the far side of the street.
+  for(float z=12;z<145;z+=Random.Range(6.9f,12.1f))
+   Tree(new Vector3(Random.Range(-107f,-100f),-.53f,z),Random.Range(6f,11f));
   Random.state=saved;
  }
 }

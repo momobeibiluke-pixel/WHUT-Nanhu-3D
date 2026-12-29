@@ -46,6 +46,11 @@ public class NanhuWalk:MonoBehaviour {
   }
   LightMode(false);JumpTo(0);
  }
+ public void GardenStop(int side){
+  motor.enabled=false;transform.position=hall.TransformPoint(side*56.98f,-.035f,side*16.3f);motor.enabled=true;
+  yaw=hall.eulerAngles.y+(side<0?0:180);pitch=6;vertical=0;velocity=Vector3.zero;
+  transform.rotation=Quaternion.Euler(0,yaw,0);
+ }
  void JumpTo(int i){
   motor.enabled=false;transform.position=hall.TransformPoint(stops[i]);motor.enabled=true;
   yaw=hall.eulerAngles.y+headings[i];pitch=11;zoom=3.35f;vertical=0;velocity=Vector3.zero;
@@ -67,6 +72,8 @@ public class NanhuWalk:MonoBehaviour {
   if(Input.GetKeyDown(KeyCode.H))help=!help;
   if(Input.GetKeyDown(KeyCode.F)){first=!first;skin.shadowCastingMode=first?UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly:UnityEngine.Rendering.ShadowCastingMode.On;}
   if(Input.GetKeyDown(KeyCode.L)&&!eye.GetComponent<NanhuVisual29>())LightMode(!night);
+  if(Input.GetKeyDown(KeyCode.F6))GardenStop(-1);
+  if(Input.GetKeyDown(KeyCode.F7))GardenStop(1);
   if(Input.GetKeyDown(KeyCode.R))JumpTo(0);
   for(int i=0;i<stops.Length;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))JumpTo(i);
   if(Input.GetMouseButton(1)){
@@ -78,7 +85,8 @@ public class NanhuWalk:MonoBehaviour {
   bool fast=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
   if(testing){dt=1/60f;Test(ref move,ref fast);}
   Vector3 local=hall.InverseTransformPoint(transform.position);
-  if(local.y<-.4||local.y>63||Mathf.Abs(local.x)>44||local.z < -67.6f||(local.z>37 && (local.z>47 || Mathf.Abs(local.x)<22.5f || Mathf.Abs(local.x)>31.5f) && (local.z>45.2f || Mathf.Abs(local.x)>22.5f || local.y<5.9f)))JumpTo(0);
+  bool onGardenPath=Mathf.Abs(Mathf.Abs(local.x)-56.98f)<1.13f&&Mathf.Abs(local.z+.68f)<17.79f;
+  if(local.y<-.4||local.y>63||(Mathf.Abs(local.x)>44&&!onGardenPath)||local.z < -67.6f||(local.z>37 && (local.z>47 || Mathf.Abs(local.x)<22.5f || Mathf.Abs(local.x)>31.5f) && (local.z>45.2f || Mathf.Abs(local.x)>22.5f || local.y<5.9f)))JumpTo(0);
   float opening=Mathf.Abs(local.x)<3.4f&&Mathf.Abs(local.z+26.82f)<2.45f&&local.y<8 ? 1:0;
   door=Mathf.MoveTowards(door,opening,3.4f*dt);
   for(int j=0;j<sliding.Length;j++)sliding[j].localPosition=Vector3.right*(j==0?-1:1)*door*1.96f;

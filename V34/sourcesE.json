@@ -1,0 +1,138 @@
+{
+  "asphalt_04Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg",
+    "md5": "729a3299145b25982a48f2f9e05e7f21"
+  },
+  "asphalt_04nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_nor_gl_1k.jpg",
+    "md5": "a139f278feb78b7ac3136adbe8fe1b43"
+  },
+  "asphalt_04arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_arm_1k.jpg",
+    "md5": "f7c460aa60610485c71e8eb7fc6dae8a"
+  },
+  "grass_groundDiffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+    "md5": "299047258586c762735b7284d3c662c3"
+  },
+  "grass_groundnor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+    "md5": "d518c5b2af6f2c0297bc807b351f511f"
+  },
+  "grass_groundarm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_arm_1k.jpg",
+    "md5": "e0499d084eaddc110671ebfee26bd941"
+  },
+  "leafy_grassDiffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+    "md5": "0dbc071e91d6905edfcfbe8eb785a1ab"
+  },
+  "leafy_grassnor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+    "md5": "8279e096e204ea326d57a318869f99df"
+  },
+  "leafy_grassarm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_arm_1k.jpg",
+    "md5": "44fb4e40ef0f3425a7d1a14bc328e4d8"
+  },
+  "pavement_03Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_diff_1k.jpg",
+    "md5": "0d9a1252685f9ecc2fca7b4d2ea5a9da"
+  },
+  "pavement_03nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_nor_gl_1k.jpg",
+    "md5": "b00aced2598cfe14d6b8d5067b8c0b58"
+  },
+  "pavement_03arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_arm_1k.jpg",
+    "md5": "79672cd0414b1f6d9e39fcd3f9533b1a"
+  },
+  "island_tree_01.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/island_tree_01/island_tree_01_1k.blend",
+    "md5": "9482a71fc5482b65d3e07babb7c3a936"
+  },
+  "textures/island_tree_01_branches_diff_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_01/island_tree_01_branches_diff_1k.png",
+    "md5": "06881375b8ce350a45746e30b68a5d4c"
+  },
+  "textures/island_tree_01_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_01/island_tree_01_diff_1k.jpg",
+    "md5": "8a67489846657df6b859d97e0b80fcf4"
+  },
+  "textures/island_tree_01_leaves_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_01/island_tree_01_leaves_alpha_1k.png",
+    "md5": "5ad9fb9a06e70c069bd3d3ba23577375"
+  },
+  "textures/island_tree_01_leaves_diff_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_01/island_tree_01_leaves_diff_1k.png",
+    "md5": "f5dcd85f170c154cba9cb8367af5dbdd"
+  },
+  "shrub_01.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/shrub_01/shrub_01_1k.blend",
+    "md5": "dfbacf2c8c64823862ec8b9747d7687e"
+  },
+  "textures/shrub_01_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_01/shrub_01_alpha_1k.png",
+    "md5": "5ed0301c1bf12c291f183563a2b8c370"
+  },
+  "textures/shrub_01_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg",
+    "md5": "c5ac2665a0e2b4f11fd20b3296d62fe2"
+  },
+  "tree_small_02.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/tree_small_02/tree_small_02_1k.blend",
+    "md5": "d602d9e4df77457454ac427fd37d0b53"
+  },
+  "textures/tree_small_02_branch_diff_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_diff_1k.png",
+    "md5": "2da9ea379228636c4fda2fde9a11d760"
+  },
+  "textures/tree_small_02_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_diff_1k.jpg",
+    "md5": "a7287a3f4e7f0d4577cb949b245f5b14"
+  },
+  "textures/tree_small_02_leaves_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_alpha_1k.png",
+    "md5": "63199ba87a9e8928424bd8c3b8017bd0"
+  },
+  "textures/tree_small_02_leaves_diff_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_diff_1k.png",
+    "md5": "2c667193084725e8553062ddbdc73c7d"
+  },
+  "grass_medium_01.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/grass_medium_01/grass_medium_01_1k.blend",
+    "md5": "e37f4fa4c90ddeb807ce6b4c09e3033d"
+  },
+  "textures/grass_medium_01_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_medium_01/grass_medium_01_alpha_1k.png",
+    "md5": "6b5b251ef1ca9a69ab9f49def66d758a"
+  },
+  "textures/grass_medium_01_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_diff_1k.jpg",
+    "md5": "6b18ed50d776fd20c1304d9994bd764e"
+  },
+  "shrub_02.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/shrub_02/shrub_02_1k.blend",
+    "md5": "7861bc836d90eda975bdcd14788684a3"
+  },
+  "textures/shrub_02_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_02/shrub_02_alpha_1k.png",
+    "md5": "64a1f609d80ea076b43412498a3d2db5"
+  },
+  "textures/shrub_02_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_02/shrub_02_diff_1k.jpg",
+    "md5": "3f4ae281928de030c7d4e41ad5b88a8b"
+  },
+  "shrub_03.blend": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/shrub_03/shrub_03_1k.blend",
+    "md5": "d3567ec1105c8d296a6b217332842c73"
+  },
+  "textures/shrub_03_alpha_1k.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_03/shrub_03_alpha_1k.png",
+    "md5": "57a2d0fd7ea02ebeb8de321652f9f58a"
+  },
+  "textures/shrub_03_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_03/shrub_03_diff_1k.jpg",
+    "md5": "5da9190b7c2837a9e209a3fe774dba3c"
+  }
+}

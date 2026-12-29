@@ -79,6 +79,8 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
     if(r.name=="Stone")r.sharedMaterial=Finish("657570",5);
     if(r.name=="Light"){var m=r.material;m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",new Color(1.5f,1.38f,1.22f));}
    }
+   if((g=="Terrace beds"||g=="Entry stair")&&r.name=="Lawn")r.sharedMaterial=SiteSurface("grass_ground",1);
+   if(g=="04 Core stairs"&&r.name=="Ivory")r.sharedMaterial=Finish("e1ded3");
    if(g=="Upper open court"||g=="01 Terrace ring"||g=="02 Slabs and galleries"||g=="North portal"||g=="East returns"||g=="West returns"||g=="South relief"||g=="North fins"){
     if(r.name=="Frame")r.sharedMaterial=Finish("45494b",2);
     if(r.name=="Ivory")r.sharedMaterial=Finish("e6e5df");
@@ -144,13 +146,16 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   foreach(var lawn in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)){
    if(!lawn.transform.parent)continue;
    var group=lawn.transform.parent.name;
-   if(group=="Paths"&&Mathf.Abs(lib.InverseTransformPoint(lawn.bounds.center).x)<10)lawn.sharedMaterial=Finish("aaa69b",1);
+   if(group=="Roads")lawn.sharedMaterial=SiteSurface("asphalt_04",0);
+   if(group=="Paths"&&Mathf.Abs(lib.InverseTransformPoint(lawn.bounds.center).x)<10)lawn.sharedMaterial=SiteSurface("pavement_03",2);
    if(group=="Boundary")lawn.sharedMaterial=Finish("8a906e",6);
-   if(group=="Estimated")lawn.sharedMaterial=Finish("bcb7ab");
-   if(group=="Green"&&lawn.name=="Green4")lawn.sharedMaterial=Finish("798852",6);
+   if(group.StartsWith("NH-W")&&(lawn.name=="Sand"||lawn.name=="Chalk"||lawn.name=="Stone")&&lawn.bounds.size.y>8)
+    lawn.sharedMaterial=Finish(lawn.name=="Chalk"?"cecac0":lawn.name=="Sand"?"b4a28d":"a9a8a0");
+   if(group=="Estimated")lawn.sharedMaterial=Finish("bcb7ab",7);
+   if(group=="Green"&&lawn.name=="Green4")lawn.sharedMaterial=SiteSurface("grass_ground",1);
    if(group!="Green")continue;
    var q=lib.InverseTransformPoint(lawn.bounds.center);
-   if(Mathf.Abs(q.x)<75&&Mathf.Abs(q.z)<63)lawn.sharedMaterial=Finish("708454",6);
+   if(Mathf.Abs(q.x)<75&&Mathf.Abs(q.z)<63)lawn.sharedMaterial=SiteSurface("grass_ground",1);
   }
   for(int i=-1;i<=1;i++){
    var l=Child("Lobby spill",new Vector3(i*6,9.35f,-25.2f)).AddComponent<Light>();

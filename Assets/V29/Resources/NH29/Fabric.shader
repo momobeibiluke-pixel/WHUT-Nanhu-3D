@@ -63,7 +63,15 @@ Shader "Nanhu29/Fabric" {
    micro*=float2(1.2,.23);rough=.74+.15*rough;
   }else{float grain=tex2D(_Grain,q*float2(5,.65)).r;base*=.96+.095*grain;rough=.43+.24*rough;}
  }
- if(_Kind>5.5){
+ if(_Kind>6.5){
+  // Distant massing only. Recessed bands approximate occupied floors.
+  float2 module=float2(uv.x/3.6,p.y/3.65);
+  float2 edgeDist=abs(frac(module)-.5);
+  float2 blur=max(fwidth(module),.015);
+  float2 panes=1-smoothstep(float2(.31,.22)-blur,float2(.31,.22)+blur,edgeDist);
+  float tint=frac(sin(dot(floor(module),float2(13.2,67.7)))*361.7);
+  if(a.y<.2)base=lerp(base,float3(.19,.26,.30)*(.7+.5*tint),panes.x*panes.y);
+ }else if(_Kind>5.5){
   float moss=tex2D(_Grain,uv*.17).r;
   base*=lerp(float3(.72,.78,.69),float3(1.12,1.07,.92),moss);
   base*=.64+.37*macro+.34*tex2D(_Grain,q*2).g;
