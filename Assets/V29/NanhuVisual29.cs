@@ -56,7 +56,7 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   var key="glass"+zone;
   if(finishes.TryGetValue(key,out var m))return m;
   m=Make("Glazing");m.SetFloat("_Portal",zone==1?1:0);m.SetFloat("_Door",zone==2?1:0);
-  m.renderQueue=3000+zone;finishes.Add(key,m);return m;
+  m.SetFloat("_ScreenType",zone>=3?zone-2:0);m.renderQueue=zone>=3?3010-zone:3000+zone;finishes.Add(key,m);return m;
  }
  void Start(){
   cam=GetComponent<Camera>();lib=GameObject.Find("Library V4").transform;
@@ -68,18 +68,17 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
   foreach(var r in lib.parent.GetComponentsInChildren<MeshRenderer>()){
    if(!r.enabled||!r.sharedMaterial)continue;
    string g=r.transform.parent.name,k=r.sharedMaterial.name;
-   if(g=="09 Patterned baffles" || g=="6F Skylight" && r.name=="Diffuser" || g=="07 Shelves and ceiling lights" && r.name=="Light"){
-    var m=r.material;
-    bool skylight=g=="6F Skylight", cloth=r.name=="Fabric";
-    if(skylight||cloth){
-     m.color=skylight?new Color(.69f,.75f,.7f,.92f):new Color(.41f,.79f,.51f,.26f);
-     m.renderQueue=skylight?2970:2980;
-     if(m.HasProperty("_Glossiness"))m.SetFloat("_Glossiness",skylight?.35f:.1f);
-    }
-    m.EnableKeyword("_EMISSION");
-    m.SetColor("_EmissionColor",skylight?new Color(.19f,.24f,.207f):cloth?new Color(.07f,.2f,.095f):r.name=="Mint"?new Color(.135f,.24f,.155f):new Color(1.5f,1.38f,1.22f));
+   if(g=="09 Patterned baffles"){
+    if(r.name=="Fabric")r.sharedMaterial=Glass(3);
+    else if(r.name=="Mint")r.sharedMaterial=Finish("a1b7ad",5);
    }
-   if(g=="07 Shelves and ceiling lights" && r.name=="Frame")r.sharedMaterial=Finish("414342",2);
+   if(g=="6F Skylight"&&r.name=="Diffuser")r.sharedMaterial=Glass(4);
+   if(g=="07 Shelves and ceiling lights"){
+    if(r.name=="Frame")r.sharedMaterial=Finish("444846",2);
+    if(r.name=="Oak")r.sharedMaterial=Finish("b38b61",4);
+    if(r.name=="Stone")r.sharedMaterial=Finish("657570",5);
+    if(r.name=="Light"){var m=r.material;m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",new Color(1.5f,1.38f,1.22f));}
+   }
    if(g=="Upper open court"||g=="01 Terrace ring"||g=="02 Slabs and galleries"||g=="North portal"||g=="East returns"||g=="West returns"||g=="South relief"||g=="North fins"){
     if(r.name=="Frame")r.sharedMaterial=Finish("45494b",2);
     if(r.name=="Ivory")r.sharedMaterial=Finish("e6e5df");
@@ -107,7 +106,8 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    if(mesh=="NH32_64"||mesh=="NH32_30"||mesh.StartsWith("NH32_68"))r.sharedMaterial=Finish("464745",2);
    if(mesh.StartsWith("NH32_70"))r.sharedMaterial=Finish("bd9968",2);
    if(mesh=="NH32_71")r.sharedMaterial=Finish("585756",2);
-   if(mesh=="NH32_73")r.sharedMaterial=Finish("55585a",5);
+   if(g=="Approach"&&r.name=="Shade")r.sharedMaterial=Finish("afa99c",1);
+   if(mesh=="NH32_73"&&g!="Approach")r.sharedMaterial=Finish("55585a",5);
    if(mesh=="NH32_13")r.sharedMaterial=Finish("b8b5af",1);
    if(g=="02 Slabs and galleries"&&r.name=="Brass")r.sharedMaterial=Finish("99978e",2);
    if(k=="BL27C_24")r.sharedMaterial=Finish("ddcaae",3);
@@ -142,7 +142,13 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    north.AddComponent<MeshRenderer>().sharedMaterial=Finish("aba79e",1);
   }
   foreach(var lawn in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)){
-   if(lawn.transform.parent==null||lawn.transform.parent.name!="Green")continue;
+   if(!lawn.transform.parent)continue;
+   var group=lawn.transform.parent.name;
+   if(group=="Paths"&&Mathf.Abs(lib.InverseTransformPoint(lawn.bounds.center).x)<10)lawn.sharedMaterial=Finish("aaa69b",1);
+   if(group=="Boundary")lawn.sharedMaterial=Finish("8a906e",6);
+   if(group=="Estimated")lawn.sharedMaterial=Finish("bcb7ab");
+   if(group=="Green"&&lawn.name=="Green4")lawn.sharedMaterial=Finish("798852",6);
+   if(group!="Green")continue;
    var q=lib.InverseTransformPoint(lawn.bounds.center);
    if(Mathf.Abs(q.x)<75&&Mathf.Abs(q.z)<63)lawn.sharedMaterial=Finish("708454",6);
   }

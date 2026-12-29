@@ -104,6 +104,14 @@ Shader "Nanhu29/Fabric" {
   float bounce=saturate(edgeDistance*.65)*(.105+.15*exp(-.16*edgeDistance));
   lit+=base*float3(1,.96,.88)*bounce*(1-saturate(_NHNight));
  }
+ if(p.y<.05 && p.z>48 && p.z<201 && abs(p.x)<46 && stone>.5){
+  float band=min(abs(frac((p.x+.5)/9)-.5)*9,abs(frac(p.z/12)-.5)*12);
+
+  lit*=lerp(.65,1,smoothstep(.14,.16+fwidth(band),band));
+  lit*=lerp(float3(1.12,.96,.84),float3(1,1,1),smoothstep(5.8,6,abs(p.x)));
+ }
+ if(abs(p.x)<4.7 && abs(p.z+40)<2 && p.y>4.45 && p.y<5.99 && stone>.5)
+  lit+=base*(.22+.15*saturate(-n.y))*(1-_NHNight);
  float3 h=normalize(view+l);
  float gloss=pow(saturate(dot(h,n)),lerp(23,95,1-rough));
  lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.27)*(wood>.5&&entrance?.24:1);

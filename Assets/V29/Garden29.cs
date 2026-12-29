@@ -5,7 +5,10 @@ public sealed partial class NanhuVisual29{
  Mesh Foliage(int count){
   var v=new List<Vector3>();var colors=new List<Color>();var uv=new List<Vector2>();var tri=new List<int>();
   for(int j=0;j<count;j++){
-   Vector3 center=Random.insideUnitSphere;center.y*=.78f;
+   Vector3 center=Random.insideUnitSphere;// Radial sprays, with gaps between branch tips.
+   var axis=Quaternion.Euler(0,137.5f*(j%7),0)*Vector3.right;
+   center=center*.56f+axis*(.32f+.09f*(j%4));
+   center.y=center.y*.75f+.23f*Mathf.Sin(2.6f*(j%7))+.18f*center.x;
    Vector3 n=(center+Vector3.up*.6f+Random.insideUnitSphere*.55f).normalized;
    var r=Vector3.Cross(n,Random.onUnitSphere).normalized*(count>300?.125f:.235f)*Random.Range(.72f,1.4f);
    Vector3 up=Vector3.Cross(r,n)*1.42f;
@@ -25,9 +28,12 @@ public sealed partial class NanhuVisual29{
   var close=Foliage(555);var far=Foliage(115);
   void Cluster(Vector3 p,float scale,float height){
    float f=Mathf.Sin(p.x*1.71f+p.z*3.39f);
-   if(scale>1.2f){scale*=1+.16f*f;height*=1-.13f*f;}
+   if(scale>1.2f){scale*=1+.22f*f;height*=.88f-.22f*f;}
    else {height*=1+.19f*f;p.y+=.06f*f;}
-   var plant=Child("Leaf cluster",p);plant.transform.localRotation=Quaternion.Euler(0,Random.Range(0,360),0);
+   if(Mathf.Abs(p.x)>51 && Mathf.Abs(p.x)<54 && Mathf.Abs(p.z)<30 && p.y<2){
+    scale*=.72f;height*=.84f;p.y-=.08f;
+   }
+   var plant=Child("Leaf cluster",p);plant.transform.localRotation=Quaternion.Euler(16*f,Random.Range(0,360),11*f);
    plant.transform.localScale=new Vector3(scale,height,scale*Random.Range(.79f,1.07f));
    Renderer Part(Mesh m){
     var obj=new GameObject("Leaves");obj.transform.SetParent(plant.transform,false);
@@ -40,7 +46,7 @@ public sealed partial class NanhuVisual29{
    var obj=GameObject.CreatePrimitive(kind);obj.name="Garden";var col=obj.GetComponent<Collider>();col.enabled=false;Destroy(col);
    obj.transform.SetParent(lib,false);obj.transform.localPosition=p;obj.transform.localScale=size;obj.transform.localRotation=rot;obj.GetComponent<Renderer>().sharedMaterial=material;
   }
-  var wood=Finish("593e2d");var stone=Finish("aba395",1);var soil=Finish("403d2b");
+  var wood=Finish("5f4b3c",4);var stone=Finish("aba395",1);var soil=Finish("403d2b");
   void Branch(Vector3 a,Vector3 b,float radius){
    Solid(PrimitiveType.Cylinder,(a+b)/2,new Vector3(radius,(b-a).magnitude/2,radius),wood,Quaternion.FromToRotation(Vector3.up,b-a));
   }
@@ -953,7 +959,7 @@ public sealed partial class NanhuVisual29{
     var fork=root+new Vector3(Random.Range(-.33f,.33f),h*.39f,.19f);
     Branch(root,fork,h*.035f);
     for(int j=0;j<6;j++){
-     float az=j*60+Random.Range(-22,22);
+     float az=j*137.51f+Random.Range(-16,16);
      Vector3 dir=Quaternion.Euler(0,az,0)*Vector3.right;
      var tip=fork+dir*h*Random.Range(.13f,.29f)+Vector3.up*h*Random.Range(.17f,.40f);
      Branch(fork,tip,h*.014f);
@@ -961,9 +967,96 @@ public sealed partial class NanhuVisual29{
      var twig=tip+dir*(h*.125f)+Vector3.up*(.6f+.43f*Mathf.Sin(j+z));
      Branch(tip,twig,.052f);Cluster(twig,.91f,.86f);
     }
-    Cluster(fork+Vector3.up*h*.45f,h*.26f,h*.25f);
+    var apex=fork+new Vector3(h*.127f*Mathf.Sin(z),h*.49f,h*.16f*Mathf.Cos(z));
+    Branch(fork,apex,.12f);Cluster(apex,h*.205f,h*.23f);
     for(int j=0;j<4;j++)Cluster(root+new Vector3(Random.Range(-1.6f,1.6f),.38f,Random.Range(-1.2f,1.2f)),Random.Range(.48f,1.2f),Random.Range(.48f,.78f));
    }
+  }
+  // Additional planting follows the south lawn and north paved court.
+  Random.InitState(34004);
+  void Tree(Vector3 root,float h){
+   var crotch=root+new Vector3(Random.Range(-.36f,.36f),h*.34f,.16f);
+   Branch(root,crotch,h*.032f);
+   float spread=Random.Range(.19f,.36f),phase=Random.Range(0,360);
+   for(int k=0;k<7;k++){
+    var d=Quaternion.Euler(0,k*137.51f+phase,0)*Vector3.right;
+    var tip=crotch+h*(d*spread*(1-.095f*k)+Vector3.up*(.19f+.056f*k+Random.Range(-.05f,.06f)));
+    Branch(crotch,tip,.114f);
+    Cluster(tip,h*Random.Range(.16f,.26f),h*Random.Range(.15f,.30f));
+   }
+  }
+  for(int row=0;row<2;row++){
+   for(float x=-77;x<78;x+=Random.Range(5.2f,10.8f)){
+    float z=-109-row*19+Random.Range(-6f,6f);
+    if(row==0 && Mathf.Abs(x)<10)continue;
+    float h=Random.Range(5.1f,14.2f);
+    Tree(new Vector3(x,-.55f,z),h);
+    if(Random.value<.69f){
+     Tree(new Vector3(x+2.6f,-.55f,z-4),h*.69f);
+     for(int j=0;j<7;j++)Cluster(new Vector3(x+Random.Range(-3f,4f),.24f,z+Random.Range(-2f,2f)),Random.Range(1.15f,2.45f),Random.Range(.9f,2.1f));
+    }
+   }
+  }
+  var iron=Finish("485151",2);var slats=Finish("936442",4);
+  // Batch small static joinery by material and area.
+  var boxes=new Dictionary<Material,List<CombineInstance>>();
+  var cube=lib.Find("Granite apron").GetComponent<MeshFilter>().sharedMesh;
+  void Box(Vector3 pos,float x,float y,float z,Material mat){
+   if(!boxes.TryGetValue(mat,out var list))boxes[mat]=list=new List<CombineInstance>();
+   list.Add(new CombineInstance{mesh=cube,transform=Matrix4x4.TRS(pos,Quaternion.identity,new Vector3(x,y,z))});
+  }
+  void Flush(string label){
+   foreach(var pair in boxes){
+    var mesh=new Mesh{name=label};mesh.CombineMeshes(pair.Value.ToArray());meshes.Add(mesh);
+    var obj=Child(label,Vector3.zero);obj.AddComponent<MeshFilter>().sharedMesh=mesh;
+    obj.AddComponent<MeshRenderer>().sharedMaterial=pair.Key;
+   }
+   boxes.Clear();
+  }
+  foreach(int side in new[]{-1,1}){
+   // Green48/49 footprint at Z 57.76..63.13, clear of the cross path.
+   var island=new Vector3(side*30.55f,-.5f,60.42f);
+   Box(island+Vector3.up*.168f,19.18f,.335f,5.19f,stone);
+   Box(island+Vector3.up*.34f,18.94f,.05f,4.95f,Finish("657347",6));
+   island.y+=.355f;
+   for(int i=-1;i<=1;i++)Tree(island+new Vector3(i*6.1f,0,Random.Range(-1f,1f)),Random.Range(5.4f,8.7f));
+   for(int i=0;i<46;i++)Cluster(island+new Vector3(Random.Range(-8.9f,8.9f),.38f,Random.Range(-1.7f,1.7f)),Random.Range(.49f,1.28f),Random.Range(.56f,1.16f));
+   foreach(float z in new[]{80f,105f,130f}){
+    var bed=new Vector3(23*side,-.184f,z);
+    void Barrier(Vector3 at,Vector3 size){
+     if(!walk)return;
+     var col=Child("Planter clearance",at).AddComponent<BoxCollider>();col.size=size;
+    }
+    Barrier(bed+Vector3.up*.47f,new Vector3(8,.94f,16));
+    Box(bed+Vector3.up*.155f,8,.31f,16,stone);
+    Box(bed+Vector3.up*.31f,7.65f,.06f,15.65f,Finish("738050",6));
+    for(int j=-1;j<=1;j++)Tree(bed+new Vector3(Random.Range(-2f,2f),.32f,j*5+Random.Range(-.8f,.8f)),Random.Range(6f,10.5f));
+    for(int j=0;j<27;j++)Cluster(bed+new Vector3(Random.Range(-3.1f,3.1f),.59f,Random.Range(-7f,7f)),Random.Range(.47f,1.15f),Random.Range(.38f,.9f));
+    foreach(int end in new[]{-1,1}){
+     var bench=bed+new Vector3(-4.34f*side,0,end*4);
+     Barrier(bench+Vector3.up*.23f,new Vector3(.46f,.46f,2.05f));
+     foreach(float dz in new[]{-.72f,.72f})Box(bench+new Vector3(0,.21f,dz),.44f,.42f,.06f,iron);
+     for(int i=-2;i<=2;i++)Box(bench+new Vector3(i*.094f,.44f,0),.085f,.04f,2.05f,slats);
+    }
+   }
+   Flush("North garden furniture");
+   foreach(float x in new[]{35.24f,38.04f})for(int j=-4;j<=4;j++){
+    var top=new Vector3(side*x,6.76f,j*3);
+    foreach(int d in new[]{-1,1}){
+     Box(top+new Vector3(0,-.03f,d*.498f),1.54f,.022f,.046f,slats);
+     foreach(int e in new[]{-1,1}){
+      var seat=top+new Vector3(.39f*e,-.28f,.84f*d);
+      Box(seat+new Vector3(0,-.08f,0),.39f,.03f,.305f,iron);
+      Box(seat+new Vector3(0,.175f,.207f*d),.397f,.245f,.016f,Finish("62716b",5));
+     }
+    }
+    if(Random.value<.44f){
+     var book=top+new Vector3(Random.Range(-.5f,.5f),0,.265f);
+     Box(book+Vector3.up*.013f,.219f,.026f,.28f,Finish("d5cbb4",5));
+     Box(book+Vector3.up*.028f,.224f,.004f,.285f,Random.value>.5f?slats:iron);
+    }
+   }
+   Flush("Reading bay joinery");
   }
   Random.state=saved;
  }

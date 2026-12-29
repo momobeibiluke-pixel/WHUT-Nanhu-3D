@@ -1,5 +1,5 @@
 Shader "Nanhu29/Glazing" {
- Properties{_Portal("Portal",Float)=0 _Door("Door",Float)=0}
+ Properties{_ScreenType("Atrium",Float)=0 _Portal("Portal",Float)=0 _Door("Door",Float)=0}
  SubShader{ Tags{"Queue"="Transparent" "RenderType"="Transparent"}
  Pass{Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Back
  CGPROGRAM
@@ -10,7 +10,7 @@ Shader "Nanhu29/Glazing" {
  #include "UnityCG.cginc"
  #include "UnityStandardUtils.cginc"
  samplerCUBE _WestCourt,_EastCourt;float _SideBound;
- float _NHNight,_Portal,_Door;float4x4 _NHLocal;
+ float _ScreenType,_NHNight,_Portal,_Door;float4x4 _NHLocal;
  struct data{float4 pos:SV_POSITION;float3 world:TEXCOORD0;float3 normal:TEXCOORD1;UNITY_FOG_COORDS(2)};
  data vert(appdata_base v){data o;o.world=mul(unity_ObjectToWorld,v.vertex).xyz;o.pos=UnityObjectToClipPos(v.vertex);o.normal=UnityObjectToWorldNormal(v.normal);UNITY_TRANSFER_FOG(o,o.pos);return o;}
  float4 frag(data i):SV_Target{
@@ -27,6 +27,14 @@ Shader "Nanhu29/Glazing" {
   float3 dir=reflect(-v,n);
   float3 court=p.x<0?texCUBElod(_WestCourt,float4(dir,1)).rgb:texCUBElod(_EastCourt,float4(dir,1)).rgb;
   env=lerp(env,court,.85*saturate((17-p.y)/6));
+ }
+ // Diffusing roof and suspended patterned screens have different optical depths.
+ if(_ScreenType>.5){
+  float rim=pow(1-saturate(dot(n,v)),3);
+  float daylight=1-.57*_NHNight;
+  if(_ScreenType>1.5)return float4(daylight*float3(.69,.745,.75)+.13*env,.76+.15*rim);
+  float weave=.975+.025*cos(p.y*145)*saturate(1-fwidth(p.y)*50);
+  return float4(daylight*float3(.315,.46,.397)*weave+env*(.065+.18*rim),.25+.36*rim);
  }
  float band=floor((p.y-6)/4.5);
  float rooms=frac(sin(dot(float2(floor((p.x+p.z)*.2),band),float2(31.4,17.1)))*1207);

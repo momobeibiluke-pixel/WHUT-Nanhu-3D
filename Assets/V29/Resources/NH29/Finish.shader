@@ -41,7 +41,7 @@ Shader "Nanhu29/Finish"{
  float z=SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture,p);
  float4 coord=mul(_NHInverse,float4(p*2-1,z,1));
  float3 lp=mul(_NHLocal,float4(coord.xyz/coord.w,1)).xyz;
- float zone=saturate((51-abs(lp.x))*.13)*saturate((131+lp.z)*.12)*saturate((-67.9-lp.z)*4);
+ float zone=saturate((51-abs(lp.x))*.13)*saturate((77.4+lp.z)*2)*saturate((-67.9-lp.z)*4);
  if(lp.y<.08&&lp.y> -1.1&&zone>0){
  float2 tile=lp.xz*.5;
  float grain=tex2D(_Pavers,tile).r;
