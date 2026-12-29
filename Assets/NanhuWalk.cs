@@ -21,6 +21,14 @@ public class NanhuWalk:MonoBehaviour {
  Dictionary<string,Transform> bones=new Dictionary<string,Transform>();
  Dictionary<string,Quaternion> bind=new Dictionary<string,Quaternion>();
  int blink;
+ bool released,walking;
+ float dash,cooldown,buffer,grace,air,distance=3.35f,height;
+ Vector3 burstDir;
+ void Capture(bool locked){
+  released=!locked;Cursor.visible=released;
+  Cursor.lockState=locked?CursorLockMode.Locked:CursorLockMode.None;
+ }
+ void OnApplicationFocus(bool focused){if(!focused&&!testing)Capture(false);}
  void Awake(){
   foreach(var b in skin.bones){bones[b.name]=b;bind[b.name]=b.localRotation;}
   blink=skin.sharedMesh.GetBlendShapeIndex("まばたき");
@@ -30,7 +38,7 @@ public class NanhuWalk:MonoBehaviour {
   font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei UI","Microsoft YaHei","SimHei"},24);
   var args=System.Environment.GetCommandLineArgs();testing=System.Array.IndexOf(args,"-walktest")>=0;
   path=Application.persistentDataPath;
-  if(testing){path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Walk"));Directory.CreateDirectory(path);File.WriteAllText(path+"/test.txt","start\n");}
+  if(testing){path=Path.GetFullPath(Path.Combine(Application.dataPath,"../FreeChecks"));Directory.CreateDirectory(path);File.WriteAllText(path+"/test.txt","start\n");}
 
   // Extend the approach collision surface to the visible plaza.
   var approach=new GameObject("South approach collision");
@@ -44,17 +52,17 @@ public class NanhuWalk:MonoBehaviour {
     var c=f.GetComponent<MeshCollider>();if(c)c.sharedMesh=f.sharedMesh;
    }
   }
-  LightMode(false);JumpTo(0);
+  LightMode(false);JumpTo(0);if(!testing)Capture(true);
  }
  public void GardenStop(int side){
   motor.enabled=false;transform.position=hall.TransformPoint(side*56.98f,-.035f,side*16.3f);motor.enabled=true;
   yaw=hall.eulerAngles.y+(side<0?0:180);pitch=6;vertical=0;velocity=Vector3.zero;
-  transform.rotation=Quaternion.Euler(0,yaw,0);
+  transform.rotation=Quaternion.Euler(0,yaw,0);height=transform.position.y;distance=zoom;dash=cooldown=buffer=grace=air=0;
  }
  void JumpTo(int i){
   motor.enabled=false;transform.position=hall.TransformPoint(stops[i]);motor.enabled=true;
   yaw=hall.eulerAngles.y+headings[i];pitch=11;zoom=3.35f;vertical=0;velocity=Vector3.zero;
-  transform.rotation=Quaternion.Euler(0,yaw,0);
+  transform.rotation=Quaternion.Euler(0,yaw,0);height=transform.position.y;distance=zoom;dash=cooldown=buffer=grace=air=0;
  }
  void LightMode(bool evening){
   night=evening;sun.transform.rotation=evening?hall.rotation*Quaternion.Euler(14,-36,0):daySun;
@@ -68,7 +76,17 @@ public class NanhuWalk:MonoBehaviour {
  }
  void Update(){
   float dt=Mathf.Min(Time.deltaTime,.055f);clock+=dt;
-  if(Input.GetKeyDown(KeyCode.Escape)){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;if(!Application.isEditor)Application.Quit();}
+  if(!testing){
+   if(Input.GetKeyDown(KeyCode.Escape)){
+    if(released&&!Application.isEditor){Application.Quit();return;}
+    Capture(false);
+   }
+   if(released){
+    if(Application.isFocused&&Input.GetMouseButtonDown(0))Capture(true);
+    else return;
+   }
+   if(Input.GetKeyDown(KeyCode.LeftControl)||Input.GetKeyDown(KeyCode.RightControl))walking=!walking;
+  }
   if(Input.GetKeyDown(KeyCode.H))help=!help;
   if(Input.GetKeyDown(KeyCode.F)){first=!first;skin.shadowCastingMode=first?UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly:UnityEngine.Rendering.ShadowCastingMode.On;}
   if(Input.GetKeyDown(KeyCode.L)&&!eye.GetComponent<NanhuVisual29>())LightMode(!night);
@@ -76,13 +94,13 @@ public class NanhuWalk:MonoBehaviour {
   if(Input.GetKeyDown(KeyCode.F7))GardenStop(1);
   if(Input.GetKeyDown(KeyCode.R))JumpTo(0);
   for(int i=0;i<stops.Length;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))JumpTo(i);
-  if(Input.GetMouseButton(1)){
-   yaw+=Input.GetAxisRaw("Mouse X")*2.6f;pitch=Mathf.Clamp(pitch-Input.GetAxisRaw("Mouse Y")*2.1f,-57,66);
+  if(!testing){
+   yaw+=Input.GetAxisRaw("Mouse X")*2.05f;pitch=Mathf.Clamp(pitch-Input.GetAxisRaw("Mouse Y")*1.78f,-57,66);
   }
   yaw+=(Input.GetKey(KeyCode.E)?1:Input.GetKey(KeyCode.Q)?-1:0)*dt*105;
   zoom=Mathf.Clamp(zoom-Input.mouseScrollDelta.y*.37f,1.65f,6);
   Vector3 move=Vector3.ClampMagnitude(new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical")),1);
-  bool fast=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
+  bool fast=Input.GetMouseButton(1)||Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
   if(testing){dt=1/60f;Test(ref move,ref fast);}
   Vector3 local=hall.InverseTransformPoint(transform.position);
   bool onGardenPath=Mathf.Abs(Mathf.Abs(local.x)-56.98f)<1.13f&&Mathf.Abs(local.z+.68f)<17.79f;
@@ -90,17 +108,34 @@ public class NanhuWalk:MonoBehaviour {
   float opening=Mathf.Abs(local.x)<3.4f&&Mathf.Abs(local.z+26.82f)<2.45f&&local.y<8 ? 1:0;
   door=Mathf.MoveTowards(door,opening,3.4f*dt);
   for(int j=0;j<sliding.Length;j++)sliding[j].localPosition=Vector3.right*(j==0?-1:1)*door*1.96f;
-  velocity=Vector3.MoveTowards(velocity,Quaternion.Euler(0,yaw,0)*move*(fast?3.35f:1.67f),dt*12);
-  if(velocity.sqrMagnitude>.005f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(velocity),1-Mathf.Exp(-16*dt));
-  if(motor.isGrounded&&vertical<0)vertical=-2.2f;
-  vertical=Mathf.Max(-19,vertical-22*dt);
+  Vector3 heading=Quaternion.Euler(0,yaw,0)*move;
+  bool ground=motor.isGrounded;
+  grace=ground?.105f:Mathf.Max(0,grace-dt);
+  buffer=Mathf.Max(0,buffer-dt);
+  if(testing?testFrame==95:Input.GetKeyDown(KeyCode.Space))buffer=.14f;
+  if(ground&&vertical<0)vertical=-2.2f;
+  if(buffer>0&&grace>0){vertical=6.35f;buffer=grace=0;}
+  cooldown=Mathf.Max(0,cooldown-dt);dash=Mathf.Max(0,dash-dt);
+  bool burst=testing?testFrame==158:Input.GetMouseButtonDown(1)||Input.GetKeyDown(KeyCode.LeftShift)||Input.GetKeyDown(KeyCode.RightShift);
+  if(burst&&ground&&cooldown<=0){
+   dash=.18f;cooldown=.52f;burstDir=heading.sqrMagnitude>.01f?heading.normalized:transform.forward;
+  }
+  float pace=fast?5.55f:walking?1.52f:3.24f;
+  var target=dash>0?burstDir*7.75f:heading*pace;
+  velocity=Vector3.MoveTowards(velocity,target,dt*(dash>0?65:ground?31:12));
+  if(velocity.sqrMagnitude>.005f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(velocity),1-Mathf.Exp(-18*dt));
+  vertical=Mathf.Max(-19,vertical-20*dt);
   var last=transform.position;
-  motor.Move((velocity+Vector3.up*vertical)*dt);
+  var flags=motor.Move((velocity+Vector3.up*vertical)*dt);
+  if((flags&CollisionFlags.Above)!=0)vertical=Mathf.Min(0,vertical);
+  air=Mathf.MoveTowards(air,!motor.isGrounded&&Mathf.Abs(vertical)>2.6f?1:0,dt*9);
+  if(testing&&(testFrame==92||testFrame==112||testFrame==151||testFrame==162))
+   Debug.Log("FREEWALK "+testFrame+" y="+transform.position.y+" ground="+motor.isGrounded+" pace="+velocity.magnitude+" dash="+dash);
   var delta=transform.position-last;delta.y=0;
   float speed=delta.magnitude/Mathf.Max(dt,.0001f);
   run=Mathf.MoveTowards(run,Mathf.Clamp01((speed-1.8f)/1.4f),dt*6);
   blend=Mathf.MoveTowards(blend,Mathf.Clamp01(speed/.85f),dt*7);
-  phase+=delta.magnitude*(5.65f-1.42f*run);
+  phase+=delta.magnitude*(5.65f-1.42f*run)*Mathf.Min(1,4.05f/Mathf.Max(speed,.01f));
   Pose();
  }
  void Rotate(string n,float x,float y=0,float z=0){
@@ -113,7 +148,7 @@ public class NanhuWalk:MonoBehaviour {
   if(testing&&testFrame%30==0&&Mathf.Abs(hit.normal.y)<.35f)File.AppendAllText(path+"/test.txt",hit.transform.parent.name+" / "+hit.collider.name+" "+hall.InverseTransformPoint(hit.point)+"\n");
  }
  void Pose(){
-  float step=Mathf.Sin(phase)*blend;
+  float step=Mathf.Sin(phase)*blend*(1-air);
   float bob=(1-Mathf.Cos(2*phase))*.013f*blend;
   model.localPosition=Vector3.up*(.008f+bob);
   Rotate("上半身",2*blend+6*run+Mathf.Sin(clock*2)*.8f,step*5);
@@ -123,9 +158,10 @@ public class NanhuWalk:MonoBehaviour {
    float lift=Mathf.Max(0,k*Mathf.Cos(phase))*blend;
    float thigh=-step*k*(28+run*12)-lift*(11+run*13);
    float knee=lift*(37+run*29)+Mathf.Max(0,-step*k)*9;
+   thigh=Mathf.Lerp(thigh,k>0?-44:12,air);knee=Mathf.Lerp(knee,k>0?60:38,air);
    foreach(var s in new[]{side,"D"+side}){
     Rotate("足"+s,thigh);Rotate("ひざ"+s,knee);Rotate("足首"+s,-.83f*(thigh+knee));
-    Rotate("腕"+s,step*k*(19+run*10),0,-k*(32-run*4));Rotate("ひじ"+s,-9-32*run);
+    Rotate("腕"+s,step*k*(19+run*10),0,-k*(32-run*4+air*28));Rotate("ひじ"+s,-9-32*run);
    }
   }
   if(blink>=0)skin.SetBlendShapeWeight(blink,100*Mathf.Clamp01(1-Mathf.Abs(clock%3.65f-3.48f)*12));
@@ -136,20 +172,25 @@ public class NanhuWalk:MonoBehaviour {
    shade.gameObject.SetActive(ground);
    if(ground)shade.position=floor.point+Vector3.up*.009f;
   }
-  Vector3 pivot=transform.position+Vector3.up*(first?1.65f:1.10f);
+  float dt=Mathf.Min(Time.deltaTime,.055f);
+  height=Mathf.Lerp(height,transform.position.y,1-Mathf.Exp(-dt*(motor.isGrounded?16:10)));
+  Vector3 pivot=transform.position+Vector3.up*(first?1.65f:1.19f+Mathf.Clamp(height-transform.position.y,-.32f,.32f));
   var rotation=Quaternion.Euler(pitch,yaw,0);var dir=rotation*Vector3.back;
   float d=first?0:zoom;
   if(d>0&&Physics.SphereCast(pivot,.14f,dir,out var hit,d,Solid,QueryTriggerInteraction.Ignore))d=Mathf.Max(.05f,hit.distance-.07f);
+  distance=d<distance?d:Mathf.Lerp(distance,d,1-Mathf.Exp(-dt*10));
+  d=distance;
   eye.transform.SetPositionAndRotation(pivot+dir*d,rotation);
   skin.shadowCastingMode=first||d<.58f?UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly:UnityEngine.Rendering.ShadowCastingMode.On;
  }
  void OnGUI(){
-  if(!help)return;
+  if(!help&&!released)return;
   if(label==null)label=new GUIStyle(GUI.skin.label){font=font,fontSize=16,alignment=TextAnchor.MiddleLeft};
   GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Clamp(Screen.width/1350f,.65f,1.65f));
-  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,540,76),Texture2D.whiteTexture);
+  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,540,104),Texture2D.whiteTexture);
   GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,504,26),"南湖图书馆   /   "+(eye.TryGetComponent<NanhuVisual29>(out var visual)?visual.Label:(night?"暮色":"日光"))+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架",label);
-  GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   Shift 跑   右键转向   滚轮缩放   F 视角   L 天气   H 隐藏",label);
+  GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   鼠标环视   Shift / 右键冲刺   空格跳跃   Ctrl 切换步速",label);
+  GUI.Label(new Rect(36,84,518,26),released?"左键继续    再按 Esc 退出":(walking?"步行":"跑步")+"   F 视角   滚轮缩放   F6/F7 步道   L 天气   H 隐藏   Esc 鼠标",label);
  }
  void Test(ref Vector3 move,ref bool fast){
   int f=++testFrame;move=Vector3.zero;fast=false;
