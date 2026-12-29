@@ -26,6 +26,11 @@ Shader "Nanhu29/Glazing" {
  float glow=lerp(.28,1,smoothstep(.24,.36,rooms));
  float3 glass=lerp(float3(.19,.28,.33),float3(.045,.09,.16),_NHNight)+env*(.32+f*.95);
  glass+=_NHNight*float3(1,.68,.36)*glow*(.98-.29*lobby);
+ if(lobby>.5 && p.y<11.41){
+  float grazing=pow(1-saturate(dot(n,v)),2);
+  glass=lerp(glass,env*(.73+.39*grazing)+float3(.072,.108,.124),.8);
+  f=.16+.69*grazing;
+ }
  UNITY_APPLY_FOG(i.fogCoord,glass);
  return float4(glass,saturate(lerp(.39,.128,lobby)+.82*f+_NHNight*(.33-lobby*.19)));
  }

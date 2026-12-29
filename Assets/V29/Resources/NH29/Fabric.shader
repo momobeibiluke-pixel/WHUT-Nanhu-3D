@@ -33,6 +33,10 @@ Shader "Nanhu29/Fabric" {
  float wood=step(3.5,_Kind)*step(_Kind,4.5);
  float2 q=uv/(1+stone);
  if(wood>.5)q=uv*float2(1.7,.31);
+ bool entrance=abs(p.x)<13.1 && p.z< -26.7 && p.z> -52.1 && p.y<25.6;
+ float2 slab=floor(uv/float2(1.2,.84));
+ float2 seed=frac(sin(float2(dot(slab,float2(12.23,37.78)),dot(slab,float2(39.32,97.31))))*1345.75);
+ if(stone>.5&&entrance)q+=seed;
  float3 base=_Color.rgb;
  float3 tex=tex2D(_Grain,q).rgb;
  float rough=tex2D(_Rough,q).r;
@@ -48,19 +52,25 @@ Shader "Nanhu29/Fabric" {
   rough=.26+.22*rough; base*=1+.026*variation;
  }
  if(wood>.5){
-  float grain=tex2D(_Grain,q*float2(5,.65)).r;
-  base*=.96+.095*grain;rough=.43+.24*rough;
+  if(entrance){
+   bool beam=(p.y>15.09&&p.y<15.85)||(p.y>20.17&&p.y<20.93)||(p.y>10.53&&p.y<11.29&&p.z> -33.05);
+   float2 w=beam?float2(a.y>.6?p.x:p.y,p.z):float2(a.x>.6?p.z:p.x,p.y);
+   w.x+=.006*sin(w.y*3.4+w.x*17)+.002*sin(w.y*9+w.x*29);
+   float fiber=tex2D(_Grain,w*float2(12,.37)).r-.5;
+   float ribbon=tex2D(_Grain,w*float2(2.8,.16)).g-.5;
+   float vein=sin(w.x*490+10*ribbon+w.y*.7)*saturate(1-100*fwidth(w.x));
+   base*=float3(1.01,1.11,1.16)*(1+.73*fiber+.55*ribbon+.045*vein);
+   micro*=float2(1.2,.23);rough=.74+.15*rough;
+  }else{float grain=tex2D(_Grain,q*float2(5,.65)).r;base*=.96+.095*grain;rough=.43+.24*rough;}
  }
  if(_Kind>4.5)base*=.91+.12*tex2D(_Grain,q*8).g;
  if(stone>.5){
   float2 st=uv/float2(1.2,.84);
-  if(a.y>.65 && p.z>=-32.666 && p.z<=-26.899 && abs(p.x)<=10.701 && abs(p.y-6)<.03){
-   st.y=uv.y/.84;
-   float2 tile=floor(st);
-   float2 offset=float2(hash(tile),hash(tile+31));
-   float3 chip=tex2D(_Grain,q+offset).rgb;
-   base*=.88+.18*chip+.038*(offset.x-.5);
-   rough=saturate(rough+.08);
+  if(entrance){
+   float speck=tex2D(_Grain,q*3.21+seed.yx).r-.5;
+   base*=float3(1.105,1.098,1.09)*(.97+.063*seed.x+.27*speck);
+   rough=saturate(.22+.73*rough);
+   if(abs(p.x)<4.61&&p.z> -41.05&&p.z< -39.02&&p.y>=5.38&&p.y<=5.991&&a.y<.6)st.y=.5;
   }
   float2 gap=abs(frac(st+.5)-.5);
   float2 width=max(fwidth(st),.00001);
@@ -78,7 +88,7 @@ Shader "Nanhu29/Fabric" {
  float3 lit=base*(sky*occ*1.10+_LightColor0.rgb*lambert*shadow*.77);
  float3 h=normalize(view+l);
  float gloss=pow(saturate(dot(h,n)),lerp(23,95,1-rough));
- lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.27);
+ lit+=_LightColor0.rgb*gloss*shadow*(.055+metal*.27)*(wood>.5&&entrance?.24:1);
  float f=pow(1-saturate(dot(view,n)),4);
  if(metal>.5){
  float3 env=DecodeHDR(UNITY_SAMPLE_TEXCUBE_LOD(unity_SpecCube0,reflect(-view,n),4),unity_SpecCube0_HDR);
