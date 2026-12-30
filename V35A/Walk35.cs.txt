@@ -90,6 +90,10 @@ public static class Walk35{
     OutAndBack("Atrium"+(s==1?"SE":"NW"),a);
     OutAndBack("Spiral"+(s==1?"E":"W"),b,true);
     OutAndBack("Reading"+(s==1?"E":"W"),c);
+    for(int k=0;k<3;k++){
+     var x0=new Vector3(14.25f*s,(k+1)*1.5f,-13.5f+9*k+7.85f);
+     Trial("Reading"+(s==1?"E":"W")+"-bay"+(k+1),new List<Vector3>{x0,new Vector3(.1f*s,x0.y,x0.z),x0});
+    }
    }
    Debug.Log("ROUTES35 passed "+(total-failed)+"/"+total);
    steps.Dispose();proof.Dispose();summary.Dispose();

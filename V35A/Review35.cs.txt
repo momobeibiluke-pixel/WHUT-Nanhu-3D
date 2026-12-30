@@ -1,0 +1,129 @@
+using UnityEngine;
+using Unity.Profiling;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using Prof=UnityEngine.Profiling.Profiler;
+public static class Review35{
+ static bool Arg(string name)=>System.Array.IndexOf(System.Environment.GetCommandLineArgs(),name)>=0;
+ static bool tour=>Arg("-tour29");
+ static string root="shots33/";
+ public static void Run(){
+ Directory.CreateDirectory(root);
+ EditorSceneManager.OpenScene("Assets/"+(tour?"NanhuWalk":"NanhuBlender27")+".unity");
+ double start=EditorApplication.timeSinceStartup;
+ void Ready(){if(EditorApplication.timeSinceStartup-start<2)return;EditorApplication.update-=Ready;EditorApplication.isPlaying=true;}
+ EditorApplication.update+=Ready;
+ }
+ [InitializeOnEnterPlayMode] static void Boot(EnterPlayModeOptions op){
+ if(Arg("-check35"))EditorApplication.update+=Tick;
+ }
+ static ProfilerRecorder tri,dc,gpu;
+ static Camera cam;static Transform t;static NanhuWalk w;static MonoBehaviour weather;
+ static RenderTexture rt;static Texture2D pixel;
+ static double startTime;static long triangles,calls;static double avg;
+ static int last=-1,frame,mode;
+ static string[] tag={"day","sunset","rain"};
+ static string prefix;
+ static List<float> times=new List<float>();
+ static void View(Vector3 p,Vector3 look,float fov){
+ cam.transform.position=t.TransformPoint(p);cam.transform.LookAt(t.TransformPoint(look));cam.fieldOfView=fov;
+ }
+ static void Snap(string name){
+ cam.Render();RenderTexture.active=rt;
+ var tex=new Texture2D(rt.width,rt.height,TextureFormat.RGB24,false);
+ tex.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);tex.Apply();
+ File.WriteAllBytes(root+prefix+"-"+name+".jpg",tex.EncodeToJPG(96));Object.Destroy(tex);RenderTexture.active=null;
+ }
+ static void Plaza()=>View(new Vector3(0,1.65f,-123),new Vector3(0,23,-34),45);
+ static void Set(int i){
+ cam.enabled=true;mode=i;frame=0;times.Clear();
+ if(weather)weather.GetType().GetMethod("SetWeather").Invoke(weather,new object[]{i});
+ prefix=File.ReadAllText("pass33").Trim();
+ }
+ static void Tick(){
+ if(!EditorApplication.isPlaying||Time.frameCount==last||Time.frameCount<6)return;
+ last=Time.frameCount;
+ try{Step();}catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+ }
+ static void Step(){
+ if(!cam){
+ t=GameObject.Find("Library V4").transform;
+ w=Object.FindFirstObjectByType<NanhuWalk>();
+ cam=tour?w.eye:GameObject.Find("Campus").GetComponent<Camera>();
+ if(tour){
+ var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+ typeof(NanhuWalk).GetMethod("JumpTo",flags).Invoke(w,new object[]{3});
+ typeof(NanhuWalk).GetField("first",flags).SetValue(w,true);
+ typeof(NanhuWalk).GetField("pitch",flags).SetValue(w,-6f);
+ }else{cam.GetComponent<NanhuOrbit>().enabled=false;}
+ cam.enabled=true;cam.orthographic=false;cam.ResetProjectionMatrix();cam.aspect=16f/9;cam.nearClipPlane=.06f;cam.farClipPlane=1600;
+ QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;QualitySettings.shadowDistance=200;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;
+ rt=new RenderTexture(1920,1080,24,RenderTextureFormat.ARGB32);rt.antiAliasing=4;rt.Create();cam.targetTexture=rt;
+ tri=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count",16);dc=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count",16);gpu=ProfilerRecorder.StartNew(ProfilerCategory.Memory,"Gfx Used Memory",16);
+ pixel=new Texture2D(1,1,TextureFormat.RGB24,false);
+ weather=cam.GetComponents<MonoBehaviour>().FirstOrDefault(x=>x&&x.GetType().Name=="NanhuVisual29");
+ if(!tour){
+ foreach(var key in new[]{"Fabric","Leaves","Glazing","Sky"}){
+ var sh=Resources.Load<Shader>("NH29/"+key);Debug.Log("SH34 "+key+" "+sh.isSupported+" "+ShaderUtil.ShaderHasError(sh));
+ if(!sh.isSupported||ShaderUtil.ShaderHasError(sh))throw new System.Exception("Shader "+key);}
+ Plaza();
+ using(var file=new StreamWriter("plotsC.txt"))
+ foreach(var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)){
+ if(!r.enabled||!r.sharedMaterial)continue;
+ var g=r.transform.parent?.name;
+ if(g=="Green"||g=="Boundary"||g=="Roads"||g=="Paths"||g=="Plazas"){
+ var mf=r.GetComponent<MeshFilter>();if(!mf||!mf.sharedMesh||!mf.sharedMesh.isReadable)continue;
+ var m=mf.sharedMesh;var tr=m.triangles;var v=m.vertices;var mat=t.worldToLocalMatrix*r.localToWorldMatrix;
+ for(int j=0;j<tr.Length;j+=3){
+ var a=mat.MultiplyPoint3x4(v[tr[j]]);var b=mat.MultiplyPoint3x4(v[tr[j+1]]);var c=mat.MultiplyPoint3x4(v[tr[j+2]]);
+ if(Mathf.Min(a.sqrMagnitude,b.sqrMagnitude,c.sqrMagnitude)<16000)file.WriteLine(g+" "+a.ToString("F3")+b.ToString("F3")+c.ToString("F3"));
+ }}
+ if(g=="Green"||g=="Boundary"||g=="South portal"||g=="South relief"||g=="East returns"||g=="West returns"||g=="01 Terrace ring"||g=="Upper open court"||g=="02 Slabs and galleries"||r.name=="Continuous white envelope")file.WriteLine("M "+r.name+" "+g+" "+r.sharedMaterial.name+" "+r.sharedMaterial.shader.name);
+ }
+ File.WriteAllLines(root+"ground.txt",Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Where(r=>r.enabled&&r.bounds.size.x>4&&r.bounds.min.y<1&&r.bounds.max.y<7&&r.bounds.SqrDistance(t.TransformPoint(0,0,-70))<1600).Select(r=>r.name+" "+r.transform.parent?.name+" "+t.InverseTransformPoint(r.bounds.center)+" "+r.bounds.size+" "+r.sharedMaterial?.name));
+ }
+ Set(0);return;
+ }
+ frame++;
+ if(frame==1){
+ File.WriteAllLines(root+prefix+"-perf.csv",new[]{"frame,ms,triangles,draws"});
+ startTime=EditorApplication.timeSinceStartup;
+ }
+ if(frame<=360){
+ float u=Mathf.Clamp01((frame-40)/320f);
+ float z=-62+u*40;
+ float y=1.65f+Mathf.Clamp((z+51.915f)/.42f,0,36)/6;
+ float x=-5.6f*Mathf.SmoothStep(0,1,(z+54)/9)*Mathf.SmoothStep(0,1,(-z-31)/8);
+ View(new Vector3(x,y,z),new Vector3(x+Mathf.Exp(-Mathf.Pow((z+41)/2,2))*3,y+Mathf.Sin(u*6)*.5f,z+3),63);
+ double now=EditorApplication.timeSinceStartup;
+ if(frame>40)File.AppendAllText(root+prefix+"-perf.csv",System.FormattableString.Invariant($"{frame},{(now-startTime)*1000:F4},{tri.LastValue},{dc.LastValue}\n"));
+ startTime=now;return;
+ }
+ if(File.Exists("clay32")){
+ var m=new Material(Shader.Find("Standard"));m.color=new Color(.63f,.63f,.63f);
+ foreach(var r in t.parent.GetComponentsInChildren<MeshRenderer>())if(!r.sharedMaterials.Any(x=>x&&x.renderQueue>=3000))r.sharedMaterials=r.sharedMaterials.Select(x=>m).ToArray();
+ prefix+="Clay";
+ }
+ cam.enabled=false;
+ var poses=File.ReadAllLines("views33.txt");
+ foreach(string line in poses){
+ var a=line.Split(' ');var v=a.Skip(1).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+ cam.orthographic=a[0].EndsWith("Ortho");cam.orthographicSize=v[6];
+ if(a[0].StartsWith("ref0")||a[0].StartsWith("hero")||a[0].StartsWith("public")||a[0].StartsWith("photo")||(a[0]=="match"||a[0]=="fit")||a[0]=="endL"){
+ cam.targetTexture=null;rt.Release();
+ int height=a[0]=="ref003"?717:a[0]=="ref029"?1580:a[0]=="ref017"?1702:a[0].StartsWith("hero")?1650:a[0]=="public03"?1448:a[0]=="public05"?1536:a[0]=="photo1"?1322:a[0]=="photo2"?1602:(a[0]=="match"||a[0]=="fit")?1211:1080;int width=a[0].StartsWith("ref0")?1700:a[0].StartsWith("hero")?2160:a[0].StartsWith("public")?2048:(a[0]=="match"||a[0]=="fit")?1700:a[0]=="endL"?1920:2160;
+ rt=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32);rt.antiAliasing=4;rt.Create();cam.targetTexture=rt;cam.aspect=(float)width/height;
+ }
+ View(new Vector3(v[0],v[1],v[2]),new Vector3(v[3],v[4],v[5]),v[6]);cam.ResetProjectionMatrix();var mat=cam.projectionMatrix;if((a[0]=="match"||a[0]=="fit"))mat.m12=.742f;if(a[0]=="fit"){mat.m02=1f-829f/850f;mat.m12=1054f/605.5f-1f;}if(a[0].StartsWith("low"))mat.m12=.42f;if(a[0]=="public03")mat.m12=.878f;if(a[0].StartsWith("hero"))mat.m12=.712f;if(a[0]=="ref003")mat.m12=575f/358.5f-1f;
+ if(a[0]=="ref029")mat.m12=1.53f;
+ cam.projectionMatrix=mat;Snap(a[0]);
+ cam.targetTexture=null;rt.Release();rt=new RenderTexture(1920,1080,24,RenderTextureFormat.ARGB32);rt.antiAliasing=4;rt.Create();cam.targetTexture=rt;cam.aspect=1920f/1080f;
+ }
+ Debug.Log("RESULT35 "+prefix+" "+poses.Length);
+ EditorApplication.Exit(0);
+ }
+}
+
