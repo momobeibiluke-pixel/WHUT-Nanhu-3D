@@ -9,10 +9,25 @@ for s,upper,ret,mid in [(-1,201,281,221),(1,217,297,233)]:
  put(mid,sidebox(s,11.508,12.252,-33.83,-33.086,14.25,19.26),.002)
  # First pier steps back where it meets the head. The adjacent bands continue,
  # with a taper through the first six bays visible in 003. Front reveal stays open.
- cuts.append(sidebox(s,12.88,13.773,-36.4,-35.02,16.14,25.44))
- # Select the solid leading edge of the original recessed floor band only.
- seats.append(hull([(s*x,y,z) for x,yf in [(12.922,-35.02),(22.395,-36.215)]
-                    for y in (yf,-32.475) for z in (20.82,22.32)]))
+ cuts.append(sidebox(s,12.90,13.78,-36.4,-35.02,16.14,25.44))
+ # Continuous folded sill, taken from the change in height in 003 and
+ # the near reveal in 010. Return the intermediate ribs onto the band.
+ def face(x):return -35.02-1.195*min(1,max(0,(x-13.772)/8.623))
+ seats.append(hull([(s*x,y,z) for x in (13.772,22.395) for y in (face(x),-32.475)
+                    for z in (20.14+.68*(x-13.772)/8.623,22.32)]))
+ for k in range(10,16):
+  c=k*1.493
+  a,b=c-.335,c+.335
+  if k>=11:seats.append(hull([(s*x,y,z) for x in (a,b) for y in (face(x),-32.475) for z in (22.32,25.44)]))
+  # Preserve light between successive ribs, with the second row set deeper.
+  if k>=11:seats.append(hull([(s*x,y,z) for x in (a,b) for y in (-34.89+.13*(x-14.595),-32.475)
+                    for z in (16.86,20.82)]))
+ cuts.append(sidebox(s,12.9,13.774,-35.04,-33.41,16.86,20.14))
+ # A sloping cheek closes the previous abrupt end of the lower sill.
+ cuts.append(hull([(s*x,y,z) for x in (12.922,14.595)
+                   for y in (-36.40,-35.02-1.195*(x-12.922)/1.673) for z in (11.40,16.14)]))
+ cuts.append(hull([(s*x,y,z) for x in (13.77,14.595)
+                   for y in (-36.40,-35.02-1.195*(x-13.77)/.825) for z in (16.14,16.86)]))
  # Back of the cheek bears on the two outer stems behind the decorated face,
  # as in 010. The visible pendant still projects below the return.
  seats.append(sidebox(s,12.252,12.94,-33.545,-32.475,15.844,20.18))

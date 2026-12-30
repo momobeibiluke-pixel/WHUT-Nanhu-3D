@@ -23,7 +23,7 @@ def extent(x,y,z,X,Y,Z):
 def hull(points):
  return M.hull_points(np.array(points,dtype=np.float64))
 H=[0,6,11.4,16.2,21,25.8,30.6,35.4,40.2,45,49.8,54.6]
-for mod in ["stair","court","secondary","portal","joints"]:
+for mod in ["stair","court","secondary","portal","joints","screen","north"]:
  p=out/(mod+".py")
  if not p.exists():continue
  print("begin",mod,flush=True)

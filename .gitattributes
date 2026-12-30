@@ -40,3 +40,4 @@ Assets/Library32.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library33*.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library34A.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library34B.asset filter=lfs diff=lfs merge=lfs -text
+Assets/Library35A.asset filter=lfs diff=lfs merge=lfs -text

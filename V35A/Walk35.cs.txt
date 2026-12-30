@@ -95,10 +95,47 @@ public static class Walk35{
      Trial("Reading"+(s==1?"E":"W")+"-bay"+(k+1),new List<Vector3>{x0,new Vector3(.1f*s,x0.y,x0.z),x0});
     }
    }
+   foreach(int s in new[]{1,-1}){
+    string lab=s==1?"E":"W"; float x=5.65f*s;
+    var approach=new Vector3(x,0,-53.12f);
+    if(Ray(w.hall.TransformPoint(approach+up*.55f),-up,out var ground,1.2f))approach.y=w.hall.InverseTransformPoint(ground.point).y;
+    OutAndBack("Outside"+lab,new List<Vector3>{approach,new Vector3(x,6,-36.1f)});
+    OutAndBack("NorthGallery"+lab,new List<Vector3>{new Vector3(s*20.6f,6.1f,35.12f),new Vector3(s*23.52f,6,35.12f),new Vector3(s*39.92f,6,35.12f)});
+   }
+   using(var file=new StreamWriter(folder+"barriers.csv")){
+    file.WriteLine("id,X,Z,Y,endX,endZ,endY,sideTicks,passed");
+    Guard(file,"north-face",new Vector3(0,6.10f,44),Vector3.forward);
+    Guard(file,"light-well",new Vector3(24.05f,25.8f,0),Vector3.left);
+    foreach(int s in new[]{1,-1}){
+     string lab=s==1?"E":"W";
+     Guard(file,"north-side"+lab,new Vector3(21.39f*s,6.10f,41.42f),Vector3.right*s);
+     Guard(file,"north-bay"+lab,new Vector3(27*s,6,35.11f),Vector3.forward);
+     Guard(file,"top-atrium"+lab,new Vector3(16.65f*s-.935f,21,-14.5f*s),Vector3.forward*s);
+     Guard(file,"reading"+lab,new Vector3(14.15f*s,4.5f,11.32f),Vector3.right*s);
+     Guard(file,"spiral"+lab,new Vector3(26.6f*s+1.43f,21,3.9f*s-.16f),Vector3.forward);
+     foreach(int t in new[]{-1,1}){
+      Guard(file,"top-core"+lab+(t==1?"N":"S"),new Vector3(27*s-4.14f,49.8f,15.7f*t-.82f),Vector3.right);
+     }
+    }
+   }
    Debug.Log("ROUTES35 passed "+(total-failed)+"/"+total);
    steps.Dispose();proof.Dispose();summary.Dispose();
    EditorApplication.Exit(failed==0?0:2);
   }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(3);}
+ }
+ static void Guard(StreamWriter file,string id,Vector3 start,Vector3 dir){
+  w.transform.position=w.hall.TransformPoint(start+up*.044f);
+  Physics.SyncTransforms();
+  int hits=0;
+  for(int i=0;i<88;i++){
+   var flags=w.motor.Move(w.hall.TransformDirection((i<7?0:.025f)*dir-up*.042f));
+   if((flags&CollisionFlags.Sides)!=0)hits++;
+  }
+  var q=P;float progress=Vector3.Dot(q-start,dir);
+  bool ok=hits>15&&progress>.21f&&progress<1.12f&&Mathf.Abs(q.y-start.y)<.09f&&w.motor.isGrounded;
+  file.WriteLine($"{id},{start.x:F4},{start.z:F4},{start.y:F4},{q.x:F4},{q.z:F4},{q.y:F4},{hits},{ok}");
+  if(!ok){Debug.Log("BARRIER35 failed "+id+" "+q+" side="+hits);failed++;}
+  total++;
  }
  static void OutAndBack(string id,List<Vector3> pts,bool arc=false){
   var all=new List<Vector3>(pts);all.AddRange(pts.AsEnumerable().Reverse().Skip(1));

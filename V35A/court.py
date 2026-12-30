@@ -31,7 +31,8 @@ put(43,walls)
 lights=W(60)-union(oldlights)-walls
 put(60,lights)
 # 6F to roof. Keep the original court silhouette; reserve the stair volume first.
-shade=W(99)-opening-slabs-roof-service-W(94)
+# The east inset motif was suspended 60 mm in front of its backing.
+shade=union(q.translate((.06,0,0)) if q.bounding_box()[0]>33 else q for q in W(99).decompose())-opening-slabs-roof-service-W(94)
 wall=W(93)-opening-slabs-roof-shade-W(94)
 frames=W(92)-opening-slabs-roof-shade-wall
 glazing=W(91)-opening-slabs-roof-shade-wall-frames
@@ -87,7 +88,11 @@ for part in W(90).decompose():
   rails.append(part)
  elif z<25.5:grids.append(part)
  else:rails.append(part)
-gframe=union(grids+clips)-slabs-shade-walls
-put(89,W(89)-slabs-shade-walls)
+# Three omitted cross rails left 44 hanger ends without a member above.
+# Derive missing stations from the source grid, not an arbitrary count of boxes.
+existing={round((a[1]+a[4])/2/1.49) for a in B[90][:47] if a[3]-a[0]>2}
+missing=union(block(-23,n*1.49-.014,25.48,23,n*1.49+.014,25.944) for n in range(-9,10) if n not in existing)
+gframe=(union(grids+clips)+missing)-slabs-shade-walls
+put(89,W(89)-missing-slabs-shade-walls)
 put(90,gframe+(union(rails)-slabs-shade-wall-walls-frames-glazing))
 

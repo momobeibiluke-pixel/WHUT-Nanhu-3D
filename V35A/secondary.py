@@ -20,7 +20,7 @@ def helix():
    foot=hull([(*xy(t,q),z) for t,s in [(u,h-dh),(v,h)] for q in (.116,2.046) for z in [h-.108,s-.30]])
    stone.append(foot)
    rail[0].append(along(u,v,r,.034,h-dh,h,1.033,1.098))
-   post((u+v)/2,r,h,h+1.06)
+   post((u+v)/2,r,h,h+.982)
    rail[2].append(along(u,v,r,.007,h-dh,h,.181,1.033))
   hi=H[k+1]
   stone.append(hull([(x,y,h) for x,y in [(0,0),xy(t0,2.30),xy(t1,2.30)] for h in (hi-.236,hi)]))
@@ -40,7 +40,7 @@ def helix():
  rail[0].append(oriented((*xy(t0-.025,.130),H[4]),(*xy(t0-.025,r),H[4]),.036,1.033,1.098,.036))
  post(t0+.024,r,H[1]+(H[2]-H[1])/34,H[1]+1.066)
  hand=union(rail[0])+pin
- body=union(stone)-pin
+ body=union(stone)-pin-block(-3,-3,0,3,3,6)
  oak=union(wood)-pin
  posts=union(rail[1])-hand
  glass=union(rail[2])-posts-hand-oak
