@@ -41,3 +41,5 @@ Assets/Library33*.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library34A.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library34B.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Library35A.asset filter=lfs diff=lfs merge=lfs -text
+Reviews/2026-12-30/Library-V35A/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+Reviews/2026-12-30/Library-V35A/Details/*.png filter=lfs diff=lfs merge=lfs -text

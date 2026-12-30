@@ -1,3 +1,13 @@
+# 南湖图书馆 · V35-A 结构专项 · 2026-12-30
+
+本地待视觉验收。基线 d8fc92a 保存在 walk-free-camera，V35-A 模型提交 58eedec。原场景名保留。当前 Blender 源文件在 [V35A/NanhuLibrary.blend](V35A/NanhuLibrary.blend)，主场景 Assets/NanhuBlender27.unity，漫游 Assets/NanhuWalk.unity，均引用 Library35A.asset。独立客户端在 D:\WHUT-Nanhu-Check\WalkPlayer-V35A。
+
+[同机位、剖面与实走](Reviews/2026-12-30/Library-V35A/index.html)　·　[32 项复验](Reviews/2026-12-30/Library-V35A/REPORT.md)　·　[交付校验](Reviews/2026-12-30/Library-V35A/delivery.csv)
+
+四处核心梯堵点净高从 0.64 m 恢复到 4.532 m。两座中庭梯在五层收头，入口梁架保留 17 / 16 交错和两侧留空。10 条连续上下行、64 条通行和 16 处临边测试通过。保留花池、家具 7 对相交记录。北平台护栏、南门隐蔽支承和吊饰高度等待人工确认。材质、植被和其他建筑暂缓。
+
+---
+
 # 南湖校区项目进度 · 2026-12-28
 
 本次归档整理了已有成果并生成评审图，未改动建筑几何、漫游功能或原始参考目录。当前以建筑外观和空间关系核对为主，漫游开发暂停。

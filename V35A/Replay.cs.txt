@@ -1,0 +1,87 @@
+// Standalone validation build only. Supply a direction, leave real gravity, turning,
+// camera, velocity, step handling, skin, animation and mesh collision in NanhuWalk.Update.
+struct Route35 {
+ public string id;public List<Vector3> pts;public bool arc;
+}
+static readonly float[] H={0,6,11.4f,16.2f,21,25.8f,30.6f,35.4f,40.2f,45,49.8f};
+List<Route35> trials=new List<Route35>();
+StreamWriter trace35,marks35;
+int run35=-1,k35,tick35,stall35,lastShot35;
+float last35;
+Vector3 lastPoint35;
+bool finished35;
+void OutAndBack(string id,List<Vector3> pts,bool arc=false){
+ var a=new List<Vector3>(pts);
+ for(int i=pts.Count-2;i>=0;i--)a.Add(pts[i]);
+ trials.Add(new Route35{id=id,pts=a,arc=arc});
+}
+void Start35(){
+ Time.captureFramerate=60;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;
+ UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=8;
+ System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+ trace35=new StreamWriter(path+"/live.csv");marks35=new StreamWriter(path+"/markers.csv");
+ trace35.WriteLine("route,tick,point,x,z,Y,grounded,eyeY,vertical,pace");
+ marks35.WriteLine("route,point,tick,x,z,Y,targetY,grounded,pass");
+ // SAME_ROUTE_DEFINITIONS
+ Debug.Log("REPLAY35 route count="+trials.Count);
+}
+void Record35(string id,int stage){
+ var rt=RenderTexture.GetTemporary(1600,900,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,2);
+ var old=RenderTexture.active;var output=eye.targetTexture;
+ eye.targetTexture=rt;eye.Render();RenderTexture.active=rt;
+ var tex=new Texture2D(1600,900,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();
+ File.WriteAllBytes(path+"/"+id+"-"+stage.ToString("D3")+".jpg",tex.EncodeToJPG(95));
+ eye.targetTexture=output;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);Destroy(tex);
+}
+void Test(ref Vector3 move,ref bool fast){
+ testFrame=-1;move=Vector3.zero;fast=false;
+ if(finished35)return;
+ if(trials.Count==0)Start35();
+ if(run35<0||k35>=trials[run35].pts.Count){
+  run35++;
+  if(run35==trials.Count){
+   finished35=true;trace35.Dispose();marks35.Dispose();
+   Debug.Log("REPLAY35 COMPLETE "+run35);Application.Quit();return;
+  }
+  var init=trials[run35].pts;
+  k35=0;stall35=0;last35=999;tick35=0;lastShot35=-1;
+  transform.position=hall.TransformPoint(init[0]+Vector3.up*.06f);
+  Physics.SyncTransforms();height=transform.position.y;velocity=Vector3.zero;vertical=0;
+  first=true;help=false;walking=true;distance=0;pitch=-4;
+  var facing=init[1]-init[0];facing.y=0;
+  yaw=Quaternion.LookRotation(hall.TransformDirection(facing)).eulerAngles.y;
+  transform.rotation=Quaternion.Euler(0,yaw,0);lastPoint35=init[0];
+ }
+ var route=trials[run35];var pts=route.pts;
+ var p=hall.InverseTransformPoint(transform.position);
+ var d=pts[k35]-p;d.y=0;
+ if(tick35%10==0)trace35.WriteLine($"{route.id},{tick35},{k35},{p.x:F4},{p.z:F4},{p.y:F4},{motor.isGrounded},{hall.InverseTransformPoint(eye.transform.position).y:F4},{vertical:F3},{velocity.magnitude:F3}");
+ if(d.magnitude<.043f&&tick35>10){
+  bool ok=Mathf.Abs(p.y-pts[k35].y)<(route.arc?.34f:.09f)&&(route.arc||motor.isGrounded);
+  marks35.WriteLine($"{route.id},{k35},{tick35},{p.x:F4},{p.z:F4},{p.y:F4},{pts[k35].y:F4},{motor.isGrounded},{ok}");
+  if(!ok){Debug.LogError("REPLAY35 HEIGHT "+p+" "+route.id+" stop="+k35);finished35=true;trace35.Dispose();marks35.Dispose();Application.Quit(4);return;}
+  k35++;last35=999;stall35=0;
+  if(k35==pts.Count){
+   Debug.Log("REPLAY35 round trip "+route.id+" complete "+k35+" stops "+tick35+" ticks");
+   marks35.Flush();trace35.Flush();return;
+  }
+  d=pts[k35]-p;d.y=0;
+ }
+ if(d.magnitude<last35-.001f){last35=d.magnitude;stall35=0;}
+ else if(++stall35>70){
+  Debug.LogError("REPLAY35 STALL "+p+" "+route.id+" stop="+k35);
+  finished35=true;trace35.Dispose();marks35.Dispose();Application.Quit(5);return;
+ }
+ if(tick35++<12)return;
+ var travel=hall.TransformDirection(d.normalized);
+ var aim=Quaternion.LookRotation(travel);
+ yaw=Mathf.MoveTowardsAngle(yaw,aim.eulerAngles.y,5.8f);
+ pitch=Mathf.MoveTowards(pitch,route.arc?(k35<pts.Count/2?0:25):(pts[k35].y-p.y>.25f?-9f:p.y-pts[k35].y>.25f?21f:10f),1.4f);
+ move=Quaternion.Euler(0,-yaw,0)*travel;
+ move*=Mathf.Min(1,d.magnitude*38);
+ if(lastShot35!=k35&&d.magnitude<.61f&&tick35>30&&
+   (route.arc?k35%29==11:route.id.StartsWith("Core")?k35%8==3||k35==39||k35==41:k35%3==1)){
+  lastShot35=k35;Record35(route.id,k35);
+ }
+ lastPoint35=p;
+}

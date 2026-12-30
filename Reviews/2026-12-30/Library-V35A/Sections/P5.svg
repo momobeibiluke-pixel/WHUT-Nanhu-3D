@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1250" viewBox="0 0 2000 1250">
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172e39} .num{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="2000" height="1250" rx="0" fill="#f0f3f3"/>
+<text x="62.0" y="57.0" text-anchor="start" font-size="25" style="fill:#246359" font-weight="600" class="">南湖图书馆    /    V35-A     ·     结构专项复核</text>
+<text x="60.0" y="124.0" text-anchor="start" font-size="47" style="fill:#122f38" font-weight="700" class="">P5     门厅梁与板底 · 局部放大</text>
+<text x="1935.0" y="64.0" text-anchor="end" font-size="32" style="fill:#163e49" font-weight="600" class="num">X = 5.197 m</text>
+<text x="1935.0" y="117.0" text-anchor="end" font-size="25" style="fill:#526b73" font-weight="400" class="">竖向剖切</text>
+<rect x="55" y="160" width="928" height="950" rx="14" fill="#ffffff"/>
+<text x="89.0" y="218.0" text-anchor="start" font-size="29" style="fill:#b04e35" font-weight="700" class="">修复前    /    V34-E</text>
+<text x="89.0" y="267.0" text-anchor="start" font-size="23" style="fill:#172e39" font-weight="400" class="">梁顶与板底占用同一段高度</text>
+<path d="M228.42 878.22L228.42 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="228.4" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-28</text>
+<path d="M343.60 878.22L343.60 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="343.6" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-27.5</text>
+<path d="M458.77 878.22L458.77 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="458.8" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-27</text>
+<path d="M573.95 878.22L573.95 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="573.9" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-26.5</text>
+<path d="M689.12 878.22L689.12 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="689.1" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-26</text>
+<path d="M804.29 878.22L804.29 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="804.3" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-25.5</text>
+<path d="M919.47 878.22L919.47 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="919.5" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-25</text>
+<path d="M145.50 781.48L942.50 781.48" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="134.5" y="788.5" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">10.5</text>
+<path d="M145.50 666.30L942.50 666.30" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="134.5" y="673.3" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">11</text>
+<path d="M145.50 551.13L942.50 551.13" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="134.5" y="558.1" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">11.5</text>
+<text x="942.5" y="944.2" text-anchor="end" font-size="19" style="fill:#506874" font-weight="400" class="num">Z (m)</text>
+<text x="145.5" y="435.8" text-anchor="start" font-size="19" style="fill:#506874" font-weight="400" class="num">Y (m)</text>
+<path d="M504.841 574.165L504.841 640.965L942.500 640.965L942.500 574.165Z" fill-rule="evenodd" fill="#c2cccf" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M496.779 773.415L496.779 878.223L503.229 878.223L503.229 773.415ZM496.779 449.777L496.779 599.503L503.229 599.503L503.229 449.777Z" fill-rule="evenodd" fill="#78b8ce" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M481.806 573.243L481.806 584.300L509.448 584.300L509.448 573.243Z" fill-rule="evenodd" fill="#274451" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M523.269 772.724L523.269 878.223L578.552 878.223L578.552 772.724Z" fill-rule="evenodd" fill="#274451" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M145.500 600.885L145.500 772.263L838.844 772.263L838.844 600.885Z" fill-rule="evenodd" fill="#be754d" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<rect x="1017" y="160" width="928" height="950" rx="14" fill="#ffffff"/>
+<text x="1051.0" y="218.0" text-anchor="start" font-size="29" style="fill:#006f63" font-weight="700" class="">修复后    /    V35-A</text>
+<text x="1051.0" y="267.0" text-anchor="start" font-size="23" style="fill:#172e39" font-weight="400" class="">板底留出梁窝，梁上方仍有 116 mm 连续板厚</text>
+<path d="M1190.42 878.22L1190.42 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1190.4" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-28</text>
+<path d="M1305.60 878.22L1305.60 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1305.6" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-27.5</text>
+<path d="M1420.77 878.22L1420.77 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1420.8" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-27</text>
+<path d="M1535.95 878.22L1535.95 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1535.9" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-26.5</text>
+<path d="M1651.12 878.22L1651.12 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1651.1" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-26</text>
+<path d="M1766.29 878.22L1766.29 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1766.3" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-25.5</text>
+<path d="M1881.47 878.22L1881.47 449.78" stroke="#e2e8ea" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1881.5" y="910.2" text-anchor="middle" font-size="19" style="fill:#5a747e" font-weight="400" class="num">-25</text>
+<path d="M1107.50 781.48L1904.50 781.48" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1096.5" y="788.5" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">10.5</text>
+<path d="M1107.50 666.30L1904.50 666.30" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1096.5" y="673.3" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">11</text>
+<path d="M1107.50 551.13L1904.50 551.13" stroke="#dfe8e8" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="1096.5" y="558.1" text-anchor="end" font-size="19" style="fill:#5a747e" font-weight="400" class="num">11.5</text>
+<text x="1904.5" y="944.2" text-anchor="end" font-size="19" style="fill:#506874" font-weight="400" class="num">Z (m)</text>
+<text x="1107.5" y="435.8" text-anchor="start" font-size="19" style="fill:#506874" font-weight="400" class="num">Y (m)</text>
+<path d="M1466.841 574.165L1466.841 600.885L1800.844 600.885L1800.844 640.965L1904.500 640.965L1904.500 574.165Z" fill-rule="evenodd" fill="#c2cccf" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M1458.779 773.415L1458.779 878.223L1465.229 878.223L1465.229 773.415ZM1458.779 584.300L1458.779 599.503L1465.229 599.503L1465.229 584.300ZM1458.779 449.777L1458.779 573.243L1465.229 573.243L1465.229 449.777Z" fill-rule="evenodd" fill="#78b8ce" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M1443.806 573.243L1443.806 584.300L1466.841 584.300L1466.841 574.165L1471.448 574.165L1471.448 573.243Z" fill-rule="evenodd" fill="#274451" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M1485.269 772.724L1485.269 878.223L1540.552 878.223L1540.552 772.724Z" fill-rule="evenodd" fill="#274451" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<path d="M1107.500 600.885L1107.500 772.263L1800.844 772.263L1800.844 600.885Z" fill-rule="evenodd" fill="#be754d" stroke="#334e5d" stroke-width=".82" stroke-linejoin="round"/>
+<rect x="70" y="1140" width="24" height="24" rx="3" fill="#c2cccf"/>
+<text x="107.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">楼板与墙</text>
+<rect x="380" y="1140" width="24" height="24" rx="3" fill="#526d84"/>
+<text x="417.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">梯板与平台</text>
+<rect x="690" y="1140" width="24" height="24" rx="3" fill="#be754d"/>
+<text x="727.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">木构与踏面</text>
+<rect x="1000" y="1140" width="24" height="24" rx="3" fill="#78b8ce"/>
+<text x="1037.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">玻璃与采光顶</text>
+<rect x="1310" y="1140" width="24" height="24" rx="3" fill="#b36b94"/>
+<text x="1347.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">吊饰与遮挡</text>
+<rect x="1620" y="1140" width="24" height="24" rx="3" fill="#274451"/>
+<text x="1657.0" y="1161.0" text-anchor="start" font-size="23" style="fill:#324851" font-weight="400" class="">框、扶手与支座</text>
+<text x="68.0" y="1212.0" text-anchor="start" font-size="22" style="fill:#5d747a" font-weight="400" class="">取自 Blender 实体剖切   ·   左右同尺度   ·   位置为图书馆局部坐标   ·   仅显示剖面相交的相关构件</text>
+<text x="1930.0" y="1212.0" text-anchor="end" font-size="22" style="fill:#5d747a" font-weight="600" class="num">WHUT    /    NANHU      P5</text>
+</svg>

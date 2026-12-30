@@ -33,18 +33,19 @@ net={
  'south':([63,64,65,67,68,69,70,71,72,73,112],[63,64,65,67,68,69,70,71,72,73,112,113,13,26,27,102,43,16,23,74,75,*range(201,298)]),
  'envelope':([0,1,3,4,8,9,100,101,102],[0,1,3,4,8,9,100,101,102,32,27,85,12,6,7,11])}
 abnormal=collections.Counter();counts=collections.Counter()
-with (R/(tag+'-contacts.csv')).open('w',newline='') as f:
- out=csv.writer(f);out.writerow('family id component to gap_m minX minZ minY maxX maxZ maxY volume_m3'.split())
- for title,(ix,targets) in net.items():
-  if 'quick' in sys.argv and title not in ['spiral','at','core','reading','gallery','court','clerestory']:continue
-  for i in ix:
-   if i not in O:continue
-   for k,p in enumerate(w(i).decompose()):
-    g,j=gap(i,p,targets);counts[i]+=1
-    if g>.001:abnormal[i]+=1
-    out.writerow([title,i,k,j,g,*[round(q,5) for q in p.bounding_box()],round(p.volume(),8)])
-  f.flush();print('processed',title,flush=True)
-print('gaps above mm',abnormal, 'total',sum(counts.values()))
+if 'portal-only' not in sys.argv:
+ with (R/(tag+'-contacts.csv')).open('w',newline='') as f:
+  out=csv.writer(f);out.writerow('family id component to gap_m minX minZ minY maxX maxZ maxY volume_m3'.split())
+  for title,(ix,targets) in net.items():
+   if 'quick' in sys.argv and title not in ['spiral','at','core','reading','gallery','court','clerestory']:continue
+   for i in ix:
+    if i not in O:continue
+    for k,p in enumerate(w(i).decompose()):
+     g,j=gap(i,p,targets);counts[i]+=1
+     if g>.001:abnormal[i]+=1
+     out.writerow([title,i,k,j,g,*[round(q,5) for q in p.bounding_box()],round(p.volume(),8)])
+   f.flush();print('processed',title,flush=True)
+ print('gaps above mm',abnormal, 'total',sum(counts.values()))
 with (R/(tag+'-portal.csv')).open('w',newline='') as f:
  out=csv.writer(f);out.writerow('link member seat nearest_mm clash_m3 minX minZ minY maxX maxZ maxY'.split())
  def link(title,i,j,vol=None):
