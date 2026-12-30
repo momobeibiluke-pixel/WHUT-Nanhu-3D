@@ -1069,9 +1069,10 @@ public sealed partial class NanhuVisual29{
     }
    }
    Flush("North garden furniture");
+   bool builtFurniture=lib.GetComponentInChildren<NanhuHingedDoors>()!=null;
    foreach(float x in new[]{35.24f,38.04f})for(int j=-4;j<=4;j++){
     var top=new Vector3(side*x,6.76f,j*3);
-    foreach(int d in new[]{-1,1}){
+    if(!builtFurniture)foreach(int d in new[]{-1,1}){
      Box(top+new Vector3(0,-.03f,d*.498f),1.54f,.022f,.046f,slats);
      foreach(int e in new[]{-1,1}){
       var seat=top+new Vector3(.39f*e,-.28f,.84f*d);

@@ -1,0 +1,120 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+
+public static class Import35B {
+ static float F(string s)=>float.Parse(s,CultureInfo.InvariantCulture);
+ public static void Run(){
+  string dir="v35b/";
+  string name=File.ReadAllText(dir+"asset").Trim();
+  string path="Assets/"+name+".asset";
+  if(!name.StartsWith("Library35B")||File.Exists(path))throw new System.Exception("Use a new asset name on a copy of the V35-A scenes.");
+  var keys=File.ReadAllLines("keys30.txt");
+  var rows=File.ReadAllLines(dir+"hinges.csv").Skip(1).Select(s=>s.Split(',')).ToArray();
+  if(rows.Length!=12)throw new System.Exception("hinges");
+  var assets=new Dictionary<int,Mesh>();
+  bool created=false;
+  foreach(string scene in new[]{"NanhuBlender27","NanhuWalk"}){
+   bool walk=scene=="NanhuWalk";
+   var sc=EditorSceneManager.OpenScene("Assets/"+scene+".unity");
+   var t=GameObject.Find("Library V4").transform;
+   if(t.GetComponentInChildren<NanhuHingedDoors>(true))throw new System.Exception("already imported");
+   var fs=t.parent.GetComponentsInChildren<MeshFilter>(true).Where(f=>f.sharedMesh&&f.GetComponent<MeshRenderer>()).ToArray();
+   MeshFilter Find(int id){
+    var matches=fs.Where(x=>id==102||id==103?x.sharedMesh.name.EndsWith("_"+id):
+      x.transform.parent.name==keys[id].Split('|')[1]&&x.name==keys[id].Split('|')[2]).ToArray();
+    if(matches.Length>1)matches=matches.Where(x=>x.gameObject.activeInHierarchy&&x.GetComponent<MeshRenderer>().enabled).ToArray();
+    if(matches.Length!=1)throw new System.Exception("mapping "+id+" matches "+matches.Length+" "+string.Join(",",fs.Where(f=>f.sharedMesh.name.EndsWith("_"+id)).Select(f=>f.transform.parent.name+"/"+f.name)));
+    return matches[0];
+   }
+   GameObject Child(string title,Transform parent){
+    var obj=new GameObject(title);obj.transform.SetParent(parent,false);return obj;
+   }
+   var rig=Child("Entrance hinges V35-B",t).AddComponent<NanhuHingedDoors>();
+   for(int n=0;n<rows.Length;n++){
+    var a=rows[n];
+    if(int.Parse(a[0])!=n||int.Parse(a[4])!=400+n*3||Mathf.Abs(F(a[8])-NanhuHingedDoors.Sign(n)*NanhuHingedDoors.MaxAngle)>.01f)throw new System.Exception("pivot mismatch");
+    var leaf=Child("Hinge "+a[1][0]+" "+(n%6+1).ToString("00"),rig.transform).transform;
+    leaf.localPosition=new Vector3(F(a[5]),F(a[6]),F(a[7]));rig.leaves[n]=leaf;
+    var rb=leaf.gameObject.AddComponent<Rigidbody>();rb.isKinematic=true;rb.useGravity=false;
+   }
+   var books=Child("Reading stack bindings",t).transform;
+   var assigned=new Dictionary<int,MeshFilter>();
+   int n0=0,n1=0;
+   using(var r=new BinaryReader(File.OpenRead(dir+"current.bin"))){
+    while(r.BaseStream.Position<r.BaseStream.Length){
+     int id=r.ReadInt32(),slots=r.ReadInt32();
+     bool leaf=id>=400&&id<436;
+     bool book=id>=440&&id<445;
+     int template=leaf?((id<418?68:79)+(id-400)%3):book?(new[]{54,57,61,62,58})[id-440]:id;
+     var src=Find(template);var f=src;var rend=src.GetComponent<MeshRenderer>();
+     if(leaf||book){
+      var obj=leaf?Child(src.name,rig.leaves[(id-400)/3]):Child("Binding "+(id-439),books);f=obj.AddComponent<MeshFilter>();
+      obj.AddComponent<MeshRenderer>().sharedMaterials=rend.sharedMaterials;
+     }else n0+=src.sharedMesh.triangles.Length/3;
+     if(rend.sharedMaterials.Length!=slots)throw new System.Exception("material slots "+id);
+     var v=new List<Vector3>();var idx=new int[slots][];
+     var tf=f.transform.worldToLocalMatrix*t.localToWorldMatrix;
+     for(int j=0;j<slots;j++){
+      int n=r.ReadInt32();idx[j]=Enumerable.Range(v.Count,n).ToArray();
+      for(int k=0;k<n;k++){
+       var a=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
+       v.Add(leaf?a-f.transform.parent.localPosition:tf.MultiplyPoint3x4(a));
+      }
+     }
+     if(!assets.TryGetValue(id,out var m)){
+      m=new Mesh{name=id==80?name:(leaf||book)?"Library35B_"+id:src.sharedMesh.name,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+      m.SetVertices(v);m.subMeshCount=slots;for(int j=0;j<slots;j++)m.SetTriangles(idx[j],j);
+      m.RecalculateNormals();m.RecalculateBounds();assets.Add(id,m);
+     }else if(m.vertexCount!=v.Count||!m.vertices.Zip(v,(a,b)=>(a-b).sqrMagnitude).All(e=>e<.000001f))throw new System.Exception("transform "+id);
+     assigned.Add(id,f);n1+=v.Count/3;
+    }
+   }
+   if(!created){
+    AssetDatabase.CreateAsset(assets[80],path);
+    foreach(var a in assets)if(a.Key!=80)AssetDatabase.AddObjectToAsset(a.Value,path);
+    AssetDatabase.SaveAssets();created=true;
+   }
+   foreach(var a in assigned){
+    var f=a.Value;int i=a.Key;var m=assets[i];f.sharedMesh=m;
+    bool book=i>=440;bool door=i>=400&&!book||(i>=68&&i<=70)||(i>=79&&i<=81);
+    var col=f.GetComponent<MeshCollider>();
+    if(door||book){
+     f.gameObject.SetActive(true);f.GetComponent<MeshRenderer>().enabled=true;
+     if(walk||i>=400){
+      f.gameObject.layer=28;
+      if(!col)col=f.gameObject.AddComponent<MeshCollider>();
+      col.enabled=true;col.isTrigger=false;
+     }
+    }
+    if(col)col.sharedMesh=m;
+    if(walk&&(!col||!col.enabled))Debug.LogWarning("MISSING WALK COLLIDER "+i+" "+f.name);
+   }
+   if(walk){
+    foreach(var root in t.GetComponentsInChildren<Transform>(true).Where(x=>x.name=="Slide 0"||x.name=="Slide 1").ToArray()){
+     if(root.GetComponentsInChildren<MeshFilter>(true).Length!=3)throw new System.Exception("unexpected slide group");
+     Object.DestroyImmediate(root.gameObject);
+    }
+    var w=Object.FindFirstObjectByType<NanhuWalk>();
+    if(!w||w.hall!=t||w.stops.Length!=5||w.headings.Length!=5)throw new System.Exception("walk rig mismatch");
+    w.entrances=rig;w.stops=w.stops.Append(new Vector3(0,6.17f,39.5f)).ToArray();w.headings=w.headings.Append(180f).ToArray();
+   }else rig.orbit=GameObject.Find("Campus").GetComponent<Camera>();
+   EditorSceneManager.MarkSceneDirty(sc);
+   if(!EditorSceneManager.SaveScene(sc))throw new System.Exception("scene save");
+   Debug.Log("IMPORT35B "+scene+" "+assigned.Count+" "+n0+" => "+n1+" hinges "+rig.leaves.Length);
+  }
+  AssetDatabase.SaveAssets();
+  foreach(string scene in new[]{"NanhuBlender27","NanhuWalk"}){
+   EditorSceneManager.OpenScene("Assets/"+scene+".unity");
+   var rig=Object.FindFirstObjectByType<NanhuHingedDoors>();
+   var w=Object.FindFirstObjectByType<NanhuWalk>();
+   if(!rig||rig.leaves.Length!=12||rig.leaves.Any(x=>x.GetComponentsInChildren<MeshCollider>().Count(c=>c.enabled&&c.sharedMesh&&c.sharedMesh==c.GetComponent<MeshFilter>().sharedMesh)!=3)||
+      (scene=="NanhuWalk"?(!w||w.entrances!=rig||w.stops.Length!=6):!rig.orbit))throw new System.Exception("persistent rig "+scene);
+   Debug.Log("RIG VERIFIED "+scene+" 12 leaves / 36 colliders");
+  }
+ }
+}

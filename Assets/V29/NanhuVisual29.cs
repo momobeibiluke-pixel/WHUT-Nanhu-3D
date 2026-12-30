@@ -92,9 +92,16 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
    }
    if(k=="Nanhu24SharedGlass"){
     if(g=="South portal")r.sharedMaterial=Glass(1);
-    else if(g=="South doors"||g.StartsWith("Slide "))r.sharedMaterial=Glass(2);
+    else if(g=="South doors"||g=="North doors"||g.StartsWith("Hinge "))r.sharedMaterial=Glass(2);
     else if(g=="South relief"||g=="North fins"||g=="East returns"||g=="West returns"||g=="North portal")r.sharedMaterial=Glass(0);
    }
+   if(g.StartsWith("Hinge ")){
+    if(r.name=="Clear")r.sharedMaterial=Glass(2);
+    else if(r.name=="Frame")r.sharedMaterial=Finish("464745",2);
+    else if(r.name=="Brass")r.sharedMaterial=Finish("bd9968",2);
+   }
+   if(g=="North doors"&&r.name=="Frame")r.sharedMaterial=Finish("464745",2);
+   if(g=="North doors"&&r.name=="Brass")r.sharedMaterial=Finish("bd9968",2);
    if(r.name=="Continuous white envelope")r.sharedMaterial=Finish("ebeae5");
    if(k=="V28_Steel"||k=="V28_Edge"||k=="V28_Lamp"||k=="BL18_112"){
     var ms=r.sharedMaterials;ms[0]=Finish(k=="V28_Edge"?"995e45":"80503e",4);r.sharedMaterials=ms;

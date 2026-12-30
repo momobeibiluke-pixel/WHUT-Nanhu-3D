@@ -9,7 +9,7 @@ public class NanhuWalk:MonoBehaviour {
  public Light[] lamps;
  public CharacterController motor;
  public Transform shade;
- public Transform[] sliding;
+ public NanhuHingedDoors entrances;
  public Vector3[] stops;
  public float[] headings;
  const int Solid=1<<28;
@@ -45,13 +45,6 @@ public class NanhuWalk:MonoBehaviour {
   approach.transform.SetParent(hall,false);approach.layer=28;
   var paving=approach.AddComponent<BoxCollider>();
   paving.center=new Vector3(0,-.09f,-60f);paving.size=new Vector3(22,.18f,16.17f);
-  foreach(var f in hall.parent.GetComponentsInChildren<MeshFilter>()){
-   if(!f.sharedMesh||!f.sharedMesh.name.StartsWith("NH32_"))continue;
-   string group=f.transform.parent.name;
-   if(group=="South doors"||group.StartsWith("Slide ")){
-    var c=f.GetComponent<MeshCollider>();if(c)c.sharedMesh=f.sharedMesh;
-   }
-  }
   LightMode(false);JumpTo(0);if(!testing)Capture(true);
  }
  public void GardenStop(int side){
@@ -105,9 +98,6 @@ public class NanhuWalk:MonoBehaviour {
   Vector3 local=hall.InverseTransformPoint(transform.position);
   bool onGardenPath=Mathf.Abs(Mathf.Abs(local.x)-56.98f)<1.13f&&Mathf.Abs(local.z+.68f)<17.79f;
   if(local.y<-.4||local.y>63||(Mathf.Abs(local.x)>44&&!onGardenPath)||local.z < -67.6f||(local.z>37 && (local.z>47 || Mathf.Abs(local.x)<22.5f || Mathf.Abs(local.x)>31.5f) && (local.z>45.2f || Mathf.Abs(local.x)>22.5f || local.y<5.9f)))JumpTo(0);
-  float opening=Mathf.Abs(local.x)<3.4f&&Mathf.Abs(local.z+26.82f)<2.45f&&local.y<8 ? 1:0;
-  door=Mathf.MoveTowards(door,opening,3.4f*dt);
-  for(int j=0;j<sliding.Length;j++)sliding[j].localPosition=Vector3.right*(j==0?-1:1)*door*1.96f;
   Vector3 heading=Quaternion.Euler(0,yaw,0)*move;
   bool ground=motor.isGrounded;
   grace=ground?.105f:Mathf.Max(0,grace-dt);
@@ -126,6 +116,10 @@ public class NanhuWalk:MonoBehaviour {
   if(velocity.sqrMagnitude>.005f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(velocity),1-Mathf.Exp(-18*dt));
   vertical=Mathf.Max(-19,vertical-20*dt);
   var last=transform.position;
+  if(entrances){
+   entrances.Approach(hall.InverseTransformPoint(transform.position),Mathf.Max(velocity.magnitude,target.magnitude),dt);
+   door=entrances.MaxFraction;
+  }
   var flags=motor.Move((velocity+Vector3.up*vertical)*dt);
   if((flags&CollisionFlags.Above)!=0)vertical=Mathf.Min(0,vertical);
   air=Mathf.MoveTowards(air,!motor.isGrounded&&Mathf.Abs(vertical)>2.6f?1:0,dt*9);
@@ -187,8 +181,8 @@ public class NanhuWalk:MonoBehaviour {
   if(!help&&!released)return;
   if(label==null)label=new GUIStyle(GUI.skin.label){font=font,fontSize=16,alignment=TextAnchor.MiddleLeft};
   GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Clamp(Screen.width/1350f,.65f,1.65f));
-  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,540,104),Texture2D.whiteTexture);
-  GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,504,26),"南湖图书馆   /   "+(eye.TryGetComponent<NanhuVisual29>(out var visual)?visual.Label:(night?"暮色":"日光"))+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架",label);
+  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,610,104),Texture2D.whiteTexture);
+  GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,580,26),"南湖图书馆   /   "+(eye.TryGetComponent<NanhuVisual29>(out var visual)?visual.Label:(night?"暮色":"日光"))+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架   6 北门",label);
   GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   鼠标环视   Shift / 右键冲刺   空格跳跃   Ctrl 切换步速",label);
   GUI.Label(new Rect(36,84,518,26),released?"左键继续    再按 Esc 退出":(walking?"步行":"跑步")+"   F 视角   滚轮缩放   F6/F7 步道   L 天气   H 隐藏   Esc 鼠标",label);
  }

@@ -32,8 +32,8 @@ public static class WalkSetup {
      var mat=new Material(Shader.Find("Nanhu/Footfall"));AssetDatabase.CreateAsset(mat,folder+"Footfall.mat");mr.sharedMaterial=mat;
      w.shade.localScale=new Vector3(1.04f,.74f,1);w.shade.rotation=Quaternion.Euler(90,0,0);
     }
-    w.stops=new[]{new Vector3(0,6.09f,-21.5f),new Vector3(-11,6.06f,-16.6f),new Vector3(0,1.57f,-9.7f),new Vector3(0,6.09f,-32),new Vector3(-10.5f,6.06f,-23.3f)};
-    w.headings=new[]{0f,52f,10f,0f,0f};
+    w.stops=new[]{new Vector3(0,6.09f,-21.5f),new Vector3(-11,6.06f,-16.6f),new Vector3(0,1.57f,-9.7f),new Vector3(0,6.09f,-32),new Vector3(-10.5f,6.06f,-23.3f),new Vector3(0,6.17f,39.5f)};
+    w.headings=new[]{0f,52f,10f,0f,0f,180f};
     EditorSceneManager.MarkSceneDirty(s);EditorSceneManager.SaveScene(s);
    }
    if(cmd=="build"||cmd=="setup")EditorApplication.delayCall+=Build;
@@ -65,14 +65,13 @@ public static class WalkSetup {
   w.skin.sharedMaterials=w.skin.sharedMaterials.Select(src=>{
    var m=new Material(Shader.Find("Nanhu/TaffySilk"));m.mainTexture=src.mainTexture;m.SetFloat("_Cutoff",.38f);
    AssetDatabase.CreateAsset(m,folder+"silk"+(n++)+".mat");return m;}).ToArray();
-  w.sliding=new Transform[2];
-  for(int j=0;j<2;j++){var a=new GameObject("Slide "+j).transform;a.SetParent(t,false);w.sliding[j]=a;}
+  w.entrances=t.GetComponentInChildren<NanhuHingedDoors>();
   int count=0;
   foreach(var f in t.parent.GetComponentsInChildren<MeshFilter>()){
    var r=f.GetComponent<MeshRenderer>();if(!r||!r.enabled||!f.sharedMesh)continue;
    var g=f.transform.parent.name;
-   if(g=="South doors"&&(f.name=="Clear"||f.name=="Brass"||f.name=="Frame"))Split(f,w);if(!r.enabled)continue;
-   if(f.name=="Light"||g=="East openwork"||g=="West openwork"||g=="Bracket returns"||g=="Terrace planting"||g=="Slide 0"||g=="Slide 1"||f.name=="Lawn"||g=="07 Shelves and ceiling lights"&&f.name=="Shade")continue;
+if(!r.enabled)continue;
+   if(f.name=="Light"||g=="East openwork"||g=="West openwork"||g=="Bracket returns"||g=="Terrace planting"||f.GetComponentInParent<NanhuHingedDoors>()||f.name=="Lawn"||g=="07 Shelves and ceiling lights"&&f.name=="Shade")continue;
    if(g=="Library V4"&&!f.name.StartsWith("Ground post"))continue;
    f.gameObject.layer=28;
    var col=f.gameObject.AddComponent<MeshCollider>();col.sharedMesh=f.sharedMesh;count++;
@@ -98,22 +97,4 @@ public static class WalkSetup {
   cam.transform.SetPositionAndRotation(t.TransformPoint(new Vector3(0,7.8f,-24.8f)),t.rotation*Quaternion.Euler(11,0,0));
   var sv=SceneView.lastActiveSceneView;if(sv)sv.LookAtDirect(hero.transform.position+Vector3.up,cam.transform.rotation,3);
  }
- static void Split(MeshFilter f,NanhuWalk w){
-  var mesh=f.sharedMesh;var idx=mesh.triangles;var pos=mesh.vertices.Select(v=>w.hall.InverseTransformPoint(f.transform.TransformPoint(v))).ToArray();
-  var groups=new[]{new List<Vector3>(),new List<Vector3>(),new List<Vector3>()};
-  for(int i=0;i<idx.Length;i+=3){
-   var a=pos[idx[i]];var b=pos[idx[i+1]];var c=pos[idx[i+2]];var u=(a+b+c)/3;
-   int j=Mathf.Abs(u.x)<2.99f&&u.y<9.003f&&u.z< -26.5f?(u.x<-.02f?0:1):2;
-   foreach(var v in new[]{a,b,c})groups[j].Add(j==2?f.transform.InverseTransformPoint(w.hall.TransformPoint(v)):v);
-  }
-  for(int j=0;j<3;j++){
-   var v=groups[j];if(v.Count==0){if(j==2)f.GetComponent<Renderer>().enabled=false;continue;}
-   var m=new Mesh();m.SetVertices(v);m.triangles=Enumerable.Range(0,v.Count).ToArray();m.RecalculateNormals();m.RecalculateBounds();AssetDatabase.CreateAsset(m,folder+f.name+j+".asset");
-   if(j==2){f.sharedMesh=m;continue;}
-   var part=new GameObject(f.name);part.transform.SetParent(w.sliding[j],false);part.AddComponent<MeshFilter>().sharedMesh=m;part.AddComponent<MeshRenderer>().sharedMaterial=f.GetComponent<Renderer>().sharedMaterial;
-   part.layer=28;part.AddComponent<MeshCollider>().sharedMesh=m;
-  }
- }
 }
-// rebuild walk
-// rebuild walk
