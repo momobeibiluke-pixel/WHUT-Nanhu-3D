@@ -1,0 +1,61 @@
+route,pass,stops,expected,ticks,maxY,minHeadroom,headHits,x,z,y,diagnostic
+CoreNE,False,19,79,2934,24.065,1.735,21,27.602,16.524,24.065,obstruction 0.09-04 Core stairs/Stone
+CoreNE-down,False,1,40,259,49.854,4.456,4,29.333,16.520,47.710,wrong elevation or no tread
+CoreNE-exit1,True,7,7,630,0.054,5.656,0,23.100,15.746,0.025,
+CoreNE-exit2,True,7,7,630,6.054,5.056,0,23.100,15.746,6.025,
+CoreNE-exit3,True,7,7,630,11.454,4.456,0,23.100,15.746,11.425,
+CoreNE-exit4,True,7,7,630,16.254,4.456,0,23.100,15.746,16.225,
+CoreNE-exit5,True,7,7,630,21.054,4.456,0,23.100,15.746,21.025,
+CoreNE-exit6,False,6,7,570,26.110,4.200,10,23.099,18.123,25.825,obstruction 0.09-Upper open court/Shade 0.38-Upper open court/Shade 0.76-Upper open court/Shade 1.25-Upper open court/Shade 1.55-Upper open court/Shade
+CoreNE-exit7,False,6,7,570,30.910,4.200,10,23.099,18.123,30.625,obstruction 0.09-Upper open court/Shade 0.38-Upper open court/Shade 0.76-Upper open court/Shade 1.25-Upper open court/Shade 1.55-Upper open court/Shade
+CoreNE-exit8,False,1,7,95,35.454,4.456,0,23.100,16.687,35.425,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreNE-exit9,False,1,7,95,40.254,4.456,0,23.100,16.687,40.225,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreNE-exit10,False,1,7,95,45.054,4.456,0,23.100,16.687,45.025,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreNE-exit11,False,1,7,95,49.854,4.456,0,23.100,16.687,49.825,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreSE,False,19,79,2934,24.065,1.735,21,27.602,-14.876,24.065,obstruction 0.09-04 Core stairs/Stone
+CoreSE-down,False,1,40,259,49.854,4.456,4,29.333,-14.880,47.710,wrong elevation or no tread
+CoreSE-exit1,True,7,7,630,0.054,5.656,0,23.100,-15.746,0.025,
+CoreSE-exit2,True,7,7,630,6.054,5.056,0,23.100,-15.746,6.025,
+CoreSE-exit3,True,7,7,630,11.454,4.456,0,23.100,-15.746,11.425,
+CoreSE-exit4,True,7,7,630,16.254,4.456,0,23.100,-15.746,16.225,
+CoreSE-exit5,True,7,7,630,21.054,4.456,0,23.100,-15.746,21.025,
+CoreSE-exit6,False,1,7,101,25.854,4.456,0,23.189,-16.693,25.825,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory
+CoreSE-exit7,False,1,7,125,30.654,3.875,0,23.100,-17.437,30.625,obstruction 0.09-Upper open court/Glass 0.38-Upper open court/Glass 0.76-Upper open court/Glass 1.25-Upper open court/Glass 1.55-Upper open court/Glass
+CoreSE-exit8,False,1,7,95,35.454,4.456,0,23.100,-16.687,35.425,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreSE-exit9,False,1,7,95,40.254,4.456,0,23.100,-16.687,40.225,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreSE-exit10,False,1,7,95,45.054,4.456,0,23.100,-16.687,45.025,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreSE-exit11,False,1,7,95,49.854,4.456,0,23.100,-16.687,49.825,obstruction 0.09-Upper open court/Ivory 0.38-Upper open court/Ivory 0.76-Upper open court/Ivory
+CoreNW,False,19,79,2934,24.065,1.735,21,-26.398,16.524,24.065,obstruction 0.09-04 Core stairs/Stone
+CoreNW-down,False,1,40,103,49.854,4.456,0,-29.713,16.520,49.761,obstruction 0.09-Upper open court/Shade 0.38-Upper open court/Shade 0.76-Upper open court/Shade 1.25-Upper open court/Shade 1.55-Upper open court/Shade
+CoreNW-exit1,True,7,7,630,0.054,5.656,0,-30.900,15.746,0.025,
+CoreNW-exit2,True,7,7,630,6.054,5.056,0,-30.900,15.746,6.025,
+CoreNW-exit3,True,7,7,630,11.454,4.456,0,-30.900,15.746,11.425,
+CoreNW-exit4,True,7,7,630,16.254,4.456,0,-30.900,15.746,16.225,
+CoreNW-exit5,True,7,7,630,21.054,4.456,0,-30.900,15.746,21.025,
+CoreNW-exit6,True,7,7,630,25.854,4.456,0,-30.900,15.746,25.825,
+CoreNW-exit7,True,7,7,630,30.654,4.456,0,-30.900,15.746,30.625,
+CoreNW-exit8,True,7,7,630,35.454,4.456,0,-30.900,15.746,35.425,
+CoreNW-exit9,True,7,7,630,40.254,4.456,0,-30.900,15.746,40.225,
+CoreNW-exit10,True,7,7,630,45.054,4.456,0,-30.900,15.746,45.025,
+CoreNW-exit11,True,7,7,630,49.854,4.456,0,-30.900,15.746,49.825,
+CoreSW,False,19,79,2934,24.065,1.735,21,-26.398,-14.876,24.065,obstruction 0.09-04 Core stairs/Stone
+CoreSW-down,False,1,40,103,49.854,4.456,0,-29.713,-14.880,49.761,obstruction 0.09-Upper open court/Shade 0.38-Upper open court/Shade 0.76-Upper open court/Shade 1.25-Upper open court/Shade 1.55-Upper open court/Shade
+CoreSW-exit1,True,7,7,630,0.054,5.656,0,-30.900,-15.746,0.025,
+CoreSW-exit2,True,7,7,630,6.054,5.056,0,-30.900,-15.746,6.025,
+CoreSW-exit3,True,7,7,630,11.454,4.456,0,-30.900,-15.746,11.425,
+CoreSW-exit4,True,7,7,630,16.254,4.456,0,-30.900,-15.746,16.225,
+CoreSW-exit5,True,7,7,630,21.054,4.456,0,-30.900,-15.746,21.025,
+CoreSW-exit6,True,7,7,630,25.854,4.456,0,-30.900,-15.746,25.825,
+CoreSW-exit7,True,7,7,630,30.654,4.456,0,-30.900,-15.746,30.625,
+CoreSW-exit8,True,7,7,630,35.454,4.456,0,-30.900,-15.746,35.425,
+CoreSW-exit9,True,7,7,630,40.254,4.456,0,-30.900,-15.746,40.225,
+CoreSW-exit10,True,7,7,630,45.054,4.456,0,-30.900,-15.746,45.025,
+CoreSW-exit11,True,7,7,630,49.854,4.456,0,-30.900,-15.746,49.825,
+AtriumSE,False,11,23,1839,19.265,1.715,12,17.588,-9.447,19.265,obstruction 0.09-03 Atrium stairs NW SE/Stone
+AtriumSE-down,False,1,12,134,21.054,4.295,0,17.585,-12.285,20.628,obstruction 0.38-09 Patterned baffles/Fabric 0.76-09 Patterned baffles/Fabric 1.25-09 Patterned baffles/Mint 1.55-09 Patterned baffles/Mint
+SpiralE,True,207,207,2787,21.025,4.395,0,29.155,3.900,6.025,
+ReadingE,True,13,13,2147,4.525,5.535,0,14.250,-14.147,0.025,
+AtriumNW,False,11,23,1839,19.265,1.715,12,-15.712,9.447,19.265,obstruction 0.09-03 Atrium stairs NW SE/Stone
+AtriumNW-down,False,1,12,134,21.054,4.295,0,-15.715,12.285,20.628,obstruction 0.38-09 Patterned baffles/Fabric 0.76-09 Patterned baffles/Fabric 1.25-09 Patterned baffles/Fabric 1.55-09 Patterned baffles/Mint
+SpiralW,True,207,207,2787,21.025,4.395,0,-24.045,-3.900,6.025,
+ReadingW,True,13,13,2147,4.525,5.535,0,-14.250,-14.147,0.025,
