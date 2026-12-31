@@ -23,7 +23,14 @@ blender -b Modeling/Campus/Nanhu.blend --python-exit-code 1 -P Modeling/Campus/r
 
 图书馆的 [inputs.npz](Library/inputs.npz) 仅保留程序生成所需的 35 个原始构件输入，构件编号见 [parts.tsv](Library/parts.tsv)。重建脚本先在内存中恢复对应输入，再依次重建入口、台阶、门扇和室内。它按[本阶段清单](../Reviews/V1.0/geometry.json)替换相应构件，输出用于复验。手工修改过的构件请先另存。
 
-运行 [Unity 复验](../Reviews/V1.0/) 后，在产生的测试工程中找到 `campus.bin`。将下面的 `PATH_TO_EXPORT` 替换为该文件路径，生成 `Build/Campus/Nanhu.blend`。
+北侧石牌使用 Windows 楷体和 [plaza.py](Library/plaza.py)，建模尺寸为照片估计。已有 Unity 网格可直接使用。重建石牌时从根目录运行以下命令，保留 `Assets/PlazaMarker.asset.meta` 中的 GUID。第二步需要先关闭同一项目的编辑器。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P Modeling/Library/plaza.py
+Unity.exe -batchmode -quit -projectPath . -executeMethod PlazaImport.Run
+```
+
+运行 [Unity 复验](../Reviews/PlazaMotion/) 后，在产生的测试工程中找到 `campus.bin`。将下面的 `PATH_TO_EXPORT` 替换为该文件路径，生成 `Build/Campus/Nanhu.blend`。
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P Modeling/Campus/assemble.py -- PATH_TO_EXPORT

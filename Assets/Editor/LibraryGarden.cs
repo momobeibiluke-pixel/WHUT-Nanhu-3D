@@ -32,7 +32,12 @@ public static class LibraryGarden{
  t.AddComponent<GateLetters>();}
  Label("圖 書 館",7.99f,-37.24f,0,2.53f,new Color(.26f,.26f,.26f));
  Label("圖 書 館",8.08f,-37.41f,0,2.53f,new Color(.99f,.98f,.94f));
- Label("武汉理工大学图书馆",3.8f,45.36f,180,1.82f,new Color(.26f,.24f,.22f));
+ var marker=new GameObject("Boxue Plaza marker");
+ marker.transform.SetParent(anchor,false);
+ marker.transform.localPosition=new Vector3(0,0,70);
+ marker.AddComponent<MeshFilter>().sharedMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/PlazaMarker.asset");
+ var finishes=System.Array.ConvertAll(new[]{"Shade","Stone","Brass"},k=>AssetDatabase.LoadAssetAtPath<Material>("Assets/Library/Detail/"+k+".mat"));
+ marker.AddComponent<MeshRenderer>().sharedMaterials=finishes;
  EditorSceneManager.MarkSceneDirty(sc);EditorSceneManager.SaveScene(sc);AssetDatabase.SaveAssets();
  Debug.Log("Garden ready "+tris);
  EditorApplication.delayCall+=()=>EditorApplication.ExecuteMenuItem("Nanhu/Library/Render");

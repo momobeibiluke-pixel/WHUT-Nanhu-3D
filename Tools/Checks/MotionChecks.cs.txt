@@ -1,0 +1,44 @@
+using UnityEngine;
+using System.IO;
+using System.Collections.Generic;
+[DefaultExecutionOrder(500)]
+public class MotionChecks:MonoBehaviour{
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+ static void Init(){if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-phasemotion")>=0) new GameObject("Tester").AddComponent<MotionChecks>();}
+ NanhuWalk w; Camera cam;Mesh baked; int frame;
+ List<Vector3> verts=new List<Vector3>();StreamWriter stats;
+ string folder;
+ void Start(){
+ folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../FreeChecks"));
+ w=FindFirstObjectByType<NanhuWalk>();cam=w.eye;baked=new Mesh();Time.captureFramerate=60;
+ stats=new StreamWriter(Path.Combine(folder,"metrics.csv"));stats.WriteLine("frame,root,foot,top,hair,skirt,wristR,wristL,handHeight,clearance");}
+ void Shot(Vector3 from,Vector3 target,float fov,string key,int x=640,int y=720){
+ cam.transform.position=from;cam.transform.LookAt(target);cam.fieldOfView=fov;
+ var rt=RenderTexture.GetTemporary(x,y,24);cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+ var img=new Texture2D(x,y,TextureFormat.RGB24,false);img.ReadPixels(new Rect(0,0,x,y),0,0);img.Apply();
+ File.WriteAllBytes(Path.Combine(folder,key+".jpg"),img.EncodeToJPG(96));Destroy(img);
+ cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);
+ }
+ Transform hair,skirt,hand,other;Quaternion h0,q0;
+ void LateUpdate(){
+ int f=++frame;
+ var t=w.transform;var hall=w.hall;
+ if(f==1)foreach(var b in w.skin.bones){if(b.name=="手首.R")hand=b;if(b.name=="手首.L")other=b;if(b.name=="Hair_2_2"){hair=b;h0=b.localRotation;}if(b.name=="Q_0_0"){skirt=b;q0=b.localRotation;}}
+ if(f==5||f==6||f==7){
+ var a=f==5?new Vector3(1,7,135):f==6?new Vector3(25,18,99):new Vector3(0,1.65f,-125);
+ Shot(hall.TransformPoint(a),hall.TransformPoint(f==7?new Vector3(0,1.65f,-33):new Vector3(0,4,55)),f==7?21.9f:32,"view"+f,1280,720);}
+ if(f==9)Shot(hall.TransformPoint(0,1.7f,112),hall.TransformPoint(0,1,90),18,"stone",1280,720);
+ w.skin.BakeMesh(baked,false);baked.GetVertices(verts);float lo=100,hi=-100;
+ var mat=t.worldToLocalMatrix*Matrix4x4.TRS(w.skin.transform.position,w.skin.transform.rotation,Vector3.one);
+ foreach(var pt in verts){float y=mat.MultiplyPoint3x4(pt).y;lo=Mathf.Min(y,lo);hi=Mathf.Max(y,hi);}
+ Vector3 right=t.InverseTransformPoint(hand.position),left=t.InverseTransformPoint(other.position);
+ float clearance=Physics.Raycast(t.position+Vector3.up*.3f,Vector3.down,out var hit,2,1<<28)?t.position.y+lo-hit.point.y:99;
+ stats.WriteLine($"{f},{hall.InverseTransformPoint(t.position).y:F4},{lo:F4},{hi:F4},{Quaternion.Angle(h0,hair.localRotation):F3},{Quaternion.Angle(q0,skirt.localRotation):F3},{right.x:F4},{left.x:F4},{right.y:F4},{clearance:F4}");
+ if(f==20||f==58||f==98||f==106||f==114||f==123||f==132||f==138||f==162||f==198||f==286||f==402||f==516){
+ var center=t.position+Vector3.up*.81f;
+ Shot(center+t.rotation*new Vector3(1.1f,.14f,2.7f),center,35,"front"+f);
+ Shot(center+t.rotation*new Vector3(-2.9f,.18f,-.4f),center,35,"side"+f);
+ Shot(center+t.rotation*new Vector3(.4f,.24f,-2.85f),center,35,"back"+f);}
+ if(f==555){stats.Close();Debug.Log("Motion done");Application.Quit();}
+ }
+}

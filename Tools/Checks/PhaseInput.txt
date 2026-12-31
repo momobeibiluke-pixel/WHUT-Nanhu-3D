@@ -7,6 +7,15 @@ void PhaseInput(ref Vector3 move, ref bool fast){
   UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=8;
   gFolder=path+"/";testFrame=-1;
  }
+ if(mode=="-phasemotion"){
+  if(testFrame<0){testFrame=0;UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=1;}
+  int f=++testFrame;
+  move=f>=30&&f<230?Vector3.forward:Vector3.zero;
+  fast=f>155&&f<230;
+  if(f==248)JumpTo(0);
+  if(f==265||f==381||f==495)StartGesture(f==265?1:f==381?2:3);
+  return;
+ }
  if(mode=="-phasegates"){CheckGate(ref move,ref fast);return;}
  if(mode=="-phaseroutes"){CheckRoute(ref move,ref fast);return;}
  move=Vector3.zero;fast=false;

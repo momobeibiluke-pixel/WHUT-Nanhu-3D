@@ -2,6 +2,10 @@
 
 2026-12-31 · [阶段复验](Reviews/V1.0/) · [建模与复现](Modeling/) · [整合前快照](https://github.com/momobeibiluke-pixel/WHUT-Nanhu-3D/tree/420ed7147a8a665ad58b25f372841a53e030f859)
 
+## 北广场与角色动作更新
+
+以 V1.0 标签 d4da0e0 为回退点。已按北广场实景移除背墙旧字，更新校园总图、两个 Unity 场景和漫游动作。保留原角色 FBX、南入口馆名和整合基线。看[复验与限制](Reviews/PlazaMotion/)及[动作脚本](Assets/Scripts/NanhuMotion.cs)。后续若取得北广场测量或正对石牌的近照，复核石牌距离、字形和尺寸。若发现其他穿模，请记录定位点、面向、动作与帧。
+
 ## 版本与回退
 
 V1.0 统一维护校园、图书馆、博学主楼和景观。原始五个 Unity 场景及在用模型保留原 GUID。主场景由 NanhuBlender27 改名为 NanhuMain，场景统一移到 `Assets/Scenes/`。旧的路径、外部快捷方式和按旧路径运行的个人脚本需要相应更新。

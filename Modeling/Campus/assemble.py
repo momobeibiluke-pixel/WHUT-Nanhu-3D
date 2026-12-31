@@ -5,7 +5,7 @@ Input stores visible static meshes in world metres, already Y/Z swapped by Campu
 Keep the native library and Boxue sources separate for procedural edits.
 """
 from pathlib import Path
-import bpy, math, struct, sys
+import bpy, math, struct, sys, re
 import numpy as np
 from mathutils import Vector
 
@@ -65,6 +65,16 @@ with src.open('rb') as f:
             mat.diffuse_color = (*[max(v,0)**2.2 for v in (r,g,b)],1) if a>.55 else (.145,.245,.32,1)
             materials[key] = mat
         mesh.materials.append(materials[key])
+        if path.endswith('/Boxue Plaza marker'):
+            # CampusExport writes the first material. Recover the other two by submesh.
+            asset = Path(__file__).resolve().parents[2]/'Assets/PlazaMarker.asset'
+            counts = [int(v)//3 for v in re.findall(r'    indexCount: (\d+)', asset.read_text('utf8'))]
+            assert len(counts)==3 and sum(counts)==len(mesh.polygons)
+            for label, rgb in [('Footing',(.757,.769,.757)), ('Raised brass',(.737,.580,.373))]:
+                mat = bpy.data.materials.new(label)
+                mat.diffuse_color = (*[v**2.2 for v in rgb],1)
+                mesh.materials.append(mat)
+            mesh.polygons.foreach_set('material_index',np.repeat(np.arange(3,dtype=np.int32),counts))
         obj = bpy.data.objects.new(path.split('/')[-1],mesh)
         obj['Unity path'] = path
         obj['Unity mesh'] = mesh_name

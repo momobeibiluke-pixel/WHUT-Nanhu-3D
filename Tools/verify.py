@@ -12,7 +12,7 @@ import tempfile
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 QA = TOOLS / 'Checks'
-EVIDENCE = ROOT / 'Reviews/V1.0'
+EVIDENCE = ROOT / 'Reviews/PlazaMotion'
 
 def require(ok, message):
     if not ok:
@@ -27,6 +27,7 @@ def instrument(project):
     drivers = ['DoorChecks.txt','RouteChecks.txt','PhaseInput.txt']
     code = '\n'.join((QA / name).read_text('utf8') for name in drivers)
     controller.write_text(source.rstrip()[:-1] + '\n' + code + '\n}\n', encoding='utf8')
+    shutil.copyfile(QA / 'MotionChecks.cs.txt', project / 'Assets/MotionChecks.cs')
     shutil.copyfile(QA / 'MainChecks.txt', project / 'Assets/MainChecks.cs')
 
 def run(project, cmd, log, marker):
@@ -38,6 +39,18 @@ def run(project, cmd, log, marker):
     require(marker in text and 'NullReferenceException' not in text, f'Check {path}')
 
 def validate(project):
+    with (project/'motion-results/metrics.csv').open(encoding='utf-8-sig') as stream:
+        frames = {int(row['frame']): {key:float(value) for key,value in row.items()}
+                  for row in csv.DictReader(stream)}
+    require(len(frames)==555, 'Incomplete animation test')
+    apex = max(range(95,132), key=lambda i: frames[i]['root'])
+    require(.90 < frames[apex]['root']-frames[92]['root'] < 1.01, 'Jump height changed')
+    require(all(frames[i]['wristR']>.30 and frames[i]['wristL']<-.30 and frames[i]['skirt']>4
+                for i in range(101,126)), 'Arm or skirt folded into jump pose')
+    require(max(f['hair'] for f in frames.values())>1, 'Inactive braid')
+    require(all(-.001 <= frames[i]['clearance'] < 1.2 for i in range(12,151)), 'Lobby floor clearance')
+    require(frames[286]['handHeight']>.92 and frames[402]['top']<frames[20]['top']-.03
+            and frames[516]['handHeight']>.95, 'Standing gestures')
     expected = json.loads((EVIDENCE/'baseline.json').read_text('utf8'))
     for name, digest in expected.items():
         if name.endswith('.deps'):
@@ -72,7 +85,7 @@ def main():
     for stage, method, tests in [
             ('stock','Run',{'walk':'FREEWALK 162'}),
             ('qa','Build',{'gates':'ticks, errors 0','routes':'REPLAY35 COMPLETE 10',
-                           'weather':'WEATHER PASS','main':'MAIN PASS'})]:
+                           'weather':'WEATHER PASS','main':'MAIN PASS','motion':'Motion done'})]:
         if stage=='qa':
             instrument(project)
         run(project,[str(editor),'-batchmode','-quit','-projectPath',str(project),

@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
-public class NanhuWalk:MonoBehaviour {
+public partial class NanhuWalk:MonoBehaviour {
  public Transform hall,model;
  public Camera eye;
  public SkinnedMeshRenderer skin;
@@ -31,6 +31,7 @@ public class NanhuWalk:MonoBehaviour {
  void OnApplicationFocus(bool focused){if(!focused&&!testing)Capture(false);}
  void Awake(){
   foreach(var b in skin.bones){bones[b.name]=b;bind[b.name]=b.localRotation;}
+  BindMotion();
   blink=skin.sharedMesh.GetBlendShapeIndex("まばたき");
   daySun=sun.transform.rotation;
   QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowDistance=52;QualitySettings.shadowResolution=ShadowResolution.High;QualitySettings.pixelLightCount=6;
@@ -51,11 +52,13 @@ public class NanhuWalk:MonoBehaviour {
   motor.enabled=false;transform.position=hall.TransformPoint(side*56.98f,-.035f,side*16.3f);motor.enabled=true;
   yaw=hall.eulerAngles.y+(side<0?0:180);pitch=6;vertical=0;velocity=Vector3.zero;
   transform.rotation=Quaternion.Euler(0,yaw,0);height=transform.position.y;distance=zoom;dash=cooldown=buffer=grace=air=0;
+  ResetMotion();
  }
  void JumpTo(int i){
   motor.enabled=false;transform.position=hall.TransformPoint(stops[i]);motor.enabled=true;
   yaw=hall.eulerAngles.y+headings[i];pitch=11;zoom=3.35f;vertical=0;velocity=Vector3.zero;
   transform.rotation=Quaternion.Euler(0,yaw,0);height=transform.position.y;distance=zoom;dash=cooldown=buffer=grace=air=0;
+  ResetMotion();
  }
  void LightMode(bool evening){
   night=evening;sun.transform.rotation=evening?hall.rotation*Quaternion.Euler(14,-36,0):daySun;
@@ -104,7 +107,7 @@ public class NanhuWalk:MonoBehaviour {
   buffer=Mathf.Max(0,buffer-dt);
   if(testing?testFrame==95:Input.GetKeyDown(KeyCode.Space))buffer=.14f;
   if(ground&&vertical<0)vertical=-2.2f;
-  if(buffer>0&&grace>0){vertical=6.35f;buffer=grace=0;}
+  if(buffer>0&&grace>0){vertical=6.35f;buffer=grace=0;inFlight=true;}
   cooldown=Mathf.Max(0,cooldown-dt);dash=Mathf.Max(0,dash-dt);
   bool burst=testing?testFrame==158:Input.GetMouseButtonDown(1)||Input.GetKeyDown(KeyCode.LeftShift)||Input.GetKeyDown(KeyCode.RightShift);
   if(burst&&ground&&cooldown<=0){
@@ -122,7 +125,7 @@ public class NanhuWalk:MonoBehaviour {
   }
   var flags=motor.Move((velocity+Vector3.up*vertical)*dt);
   if((flags&CollisionFlags.Above)!=0)vertical=Mathf.Min(0,vertical);
-  air=Mathf.MoveTowards(air,!motor.isGrounded&&Mathf.Abs(vertical)>2.6f?1:0,dt*9);
+  UpdateFlight(dt);
   if(testing&&(testFrame==92||testFrame==112||testFrame==151||testFrame==162))
    Debug.Log("FREEWALK "+testFrame+" y="+transform.position.y+" ground="+motor.isGrounded+" pace="+velocity.magnitude+" dash="+dash);
   var delta=transform.position-last;delta.y=0;
@@ -130,7 +133,7 @@ public class NanhuWalk:MonoBehaviour {
   run=Mathf.MoveTowards(run,Mathf.Clamp01((speed-1.8f)/1.4f),dt*6);
   blend=Mathf.MoveTowards(blend,Mathf.Clamp01(speed/.85f),dt*7);
   phase+=delta.magnitude*(5.65f-1.42f*run)*Mathf.Min(1,4.05f/Mathf.Max(speed,.01f));
-  Pose();
+  Pose(dt);
  }
  void Rotate(string n,float x,float y=0,float z=0){
   if(!bones.TryGetValue(n,out var b))return;
@@ -140,25 +143,6 @@ public class NanhuWalk:MonoBehaviour {
  }
  void OnControllerColliderHit(ControllerColliderHit hit){
   if(testing&&testFrame%30==0&&Mathf.Abs(hit.normal.y)<.35f)File.AppendAllText(path+"/test.txt",hit.transform.parent.name+" / "+hit.collider.name+" "+hall.InverseTransformPoint(hit.point)+"\n");
- }
- void Pose(){
-  float step=Mathf.Sin(phase)*blend*(1-air);
-  float bob=(1-Mathf.Cos(2*phase))*.013f*blend;
-  model.localPosition=Vector3.up*(.008f+bob);
-  Rotate("上半身",2*blend+6*run+Mathf.Sin(clock*2)*.8f,step*5);
-  Rotate("頭",-1.3f*blend-4*run,-3*step,Mathf.Sin(clock*1.6f)*1.3f);
-  for(int i=0;i<2;i++){
-   int k=i==0?1:-1;string side=i==0?".R":".L";
-   float lift=Mathf.Max(0,k*Mathf.Cos(phase))*blend;
-   float thigh=-step*k*(28+run*12)-lift*(11+run*13);
-   float knee=lift*(37+run*29)+Mathf.Max(0,-step*k)*9;
-   thigh=Mathf.Lerp(thigh,k>0?-44:12,air);knee=Mathf.Lerp(knee,k>0?60:38,air);
-   foreach(var s in new[]{side,"D"+side}){
-    Rotate("足"+s,thigh);Rotate("ひざ"+s,knee);Rotate("足首"+s,-.83f*(thigh+knee));
-    Rotate("腕"+s,step*k*(19+run*10),0,-k*(32-run*4+air*28));Rotate("ひじ"+s,-9-32*run);
-   }
-  }
-  if(blink>=0)skin.SetBlendShapeWeight(blink,100*Mathf.Clamp01(1-Mathf.Abs(clock%3.65f-3.48f)*12));
  }
  void LateUpdate(){
   if(shade){
@@ -181,10 +165,11 @@ public class NanhuWalk:MonoBehaviour {
   if(!help&&!released)return;
   if(label==null)label=new GUIStyle(GUI.skin.label){font=font,fontSize=16,alignment=TextAnchor.MiddleLeft};
   GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Clamp(Screen.width/1350f,.65f,1.65f));
-  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,610,104),Texture2D.whiteTexture);
+  GUI.color=new Color(.035f,.07f,.115f,.8f);GUI.DrawTexture(new Rect(20,20,610,132),Texture2D.whiteTexture);
   GUI.color=new Color(.99f,.86f,.65f);GUI.Label(new Rect(36,25,580,26),"南湖图书馆   /   "+(eye.TryGetComponent<NanhuVisual29>(out var visual)?visual.Label:(night?"暮色":"日光"))+"      1 门厅   2 中庭   3 阅览区   4 南门   5 书架   6 北门",label);
   GUI.color=Color.white;GUI.Label(new Rect(36,56,504,26),"WASD 移动   鼠标环视   Shift / 右键冲刺   空格跳跃   Ctrl 切换步速",label);
   GUI.Label(new Rect(36,84,518,26),released?"左键继续    再按 Esc 退出":(walking?"步行":"跑步")+"   F 视角   滚轮缩放   F6/F7 步道   L 天气   H 隐藏   Esc 鼠标",label);
+  GUI.Label(new Rect(36,112,555,26),"站立动作    Z 挥手    X 鞠躬    C 欢呼      移动或跳跃可打断",label);
  }
  void Test(ref Vector3 move,ref bool fast){
   int f=++testFrame;move=Vector3.zero;fast=false;
