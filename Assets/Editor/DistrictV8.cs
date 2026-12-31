@@ -6,7 +6,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Text;
 public static class DistrictV8{
- const string path="Assets/NanhuDistrict.unity";
+ const string path="Assets/Scenes/NanhuDistrict.unity";
  static Vector3 center=new Vector3(44.43f,0,92.47f);
  static Quaternion axis=Quaternion.Euler(0,13.5f,0);
 
@@ -22,14 +22,14 @@ public static class DistrictV8{
  foreach(string k in new[]{"Estimated","Pending"})foreach(Transform t in GameObject.Find(k).transform)parents[t.name.Split(' ')[0]]=t;
  var anchor=new GameObject("Site V8").transform;
  var colors=new Dictionary<string,string>{{"Roof","929C9F"},{"Stone","D7DADC"},{"Base","899398"},{"Trim","E8E7DF"},{"Reveal","4E606B"},{"Frame","344C5B"},{"Sand","DCCFBA"},{"Coffee","9A6445"},{"Blue","668799"},{"Teal","56767B"},{"Track","B35F51"},{"Mark","F9F5E6"},{"Clay","397980"},{"Court","507995"},{"Field","63966A"},{"Leaf","588268"},{"Sage","86A275"},{"Fir","355E51"},{"Bark","68554B"},{"Missing","A65720"}};
- foreach(var line in File.ReadAllLines("Assets/RoofColors.txt")){var pair=line.Split(' ');colors[pair[0]]=pair[1];}
- if(!AssetDatabase.IsValidFolder("Assets/District8"))AssetDatabase.CreateFolder("Assets","District8");
+ foreach(var line in File.ReadAllLines("Assets/Data/RoofColors.txt")){var pair=line.Split(' ');colors[pair[0]]=pair[1];}
+ if(!AssetDatabase.IsValidFolder("Assets/Campus/District"))AssetDatabase.CreateFolder("Assets/Campus","District");
  foreach(var kv in colors){
  var m=new Material(Shader.Find("Standard"));ColorUtility.TryParseHtmlString("#"+kv.Value,out var col);
  m.color=kv.Key.StartsWith("R")&&char.IsDigit(kv.Key[1])?Color.Lerp(col,new Color(.48f,.52f,.55f),.37f):col;
- m.SetFloat("_Glossiness",.08f);AssetDatabase.CreateAsset(m,"Assets/District8/"+kv.Key+".mat");mats[kv.Key]=m;}
+ m.SetFloat("_Glossiness",.08f);AssetDatabase.CreateAsset(m,"Assets/Campus/District/"+kv.Key+".mat");mats[kv.Key]=m;}
 int n=0,tris=0;
- using(var r=new BinaryReader(File.OpenRead("Assets/District.bytes"))){
+ using(var r=new BinaryReader(File.OpenRead("Assets/Data/District.bytes"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int size=r.ReadInt32(),len=r.ReadInt32();string[] keys=Encoding.UTF8.GetString(r.ReadBytes(size)).Split('/');
  string g=keys[0],mat=keys[1];if(!groups.ContainsKey(g)){groups[g]=new GameObject(g).transform;groups[g].SetParent(g.StartsWith("Site-")?anchor:parents[g],false);}
@@ -37,7 +37,7 @@ int n=0,tris=0;
  var v=new Vector3[len/3];var ids=new int[v.Length];tris+=len/9;
  for(int i=0;i<v.Length;i++){v[i]=go.transform.InverseTransformPoint(new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle()));ids[i]=i;}
  var me=new Mesh{name=g+"-"+mat};me.vertices=v;me.triangles=ids;me.RecalculateNormals();me.RecalculateBounds();
- AssetDatabase.CreateAsset(me,"Assets/District8/"+(n++)+"-"+me.name+".asset");
+ AssetDatabase.CreateAsset(me,"Assets/Campus/District/"+(n++)+"-"+me.name+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=me;go.AddComponent<MeshRenderer>().sharedMaterial=mats[mat];}}
 
 

@@ -8,7 +8,7 @@ public class BuildingLookup:EditorWindow{
  string[] rows;
  [MenuItem("Nanhu/Building lookup")]
  static void ShowList(){GetWindow<BuildingLookup>("南湖建筑核查");}
- void OnEnable(){rows=File.ReadAllLines("Assets/HeightEvidence.csv").Skip(1).ToArray();}
+ void OnEnable(){rows=File.ReadAllLines("Assets/Data/HeightEvidence.csv").Skip(1).ToArray();}
  void OnGUI(){
  GUILayout.Label("南湖校区  /  95 处候选建筑",EditorStyles.boldLabel);
  EditorGUILayout.HelpBox("白色为估算或待核资料，橙色仅有轮廓。单位为米。",MessageType.Info);

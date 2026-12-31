@@ -1,0 +1,28 @@
+string mode;
+int weatherTick;
+void PhaseInput(ref Vector3 move, ref bool fast){
+ if(mode==null){
+  mode=System.Array.Find(System.Environment.GetCommandLineArgs(),s=>s.StartsWith("-phase"));
+  Time.captureFramerate=60;QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+  UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=8;
+  gFolder=path+"/";testFrame=-1;
+ }
+ if(mode=="-phasegates"){CheckGate(ref move,ref fast);return;}
+ if(mode=="-phaseroutes"){CheckRoute(ref move,ref fast);return;}
+ move=Vector3.zero;fast=false;
+ if(mode=="-phasemain")return;
+ int tick=weatherTick++;
+ if(tick>=288){Debug.Log("WEATHER PASS");Application.Quit();return;}
+ int k=tick/36;
+ var sky=eye.GetComponent<NanhuVisual29>();
+ if(tick%36==0){
+   if(k<6)JumpTo(k);else GardenStop(k==6?-1:1);
+   first=k%2==0;help=false;
+   sky.SetWeather(k%3);
+ }
+ if(tick%36==33){
+  if(!sky||sky.Weather!=k%3||!motor.isGrounded){Debug.LogError("WEATHER FAIL "+k+" "+motor.isGrounded+" at "+gPosition);Application.Quit(6);return;}
+  Debug.Log("WEATHER "+k+" "+sky.Label+" first="+first+" at="+gPosition);
+  GSave("stop-"+k);
+ }
+}

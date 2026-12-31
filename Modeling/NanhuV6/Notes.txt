@@ -1,6 +1,0 @@
-南湖图书馆 · 第六版
-Unity 6000.3.31f1 打开 Assets/NanhuLibraryDetail.unity。第五版为 NanhuAtrium.unity。选中 Scene 视图，Nanhu → Interior 选择 01 到 04 检查门、折返梯、旋梯和中庭。Reported 下 Interior V6 可分组显隐。门为静态，未设置行走、开门或碰撞验收。
-华南理工大学建筑设计研究院项目资料，谷德设计网
-https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm
-32–36号图核对首层、楼板开洞、四角梯间、中庭对角折返梯和两侧旋梯。41–44号核对屋面、外立面与剖面，照片和剖透视辅助解读。仅参考，不含摄影和原图。OSM 原点及授权见 Assets/Evidence.txt。© OpenStreetMap contributors，ODbL 1.0 https://www.openstreetmap.org/copyright
-平面开间随 OSM 壳体拟合，保留既有平面定位。中庭下段开口约39.4×27米，六层采光顶约45×27米，为读图近似。标高依据设计剖面，平台 +1.5 / +3 / +4.5 米。中央折返梯示意连接二至六层，侧旋梯二至五层，四处核心梯首层至十一层。非所有层均有平面图，连接范围、未标出层的楼板形态、平台与踏步尺寸和数量为推定。入口玻璃门、拉手、梁头、垂幔、栏杆及家具均为外观近似；玻璃材质、灯光为展示设置。未还原所有室内隔间、地下室、五金与精确纹样。剖面为实时裁切视图。仅验证当前 Unity 编辑器下渲染，未构建 Web。

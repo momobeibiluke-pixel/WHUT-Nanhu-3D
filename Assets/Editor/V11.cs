@@ -5,7 +5,7 @@ using UnityEngine;
 using System.IO;
 using System.Linq;
 public static class V11{
- const string src="Assets/NanhuDistrict.unity";
+ const string src="Assets/Scenes/NanhuDistrict.unity";
  public static void Export(){
  EditorSceneManager.OpenScene(src);
  var t=GameObject.Find("Library V4").transform;

@@ -7,7 +7,7 @@ public static class NanhuReview{
  [InitializeOnLoadMethod] static void Begin(){EditorApplication.delayCall+=()=>{
  var s=SceneManager.GetActiveScene();
  if(s.path!="Assets/NanhuCampus.unity"||s.isDirty||EditorApplication.isPlaying||!File.Exists("RefreshCampus.once"))return;
- File.Move("RefreshCampus.once","RefreshCampus.done");var m=AssetDatabase.LoadAssetAtPath<Material>("Assets/V3/Roof.mat");ColorUtility.TryParseHtmlString("#BDC5C6",out var c);m.color=c;EditorUtility.SetDirty(m);AssetDatabase.SaveAssets();
+ File.Move("RefreshCampus.once","RefreshCampus.done");var m=AssetDatabase.LoadAssetAtPath<Material>("Assets/Campus/Buildings/Roof.mat");ColorUtility.TryParseHtmlString("#BDC5C6",out var c);m.color=c;EditorUtility.SetDirty(m);AssetDatabase.SaveAssets();
  EditorApplication.ExecuteMenuItem("Nanhu/V3 views");
  };}
  static void Frame(float x,float y,float z,float a,float pitch,float size){

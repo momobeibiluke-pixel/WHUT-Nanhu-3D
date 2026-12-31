@@ -10,7 +10,7 @@ public static class Study {
  [MenuItem("Nanhu/Create study")]
  static void Create(){
  var old=SceneManager.GetActiveScene();
- if(old.path!="Assets/NanhuWhite.unity"||old.isDirty||File.Exists(dest))return;
+ if(old.path!="Assets/Scenes/NanhuWhite.unity"||old.isDirty||File.Exists(dest))return;
  if(!AssetDatabase.CopyAsset(old.path,dest))return;
  var sc=EditorSceneManager.OpenScene(dest);
  foreach(string name in new[]{"Podium","Roads lines","Paths lines"})GameObject.Find(name).SetActive(false);
@@ -18,9 +18,9 @@ public static class Study {
  root.name="NH-R20963987 南湖图书馆 设计剖面复核";
  root.transform.position=Vector3.zero;
  root.GetComponent<MeshRenderer>().enabled=false;root.GetComponent<MeshCollider>().enabled=false;
- AssetDatabase.CreateFolder("Assets","Study");
+ AssetDatabase.CreateFolder("Assets/Campus","Study");
  var mats=new Dictionary<string,Material>();var groups=new Dictionary<string,GameObject>();
- foreach(var r in JsonUtility.FromJson<MassImport.Data>(File.ReadAllText("Assets/StudyData.json")).rows){
+ foreach(var r in JsonUtility.FromJson<MassImport.Data>(File.ReadAllText("Assets/Data/StudyData.json")).rows){
  string k=r.group;
  bool site=k=="Paths"||k=="Roads"||k=="DEM";
  if(!groups.ContainsKey(k)){
@@ -30,13 +30,13 @@ public static class Study {
  string hex=k switch {"Glazing"=>"30475B","Lobby"=>"6D8392","Terraces"=>"CDD4C5","Roads"=>"566476","Paths"=>"F1EADC","DEM"=>"93BDA9","Cores"=>"ACB7C1",_=>"FEFEFB"};
  ColorUtility.TryParseHtmlString("#"+hex,out var c);
  var m=new Material(Shader.Find("Standard"));m.color=c;m.SetFloat("_Glossiness",.05f);
- AssetDatabase.CreateAsset(m,"Assets/Study/"+k+".mat");mats[k]=m;}
+ AssetDatabase.CreateAsset(m,"Assets/Campus/Study/"+k+".mat");mats[k]=m;}
  var go=new GameObject(r.label);go.transform.SetParent(groups[k].transform);
  go.transform.position=new Vector3(r.x,k=="Paths"||k=="Roads"?-.08f:0,r.z);
  var vs=new Vector3[r.v.Length/3];var idx=new int[vs.Length];
  for(int i=0;i<vs.Length;i++){vs[i]=new Vector3(r.v[3*i],r.v[3*i+1],r.v[3*i+2]);idx[i]=i;}
  var mesh=new Mesh{name=r.key};mesh.vertices=vs;mesh.triangles=idx;mesh.RecalculateNormals();mesh.RecalculateBounds();
- AssetDatabase.CreateAsset(mesh,"Assets/Study/"+r.key+".asset");
+ AssetDatabase.CreateAsset(mesh,"Assets/Campus/Study/"+r.key+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=mesh;go.AddComponent<MeshRenderer>().sharedMaterial=mats[k];
  if(!site&&k!="Glazing"&&k!="Fins")go.AddComponent<MeshCollider>().sharedMesh=mesh;
  }

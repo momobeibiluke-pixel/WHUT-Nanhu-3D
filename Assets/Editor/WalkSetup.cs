@@ -6,17 +6,17 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 public static class WalkSetup {
- const string scene="Assets/NanhuWalk.unity";
- const string folder="Assets/WalkData/";
+ const string scene="Assets/Scenes/NanhuWalk.unity";
+ const string folder="Assets/Walk/Materials/";
  [InitializeOnLoadMethod] static void Init(){EditorApplication.delayCall+=Run;}
  static void Run(){
   if(!File.Exists("Walk/request")||EditorApplication.isPlaying)return;
-  var s=SceneManager.GetActiveScene();if(s.isDirty||!(s.name=="NanhuBlender27"||s.path==scene))return;
+  var s=SceneManager.GetActiveScene();if(s.isDirty||!(s.name=="NanhuMain"||s.path==scene))return;
   var cmd=File.ReadAllText("Walk/request").Trim();File.Delete("Walk/request");
   try{
    if(cmd=="setup"){
     if(s.path!=scene){if(File.Exists(scene))throw new System.Exception("existing scene");EditorSceneManager.SaveScene(s,scene,true);s=EditorSceneManager.OpenScene(scene);}
-    if(!AssetDatabase.IsValidFolder("Assets/WalkData"))AssetDatabase.CreateFolder("Assets","WalkData");
+    if(!AssetDatabase.IsValidFolder("Assets/Walk/Materials"))AssetDatabase.CreateFolder("Assets/Walk","Materials");
     Setup();EditorSceneManager.MarkSceneDirty(s);EditorSceneManager.SaveScene(s);AssetDatabase.SaveAssets();
    }
    if(cmd=="build"){
@@ -57,7 +57,7 @@ public static class WalkSetup {
    var l=new GameObject("Warm gallery").AddComponent<Light>();l.transform.SetParent(t,false);l.transform.localPosition=p;l.type=LightType.Point;l.range=12;l.color=new Color(1,.76f,.55f);l.intensity=.6f;lamps.Add(l);
   }
   w.lamps=lamps.ToArray();
-  var model=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Taffy_2.0/Taffy_2.0.fbx"),hero.transform);
+  var model=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Walk/Taffy_2.0/Taffy_2.0.fbx"),hero.transform);
   model.transform.localScale=Vector3.one*1.14f;model.transform.localRotation=Quaternion.identity;
   w.skin=model.GetComponentInChildren<SkinnedMeshRenderer>();w.model=model.transform;w.skin.updateWhenOffscreen=true;
   foreach(var a in model.GetComponentsInChildren<Animator>())a.enabled=false;

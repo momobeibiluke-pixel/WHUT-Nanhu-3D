@@ -5,7 +5,7 @@ using UnityEngine;
 using System.IO;
 using System.Linq;
 public static class V12{
- const string src="Assets/NanhuDistrict.unity";
+ const string src="Assets/Scenes/NanhuDistrict.unity";
  public static void Export(){
  EditorSceneManager.OpenScene(src);
  var t=GameObject.Find("Library V4").transform;
@@ -25,7 +25,7 @@ public static class V12{
  var t=GameObject.Find("Library V4").transform;
  var list=t.parent.GetComponentsInChildren<MeshFilter>().Where(f=>f.sharedMesh&&f.GetComponent<MeshRenderer>()&&f.GetComponent<MeshRenderer>().enabled&&f.GetComponent<MeshRenderer>().sharedMaterial).ToArray();
  if(list.Length!=117)throw new System.Exception("source changed");
- if(!AssetDatabase.IsValidFolder("Assets/Blender12"))AssetDatabase.CreateFolder("Assets","Blender12");
+ if(!AssetDatabase.IsValidFolder("Assets/Library/Components"))AssetDatabase.CreateFolder("Assets/Library","Components");
  int count=0;
  using(var r=new BinaryReader(File.OpenRead("V12/shell.bin")))
  while(r.BaseStream.Position<r.BaseStream.Length){
@@ -35,7 +35,7 @@ public static class V12{
  if(id==5||id==10)old.size=new Vector3(old.size.x,old.size.y,65f);var delta=(m.bounds.center-old.center).magnitude+(m.bounds.size-old.size).magnitude;
  Debug.Log("Range9 "+id+" "+delta);
  if(!(delta<.35f) && !new int[]{0,1,3,4,8,9,91,92,96,100,101,102,103,65,14,15,112,113,67,114,105,106,107,109,110,111}.Contains(id))throw new System.Exception("bounds "+id);
- AssetDatabase.CreateAsset(m,"Assets/Blender12/"+m.name+".asset");f.sharedMesh=m;count++;
+ AssetDatabase.CreateAsset(m,"Assets/Library/Components/"+m.name+".asset");f.sharedMesh=m;count++;
  }
  if(count!=31)throw new System.Exception("count "+count);
  foreach(int i in new[]{2,5,10})list[i].GetComponent<MeshRenderer>().enabled=false;
@@ -54,7 +54,7 @@ public static class V12{
  foreach(var r in t.parent.GetComponentsInChildren<MeshRenderer>()){
  if(!r.transform.parent.name.EndsWith("openwork"))continue;
  var m=r.sharedMaterial;if(m.name=="Oxide")continue;
- var path="Assets/Blender12/"+m.name+".mat";
+ var path="Assets/Library/Components/"+m.name+".mat";
  if(!File.Exists(path)){var a=new Material(m);a.EnableKeyword("_EMISSION");a.SetColor("_EmissionColor",a.color*.85f);AssetDatabase.CreateAsset(a,path);}
  r.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(path);}
  EditorSceneManager.SaveScene(SceneManager.GetActiveScene());

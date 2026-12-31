@@ -1,0 +1,37 @@
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+public static class CampusExport {
+ static void Text(BinaryWriter w,string text){var b=System.Text.Encoding.UTF8.GetBytes(text);w.Write(b.Length);w.Write(b);}
+ public static void Run(){
+  var path=AssetDatabase.FindAssets("t:Scene").Select(AssetDatabase.GUIDToAssetPath).Single(s=>s.EndsWith("/NanhuMain.unity"));
+  var scene=EditorSceneManager.OpenScene(path);
+  var box=GameObject.Find("Boxue refined").transform;
+  int blocked=0;Physics.SyncTransforms();
+  for(int x=-5;x<=5;x++)for(int h=1;h<=15;h++)
+   foreach(var hit in Physics.RaycastAll(box.TransformPoint(new Vector3(x,h,32)),box.forward,31))if(hit.transform.IsChildOf(box.parent))blocked++;
+  Debug.Log("BOXUE passage 165 blocked "+blocked);
+  using(var w=new BinaryWriter(File.Create("campus.bin"))){
+   foreach(var f in scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<MeshFilter>())){
+    var r=f.GetComponent<MeshRenderer>();if(!r||!r.enabled||!f.sharedMesh)continue;
+    string key=f.name;
+    for(var a=f.transform.parent;a;a=a.parent)key=a.name+"/"+key;
+    var m=f.sharedMesh;
+    Text(w,key);Text(w,m.name);
+    var mat=r.sharedMaterial;
+    Text(w,mat?mat.name:"Unassigned");
+    var col=mat&&mat.HasProperty("_Color")?mat.color:Color.white;
+    w.Write(col.r);w.Write(col.g);w.Write(col.b);w.Write(col.a);
+    var matrix=f.transform.localToWorldMatrix;
+    var vs=m.vertices;var tris=m.triangles;
+    w.Write(vs.Length);w.Write(tris.Length);
+    foreach(var v in vs){var p=matrix.MultiplyPoint3x4(v);w.Write(p.x);w.Write(p.z);w.Write(p.y);}
+    // The Y/Z swap changes handedness, as does a negative scale.
+    bool reverse=matrix.determinant>=0;
+    for(int i=0;i<tris.Length;i+=3){w.Write(tris[i]);w.Write(tris[i+(reverse?2:1)]);w.Write(tris[i+(reverse?1:2)]);}
+   }
+  }
+ }
+}

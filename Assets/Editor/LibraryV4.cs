@@ -22,13 +22,13 @@ public static class LibraryV4{
  foreach(Transform t in root)t.gameObject.SetActive(t.name=="Terraces");
  var anchor=new GameObject("Library V4").transform;anchor.SetParent(root);anchor.position=center;anchor.rotation=axis;
  var mats=new Dictionary<string,Material>();var groups=new Dictionary<string,Transform>();
- if(!AssetDatabase.IsValidFolder("Assets/LibraryV4"))AssetDatabase.CreateFolder("Assets","LibraryV4");
+ if(!AssetDatabase.IsValidFolder("Assets/Library/Structure"))AssetDatabase.CreateFolder("Assets/Library","Structure");
  foreach(var pair in palette){
  var m=new Material(Shader.Find("Standard"));ColorUtility.TryParseHtmlString("#"+pair.Value,out var c);m.color=c;
  m.SetFloat("_Glossiness",pair.Key=="Glass"?.4f:.1f);
- AssetDatabase.CreateAsset(m,"Assets/LibraryV4/"+pair.Key+".mat");mats[pair.Key]=m;}
+ AssetDatabase.CreateAsset(m,"Assets/Library/Structure/"+pair.Key+".mat");mats[pair.Key]=m;}
  int n=0,tris=0;
- using(var r=new BinaryReader(File.OpenRead("Assets/Library.bytes"))){
+ using(var r=new BinaryReader(File.OpenRead("Assets/Data/Library.bytes"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int size=r.ReadInt32(),len=r.ReadInt32();string[] keys=Encoding.UTF8.GetString(r.ReadBytes(size)).Split('/');
  string g=keys[0],mat=keys[1];if(!groups.ContainsKey(g)){groups[g]=new GameObject(g).transform;groups[g].SetParent(anchor,false);}
@@ -36,7 +36,7 @@ public static class LibraryV4{
  var v=new Vector3[len/3];var ids=new int[v.Length];tris+=len/9;
  for(int i=0;i<v.Length;i++){v[i]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());ids[i]=i;}
  var me=new Mesh{name=g+"-"+mat};me.vertices=v;me.triangles=ids;me.RecalculateNormals();me.RecalculateBounds();
- AssetDatabase.CreateAsset(me,"Assets/LibraryV4/"+(n++)+"-"+me.name+".asset");
+ AssetDatabase.CreateAsset(me,"Assets/Library/Structure/"+(n++)+"-"+me.name+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=me;go.AddComponent<MeshRenderer>().sharedMaterial=mats[mat];}}
  var cam=GameObject.Find("Campus").GetComponent<Camera>();cam.fieldOfView=39;
  Set(cam,0,0,25,10,7,146);

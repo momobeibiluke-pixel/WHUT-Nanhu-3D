@@ -21,13 +21,13 @@ public static class CampusV3{
  var anchors=new Dictionary<string,Transform>();
  foreach(string g in new[]{"Estimated","Pending"})foreach(Transform t in GameObject.Find(g).transform)anchors[t.name.Split(' ')[0]]=t;
  var gate=new GameObject("NH-GATE-XC 雄楚门 估位").transform;gate.position=new Vector3(584.02f,0,411.32f);anchors["NH-GATE-XC"]=gate;
- if(!AssetDatabase.IsValidFolder("Assets/V3"))AssetDatabase.CreateFolder("Assets","V3");
+ if(!AssetDatabase.IsValidFolder("Assets/Campus/Buildings"))AssetDatabase.CreateFolder("Assets/Campus","Buildings");
  var mats=new Dictionary<string,Material>();
  foreach(var kv in colors){
  var m=new Material(Shader.Find("Standard"));ColorUtility.TryParseHtmlString("#"+kv.Value,out var c);m.color=c;m.SetFloat("_Glossiness",kv.Key=="Windows"?.32f:.07f);
- AssetDatabase.CreateAsset(m,"Assets/V3/"+kv.Key+".mat");mats[kv.Key]=m;}
+ AssetDatabase.CreateAsset(m,"Assets/Campus/Buildings/"+kv.Key+".mat");mats[kv.Key]=m;}
  int n=0;
- foreach(var r in JsonUtility.FromJson<Data>(File.ReadAllText("Assets/CampusData.json")).rows){
+ foreach(var r in JsonUtility.FromJson<Data>(File.ReadAllText("Assets/Data/CampusData.json")).rows){
  var root=anchors[r.id];
  if(r.id=="NH-W1028365831"||r.id=="NH-W1527960405"||r.id=="NH-W688038718"){
  root.GetComponent<MeshRenderer>().enabled=false;
@@ -36,7 +36,7 @@ public static class CampusV3{
  var vs=new Vector3[r.v.Length/3];var idx=new int[vs.Length];
  for(int i=0;i<vs.Length;i++){vs[i]=go.transform.InverseTransformPoint(new Vector3(r.v[3*i],r.v[3*i+1],r.v[3*i+2]));idx[i]=i;}
  var mesh=new Mesh{name=r.id+"-"+r.mat};mesh.vertices=vs;mesh.triangles=idx;mesh.RecalculateNormals();mesh.RecalculateBounds();
- AssetDatabase.CreateAsset(mesh,"Assets/V3/"+mesh.name+"-"+(n++)+".asset");
+ AssetDatabase.CreateAsset(mesh,"Assets/Campus/Buildings/"+mesh.name+"-"+(n++)+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=mesh;go.AddComponent<MeshRenderer>().sharedMaterial=mats[r.mat];
  }
  void Sign(Transform parent,Vector3 p,float yaw,string s,float size){

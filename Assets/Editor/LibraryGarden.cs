@@ -12,9 +12,9 @@ public static class LibraryGarden{
  if(sc.path!="Assets/NanhuLibrary.unity"||sc.isDirty||EditorApplication.isPlaying||GameObject.Find("Terrace beds"))return;
  var anchor=GameObject.Find("Library V4").transform;
  var mats=new Dictionary<string,Material>();var groups=new Dictionary<string,Transform>();
- foreach(var m in new[]{"Stone","Shade","Wood","Sage","Leaves","Lawn","Cap","Paving"})mats[m]=AssetDatabase.LoadAssetAtPath<Material>("Assets/LibraryV4/"+m+".mat");
+ foreach(var m in new[]{"Stone","Shade","Wood","Sage","Leaves","Lawn","Cap","Paving"})mats[m]=AssetDatabase.LoadAssetAtPath<Material>("Assets/Library/Structure/"+m+".mat");
  int n=100,tris=0;
- using(var r=new BinaryReader(File.OpenRead("Assets/Garden.bytes"))){
+ using(var r=new BinaryReader(File.OpenRead("Assets/Data/Garden.bytes"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int size=r.ReadInt32(),len=r.ReadInt32();string[] keys=Encoding.UTF8.GetString(r.ReadBytes(size)).Split('/');
  string g=keys[0],mat=keys[1];if(!groups.ContainsKey(g)){groups[g]=new GameObject(g).transform;groups[g].SetParent(anchor,false);}
@@ -22,7 +22,7 @@ public static class LibraryGarden{
  var v=new Vector3[len/3];var ids=new int[v.Length];tris+=len/9;
  for(int i=0;i<v.Length;i++){v[i]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());ids[i]=i;}
  var me=new Mesh{name=g+"-"+mat};me.vertices=v;me.triangles=ids;me.RecalculateNormals();me.RecalculateBounds();
- AssetDatabase.CreateAsset(me,"Assets/LibraryV4/"+(n++)+"-"+me.name+".asset");
+ AssetDatabase.CreateAsset(me,"Assets/Library/Structure/"+(n++)+"-"+me.name+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=me;go.AddComponent<MeshRenderer>().sharedMaterial=mats[mat];}}
  
  void Label(string content,float y,float z,float yaw,float height,Color color){

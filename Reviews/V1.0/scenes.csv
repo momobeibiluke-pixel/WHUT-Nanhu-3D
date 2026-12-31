@@ -1,0 +1,6 @@
+scene,objects,renderers,meshFilters,nullMeshes,nullMaterials,colliders,missingScripts,leaves,leafColliders,stops
+NanhuMain,1481,1252,1033,0,2,125,0,12,36,0
+NanhuWalk,1881,1254,1034,0,2,222,0,12,36,6
+NanhuDistrict,1337,1129,910,0,0,82,0,0,0,0
+NanhuWhite,434,420,207,0,0,49,0,0,0,0
+NanhuSurvey,868,441,0,0,0,0,0,0,0,0

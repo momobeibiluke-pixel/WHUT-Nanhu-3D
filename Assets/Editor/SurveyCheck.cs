@@ -7,9 +7,9 @@ public static class SurveyCheck {
  [System.Serializable] public class Data { public Row[] rows; }
  public static void Build(){
  var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
- var data=JsonUtility.FromJson<Data>(System.IO.File.ReadAllText("Assets/Survey.json"));
- var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Line.mat");
- if(!mat){mat=new Material(Shader.Find("Sprites/Default"));AssetDatabase.CreateAsset(mat,"Assets/Line.mat");}
+ var data=JsonUtility.FromJson<Data>(System.IO.File.ReadAllText("Assets/Data/Survey.json"));
+ var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Campus/Line.mat");
+ if(!mat){mat=new Material(Shader.Find("Sprites/Default"));AssetDatabase.CreateAsset(mat,"Assets/Campus/Line.mat");}
  var groups=new Dictionary<string,Transform>();
  var objects=new Dictionary<string,Transform>();
  foreach(var r in data.rows){
@@ -24,7 +24,7 @@ public static class SurveyCheck {
  for(int i=0;i<line.positionCount;i++)line.SetPosition(i,new Vector3(r.xy[i*2],0,r.xy[i*2+1]));
  }
  var cam=new GameObject("Survey Camera").AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=800;cam.farClipPlane=2500;cam.transform.position=Vector3.up*1200;cam.transform.rotation=Quaternion.Euler(90,0,0);cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.045f,.09f,.14f);
- if(groups["Buildings"].childCount!=95 || !EditorSceneManager.SaveScene(scene,"Assets/NanhuSurvey.unity"))throw new System.Exception("Survey validation failed");
+ if(groups["Buildings"].childCount!=95 || !EditorSceneManager.SaveScene(scene,"Assets/Scenes/NanhuSurvey.unity"))throw new System.Exception("Survey validation failed");
  Debug.Log("Survey saved buildings=95 lines="+data.rows.Length);
  if(SceneView.lastActiveSceneView)SceneView.lastActiveSceneView.LookAt(Vector3.zero,cam.transform.rotation,820,true,true);
  }

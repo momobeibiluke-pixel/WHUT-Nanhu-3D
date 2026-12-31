@@ -31,8 +31,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Local Unity editor triggers and diagnostic output
-/Modeling/Library/V*/request
-/Modeling/Library/V*/report
-/Modeling/Boxue2/request
-/Modeling/Boxue2/report.txt
+# Local editor controls and exports
+/Modeling/Boxue/request
+/Modeling/Boxue/report.txt
+/Walk/
+/campus.bin

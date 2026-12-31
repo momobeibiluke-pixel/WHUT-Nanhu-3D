@@ -1,0 +1,39 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor.Build.Reporting;
+public static class PhaseCheck {
+ static string FindScene(string name)=>AssetDatabase.FindAssets("t:Scene").Select(AssetDatabase.GUIDToAssetPath).Single(x=>Path.GetFileNameWithoutExtension(x)==name);
+ public static void Run(){
+  var report=new List<string>();
+  foreach(var name in new[]{"NanhuMain","NanhuWalk","NanhuDistrict","NanhuWhite","NanhuSurvey"}){
+   string path=FindScene(name);
+   var scene=EditorSceneManager.OpenScene(path);
+   var roots=scene.GetRootGameObjects();
+   var all=roots.SelectMany(x=>x.GetComponentsInChildren<Transform>(true)).ToArray();
+   int missing=all.Sum(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject));
+   var render=roots.SelectMany(x=>x.GetComponentsInChildren<Renderer>(true)).ToArray();
+   var meshes=roots.SelectMany(x=>x.GetComponentsInChildren<MeshFilter>(true)).ToArray();
+   var colls=roots.SelectMany(x=>x.GetComponentsInChildren<Collider>(true)).ToArray();
+   var hinges=roots.SelectMany(x=>x.GetComponentsInChildren<NanhuHingedDoors>(true)).ToArray();
+   int leaves=hinges.Sum(h=>h.leaves.Count(t=>t));
+   int dc=hinges.Sum(h=>h.leaves.Sum(t=>t.GetComponentsInChildren<Collider>(true).Length));
+   int stops=roots.SelectMany(x=>x.GetComponentsInChildren<NanhuWalk>(true)).Sum(w=>w.stops.Length);
+   string line=$"{name},{all.Length},{render.Length},{meshes.Length},{meshes.Count(m=>!m.sharedMesh)},{render.Sum(r=>r.sharedMaterials.Count(m=>!m))},{colls.Length},{missing},{leaves},{dc},{stops}";
+   report.Add(line); Debug.Log("PHASE "+line);
+   if(missing>0||((name=="NanhuMain"||name=="NanhuWalk")&&(leaves!=12||dc!=36))||(name=="NanhuWalk"&&stops!=6))throw new System.Exception(line);
+   var deps=AssetDatabase.GetDependencies(path,true).Where(f=>f.StartsWith("Assets/")).Select(f=>AssetDatabase.AssetPathToGUID(f)+" "+f).OrderBy(f=>f);
+   File.WriteAllLines(name+".deps",deps);
+  }
+  File.WriteAllLines("scenes.csv",new[]{"scene,objects,renderers,meshFilters,nullMeshes,nullMaterials,colliders,missingScripts,leaves,leafColliders,stops"}.Concat(report));
+  Build();
+ }
+ public static void Build(){
+  CampusExport.Run(); var res=BuildPipeline.BuildPlayer(File.Exists("Assets/MainChecks.cs")?new[]{FindScene("NanhuWalk"),FindScene("NanhuMain")}:new[]{FindScene("NanhuWalk")},"Build/NanhuWalk.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
+  if(res.summary.result!=BuildResult.Succeeded)throw new System.Exception(res.summary.result.ToString());
+  Debug.Log("PHASE BUILD OK");
+ }
+}

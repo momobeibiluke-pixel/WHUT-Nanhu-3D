@@ -11,11 +11,11 @@ public static class LibraryInteriorV6{
  static Quaternion axis=Quaternion.Euler(0,13.5f,0);
  static Dictionary<string,string> palette=new Dictionary<string,string>{
  {"Stone","C1C4C1"},{"Core","657681"},{"Glass","40596C"},{"Frame","253641"},{"Wood","824B37"},{"Ivory","ECEBE6"},{"Shade","222F36"},{"Cap","BD8460"},{"Copper","A26546"},{"Sky","89B1B7"},{"Lawn","6A885C"},{"Leaves","467058"},{"Sage","729161"},{"Paving","DEDBD1"}};
- [InitializeOnLoadMethod]static void Init(){EditorApplication.delayCall+=()=>{if(!Directory.Exists("Assets/LibraryDetail")&&!EditorApplication.isPlaying)Build();};}
+ [InitializeOnLoadMethod]static void Init(){EditorApplication.delayCall+=()=>{if(!Directory.Exists("Assets/Library/Detail")&&!EditorApplication.isPlaying)Build();};}
  [MenuItem("Nanhu/Interior/Build")]
  static void Build(){
  var old=SceneManager.GetActiveScene();
- if(old.path!=path||Directory.Exists("Assets/LibraryDetail"))return;
+ if(old.path!=path||Directory.Exists("Assets/Library/Detail"))return;
  var sc=old;
   var root=GameObject.Find("Reported").transform.GetChild(0);
  root.Find("Terraces").gameObject.SetActive(false);
@@ -27,7 +27,7 @@ public static class LibraryInteriorV6{
  palette["Diffuser"]="BAE1E1";palette["Fabric"]="73C18B";palette["Oak"]="BF9268";
  var anchor=root.Find("Interior V6");if(!anchor)anchor=new GameObject("Interior V6").transform;anchor.SetParent(root);anchor.position=center;anchor.rotation=axis;
  var mats=new Dictionary<string,Material>();var groups=new Dictionary<string,Transform>();
- if(!AssetDatabase.IsValidFolder("Assets/LibraryDetail"))AssetDatabase.CreateFolder("Assets","LibraryDetail");
+ if(!AssetDatabase.IsValidFolder("Assets/Library/Detail"))AssetDatabase.CreateFolder("Assets/Library","Detail");
  foreach(var pair in palette){
  var m=new Material(Shader.Find("Standard"));ColorUtility.TryParseHtmlString("#"+pair.Value,out var c);m.color=c;
  m.SetFloat("_Glossiness",pair.Key=="Glass"?.4f:.1f);
@@ -35,9 +35,9 @@ public static class LibraryInteriorV6{
  m.SetColor("_EmissionColor",c*(pair.Key=="Fabric"?.23f:pair.Key=="Clear"?.035f:.7f));m.EnableKeyword("_EMISSION");
  m.SetFloat("_Mode",2);c.a=pair.Key=="Fabric"?.45f:pair.Key=="Clear"?.21f:.86f;m.color=c;
  m.SetInt("_SrcBlend",5);m.SetInt("_DstBlend",10);m.SetInt("_ZWrite",0);m.EnableKeyword("_ALPHABLEND_ON");m.renderQueue=3000;}
- AssetDatabase.CreateAsset(m,"Assets/LibraryDetail/"+pair.Key+".mat");mats[pair.Key]=m;}
+ AssetDatabase.CreateAsset(m,"Assets/Library/Detail/"+pair.Key+".mat");mats[pair.Key]=m;}
  int n=0,tris=0;
- using(var r=new BinaryReader(File.OpenRead("Assets/Interior.bytes"))){
+ using(var r=new BinaryReader(File.OpenRead("Assets/Data/Interior.bytes"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int size=r.ReadInt32(),len=r.ReadInt32();string[] keys=Encoding.UTF8.GetString(r.ReadBytes(size)).Split('/');
  string g=keys[0],mat=keys[1];if(!groups.ContainsKey(g)){groups[g]=new GameObject(g).transform;groups[g].SetParent(anchor,false);}
@@ -45,7 +45,7 @@ public static class LibraryInteriorV6{
  var v=new Vector3[len/3];var ids=new int[v.Length];tris+=len/9;
  for(int i=0;i<v.Length;i++){v[i]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());ids[i]=i;}
  var me=new Mesh{name=g+"-"+mat};me.vertices=v;me.triangles=ids;me.RecalculateNormals();me.RecalculateBounds();
- AssetDatabase.CreateAsset(me,"Assets/LibraryDetail/"+(n++)+"-"+me.name+".asset");
+ AssetDatabase.CreateAsset(me,"Assets/Library/Detail/"+(n++)+"-"+me.name+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=me;go.AddComponent<MeshRenderer>().sharedMaterial=mats[mat];}}
 
 var fill=anchor.gameObject.AddComponent<Light>();fill.type=LightType.Point;fill.range=49;fill.intensity=.11f;fill.color=new Color(1,.94f,.81f);

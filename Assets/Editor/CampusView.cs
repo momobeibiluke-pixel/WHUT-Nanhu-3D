@@ -8,7 +8,7 @@ public class CampusView {
  [MenuItem("Nanhu/Render campus")]
  static void Export(){
  var scene=SceneManager.GetActiveScene();
- if(scene.path!="Assets/NanhuWhite.unity"||scene.isDirty)return;
+ if(scene.path!="Assets/Scenes/NanhuWhite.unity"||scene.isDirty)return;
  var cam=GameObject.Find("Campus").GetComponent<Camera>();
  var sun=GameObject.Find("Sun").GetComponent<Light>();
  RenderSettings.ambientLight=new Color(.32f,.37f,.44f);

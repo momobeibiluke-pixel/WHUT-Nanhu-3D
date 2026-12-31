@@ -1,0 +1,89 @@
+"""Build and run regression tests on a fresh Windows Unity copy only."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+QA = TOOLS / 'Checks'
+EVIDENCE = ROOT / 'Reviews/V1.0'
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+def instrument(project):
+    # The production controller stays untouched. Supply scripted input in the test build.
+    controller = project / 'Assets/Scripts/NanhuWalk.cs'
+    source = controller.read_text('utf-8-sig')
+    require(source.count('dt=1/60f;Test(') == 1, 'Unexpected controller entry point')
+    source = source.replace('dt=1/60f;Test(', 'dt=1/60f;PhaseInput(')
+    drivers = ['DoorChecks.txt','RouteChecks.txt','PhaseInput.txt']
+    code = '\n'.join((QA / name).read_text('utf8') for name in drivers)
+    controller.write_text(source.rstrip()[:-1] + '\n' + code + '\n}\n', encoding='utf8')
+    shutil.copyfile(QA / 'MainChecks.txt', project / 'Assets/MainChecks.cs')
+
+def run(project, cmd, log, marker):
+    print(log, flush=True)
+    path = project / log
+    subprocess.run([*cmd, '-logFile', str(path)], cwd=project, check=True,
+                   creationflags=subprocess.CREATE_NO_WINDOW, timeout=900)
+    text = path.read_text('utf-8-sig', errors='replace')
+    require(marker in text and 'NullReferenceException' not in text, f'Check {path}')
+
+def validate(project):
+    expected = json.loads((EVIDENCE/'baseline.json').read_text('utf8'))
+    for name, digest in expected.items():
+        if name.endswith('.deps'):
+            guids = sorted(line.split(' ')[0] for line in (project/name).read_text('utf-8-sig').splitlines())
+            content = '\n'.join(guids).encode()
+        else:
+            content = (project/name).read_bytes()
+        require(hashlib.sha256(content).hexdigest() == digest, f'Baseline mismatch in {name}')
+    for path, count, flag in [('gates-results/crossings.csv',18,'passed'),
+                              ('gates-results/closed.csv',6,'blocked'),
+                              ('routes-results/markers.csv',802,'pass')]:
+        with (project/path).open(encoding='utf-8-sig',newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        require(len(rows)==count and all(row[flag]=='True' for row in rows), path)
+    require('BOXUE passage 165 blocked 0' in (project/'stock-build.log').read_text('utf8',errors='replace'),
+            'Boxue passage check failed')
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('editor',type=Path,help='Unity 6000.3.31f1 Unity.exe')
+    args = parser.parse_args()
+    editor = args.editor.resolve(strict=True)
+    require(os.name=='nt', 'This test builds a Windows player.')
+    work = ROOT/'Build'
+    work.mkdir(exist_ok=True)
+    project = Path(tempfile.mkdtemp(dir=work,prefix='verify-'))
+    print(project, flush=True)
+    for folder in ('Assets','Packages','ProjectSettings'):
+        shutil.copytree(ROOT/folder, project/folder)
+    shutil.copyfile(QA/'PhaseCheck.cs.txt',project/'Assets/Editor/PhaseCheck.cs')
+    shutil.copyfile(ROOT/'Modeling/Campus/CampusExport.cs.txt',project/'Assets/Editor/CampusExport.cs')
+    for stage, method, tests in [
+            ('stock','Run',{'walk':'FREEWALK 162'}),
+            ('qa','Build',{'gates':'ticks, errors 0','routes':'REPLAY35 COMPLETE 10',
+                           'weather':'WEATHER PASS','main':'MAIN PASS'})]:
+        if stage=='qa':
+            instrument(project)
+        run(project,[str(editor),'-batchmode','-quit','-projectPath',str(project),
+                     '-executeMethod','PhaseCheck.'+method],stage+'-build.log','PHASE BUILD OK')
+        for test,marker in tests.items():
+            run(project,[str(project/'Build/NanhuWalk.exe'),'-batchmode','-force-d3d11',
+                         '-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
+                         '-walktest','-phase'+test],test+'.log',marker)
+            (project/'Build/FreeChecks').rename(project/(test+'-results'))
+    validate(project)
+    print('PASS',project)
+
+if __name__=='__main__':
+    main()

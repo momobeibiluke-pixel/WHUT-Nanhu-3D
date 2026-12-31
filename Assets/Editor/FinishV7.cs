@@ -22,14 +22,14 @@ public static class FinishV7{
  foreach(var k in new[]{"South fins","East bronze screen","West bronze screen"})orig.Find(k).gameObject.SetActive(false);
  var anchor=new GameObject("Envelope V7").transform;anchor.SetParent(root);anchor.position=center;anchor.rotation=axis;
  var mats=new Dictionary<string,Material>();var groups=new Dictionary<string,Transform>();
- if(!AssetDatabase.IsValidFolder("Assets/Facades7"))AssetDatabase.CreateFolder("Assets","Facades7");
+ if(!AssetDatabase.IsValidFolder("Assets/Campus/Facades"))AssetDatabase.CreateFolder("Assets/Campus","Facades");
  var colors=new Dictionary<string,string>{{"Glass","405776"},{"Frame","29363D"},{"Green","405934"},{"Olive","779155"},{"White","E2E1DA"},{"Reveal","BCB9B3"},{"Clay","A36341"},{"Oxide","563527"},{"Russet","81472E"},{"Amber","BF8656"}};
  foreach(var kv in colors){
  var m=new Material(Shader.Find("Standard"));ColorUtility.TryParseHtmlString("#"+kv.Value,out var color);m.color=color;m.SetFloat("_Glossiness",kv.Key=="Glass"?.57f:.19f);
  if(kv.Key=="Amber"||kv.Key=="Clay"||kv.Key=="Russet"){m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",color*.44f);}
- AssetDatabase.CreateAsset(m,"Assets/Facades7/"+kv.Key+".mat");mats[kv.Key]=m;}
+ AssetDatabase.CreateAsset(m,"Assets/Campus/Facades/"+kv.Key+".mat");mats[kv.Key]=m;}
   int n=0,tris=0;
- using(var r=new BinaryReader(File.OpenRead("Assets/Finish.bytes"))){
+ using(var r=new BinaryReader(File.OpenRead("Assets/Data/Finish.bytes"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int size=r.ReadInt32(),len=r.ReadInt32();string[] keys=Encoding.UTF8.GetString(r.ReadBytes(size)).Split('/');
  string g=keys[0],mat=keys[1];if(!groups.ContainsKey(g)){groups[g]=new GameObject(g).transform;groups[g].SetParent(anchor,false);}
@@ -37,7 +37,7 @@ public static class FinishV7{
  var v=new Vector3[len/3];var ids=new int[v.Length];tris+=len/9;
  for(int i=0;i<v.Length;i++){v[i]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());ids[i]=i;}
  var me=new Mesh{name=g+"-"+mat};me.vertices=v;me.triangles=ids;me.RecalculateNormals();me.RecalculateBounds();
- AssetDatabase.CreateAsset(me,"Assets/Facades7/"+(n++)+"-"+me.name+".asset");
+ AssetDatabase.CreateAsset(me,"Assets/Campus/Facades/"+(n++)+"-"+me.name+".asset");
  go.AddComponent<MeshFilter>().sharedMesh=me;go.AddComponent<MeshRenderer>().sharedMaterial=mats[mat];}}
 
 
@@ -54,7 +54,7 @@ public static class FinishV7{
  if(k=="Fabric"){m.color=new Color(.39f,.79f,.57f,.32f);}
  if(k=="Glass"){m.SetFloat("_Glossiness",.65f);}
  if(k=="Clear"){m.color=new Color(.62f,.82f,.87f,.14f);}
- swaps.Add(k,m);AssetDatabase.CreateAsset(m,"Assets/Facades7/Inside-"+k+".mat");}
+ swaps.Add(k,m);AssetDatabase.CreateAsset(m,"Assets/Campus/Facades/Inside-"+k+".mat");}
  r.sharedMaterial=swaps[k];}
  foreach(var lamp in inside.GetComponentsInChildren<Light>())lamp.intensity=lamp.gameObject.name=="Hall fill"?.16f:.04f;
  void Fill(float x,float y,float z,float range,float power){

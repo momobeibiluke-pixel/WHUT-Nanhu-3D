@@ -6,43 +6,25 @@
 *.pkl filter=lfs diff=lfs merge=lfs -text
 *.tif filter=lfs diff=lfs merge=lfs -text
 Assets/**/*.png filter=lfs diff=lfs merge=lfs -text
-"Assets/BL24C_109.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL24C_78.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL25B_90.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL25B_93.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL26C_102.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL26C_105.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL27C_114.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL27C_15.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/BL27C_64.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/Boxue02D/Steel.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/CampusData.json" filter=lfs diff=lfs merge=lfs -text
-"Assets/District8/338-Site-Forest-Fir.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryDetail/12-04 Core stairs-Stone.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryDetail/13-04 Core stairs-Oak.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryDetail/15-04 Core stairs-Frame.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryDetail/61-09 Patterned baffles-Mint.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryInteriorV6/12-04 Core stairs-Stone.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryInteriorV6/13-04 Core stairs-Oak.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryInteriorV6/15-04 Core stairs-Frame.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryInteriorV6/57-09 Patterned baffles-Mint.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryV4/28-East bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/LibraryV4/34-West bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
-"Assets/NanhuBlender27.unity" filter=lfs diff=lfs merge=lfs -text
-"Assets/NanhuDistrict.unity" filter=lfs diff=lfs merge=lfs -text
-"Assets/NanhuSurvey.unity" filter=lfs diff=lfs merge=lfs -text
-"Assets/NanhuWalk.unity" filter=lfs diff=lfs merge=lfs -text
-"Assets/Library28.asset" filter=lfs diff=lfs merge=lfs -text
-Assets/V29/Resources/NH29/*.hdr filter=lfs diff=lfs merge=lfs -text
-Assets/V29/Resources/NH29/*.jpg filter=lfs diff=lfs merge=lfs -text
-"Assets/Library30.asset" filter=lfs diff=lfs merge=lfs -text
-Assets/Library32.asset filter=lfs diff=lfs merge=lfs -text
-Assets/Library33*.asset filter=lfs diff=lfs merge=lfs -text
-Assets/Library34A.asset filter=lfs diff=lfs merge=lfs -text
-Assets/Library34B.asset filter=lfs diff=lfs merge=lfs -text
-Assets/Library35A.asset filter=lfs diff=lfs merge=lfs -text
-Reviews/2026-12-30/Library-V35A/**/*.jpg filter=lfs diff=lfs merge=lfs -text
-Reviews/2026-12-30/Library-V35A/Details/*.png filter=lfs diff=lfs merge=lfs -text
-
-Assets/Library35BTry05.asset filter=lfs diff=lfs merge=lfs -text
-Reviews/2026-12-30/Library-V35B/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Components/BL27C_15.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Boxue/Steel.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Data/CampusData.json" filter=lfs diff=lfs merge=lfs -text
+"Assets/Campus/District/338-Site-Forest-Fir.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Detail/12-04 Core stairs-Stone.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Detail/13-04 Core stairs-Oak.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Detail/15-04 Core stairs-Frame.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Detail/61-09 Patterned baffles-Mint.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Structure/28-East bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Structure/34-West bronze screen-Copper.asset" filter=lfs diff=lfs merge=lfs -text
+"Assets/Scenes/NanhuMain.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/Scenes/NanhuDistrict.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/Scenes/NanhuSurvey.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/Scenes/NanhuWalk.unity" filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Assemblies/Entrance.asset" filter=lfs diff=lfs merge=lfs -text
+Assets/Environment/Resources/NH29/*.hdr filter=lfs diff=lfs merge=lfs -text
+Assets/Environment/Resources/NH29/*.jpg filter=lfs diff=lfs merge=lfs -text
+"Assets/Library/Assemblies/Facade.asset" filter=lfs diff=lfs merge=lfs -text
+Assets/Library/Assemblies/Portal.asset filter=lfs diff=lfs merge=lfs -text
+Assets/Library/Assemblies/Structure.asset filter=lfs diff=lfs merge=lfs -text
+Assets/Library/Assemblies/DoorsAndInterior.asset filter=lfs diff=lfs merge=lfs -text
+Reviews/V1.0/**/*.jpg filter=lfs diff=lfs merge=lfs -text

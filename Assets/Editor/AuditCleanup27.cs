@@ -7,13 +7,13 @@ using System.Linq;
 public static class AuditCleanup27 {
  [InitializeOnLoadMethod] static void Init(){EditorApplication.delayCall+=Check;}
  static void Check(){
- const string dir="Cleanup27/", target="Assets/NanhuBlender27.unity";
+ const string dir="Cleanup27/", target="Assets/Scenes/NanhuMain.unity";
  if(!File.Exists(dir+"request")||EditorApplication.isPlaying)return;
  var s=SceneManager.GetActiveScene();
  if(s.path!=target||SceneManager.sceneCount!=1||s.isDirty){File.WriteAllText(dir+"blocked",s.path+" "+s.isDirty);return;}
  var mode=File.ReadAllText(dir+"request").Trim();File.Delete(dir+"request");
  if(mode=="after")s=EditorSceneManager.OpenScene(target,OpenSceneMode.Single);
- var keep=new[]{"Assets/NanhuDistrict.unity",target,"Assets/NanhuWhite.unity","Assets/NanhuSurvey.unity"};
+ var keep=new[]{"Assets/Scenes/NanhuDistrict.unity",target,"Assets/Scenes/NanhuWhite.unity","Assets/Scenes/NanhuSurvey.unity"};
  var deps=AssetDatabase.GetDependencies(keep,true).OrderBy(x=>x).ToArray();
  File.WriteAllLines(dir+mode+".deps",deps);
  var all=s.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<Transform>(true)).ToArray();

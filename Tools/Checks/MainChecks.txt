@@ -1,0 +1,54 @@
+using System.IO;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+public class MainChecks : MonoBehaviour {
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+ static void Ready(){
+  if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-phasemain")<0)return;
+  var driver=new GameObject("Main regression"); DontDestroyOnLoad(driver); driver.AddComponent<MainChecks>();
+ }
+ int tick;
+ Camera cam;
+ NanhuHingedDoors doors;
+ NanhuVisual29 weather;
+ Transform hall;
+ void Start(){
+  if(SceneManager.GetActiveScene().buildIndex==0){SceneManager.LoadScene(1);return;}
+ }
+ void Update(){
+  if(SceneManager.GetActiveScene().buildIndex!=1)return;
+  tick++;
+  if(tick==2){
+   Time.captureFramerate=60;
+   cam=GameObject.Find("Campus").GetComponent<Camera>();
+   foreach(var c in cam.GetComponents<NanhuOrbit>())c.enabled=false;
+   weather=cam.GetComponent<NanhuVisual29>();
+   hall=GameObject.Find("Library V4").transform;
+   doors=FindFirstObjectByType<NanhuHingedDoors>();
+   if(!doors||doors.orbit!=cam||!weather){Debug.LogError("main rig");Application.Quit(2);return;}
+  }
+  if(tick==15||tick==100)for(int j=0;j<6;j++)doors.SetPair(j,tick==15);
+  if(tick==80||tick==180){
+   for(int j=0;j<6;j++)if(Mathf.Abs(doors.Fraction(j)-(tick==80?1:0))>.01f){Debug.LogError("main hinge "+j);Application.Quit(3);return;}
+   Debug.Log("MAIN door test "+tick+" passed");
+  }
+  if(tick==10||tick==85||tick==150){
+   int k=tick==10?0:tick==85?1:2;
+   weather.SetWeather(k);
+   cam.orthographic=false;
+   cam.transform.position=hall.TransformPoint(k==0?new Vector3(0,1.65f,-125):k==1?new Vector3(0,7.65f,-33.41f):new Vector3(0,7.73f,39.55f));
+   cam.transform.LookAt(hall.TransformPoint(k==0?new Vector3(0,1.65f,-33):k==1?new Vector3(0,7.61f,-26.84f):new Vector3(0,7.65f,32.61f)));
+   cam.fieldOfView=k==0?21.9f:61;
+  }
+  if(tick==14||tick==98||tick==179){
+   var rt=RenderTexture.GetTemporary(1600,900,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
+   var old=cam.targetTexture;var active=RenderTexture.active;
+   cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+   var tex=new Texture2D(1600,900,TextureFormat.RGB24,false);
+   tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();
+   File.WriteAllBytes(Path.Combine(Application.dataPath,"../FreeChecks/main-"+tick+".jpg"),tex.EncodeToJPG(96));
+   Destroy(tex);cam.targetTexture=old;RenderTexture.active=active;RenderTexture.ReleaseTemporary(rt);
+  }
+  if(tick==182){Debug.Log("MAIN PASS");Application.Quit();}
+ }
+}

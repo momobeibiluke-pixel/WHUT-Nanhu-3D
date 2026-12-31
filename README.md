@@ -1,22 +1,34 @@
-# 武汉理工大学南湖校区三维工程
+# 武汉理工大学南湖校区 · V1.0
 
-[校园鸟瞰](Reviews/2026-12-28/Campus/01-campus.jpg) · [逐栋查看](Reviews/2026-12-28/README.md) · [图书馆最新对照](Reviews/2026-12-30/Library-V35B/) · [建模进度](PROGRESS.md)
+[校园总模型](Modeling/Campus/Nanhu.blend) · [南湖图书馆](Modeling/Library/NanhuLibrary.blend) · [博学主楼](Modeling/Boxue/Boxue.blend) · [测试记录](Reviews/V1.0/) · [参考资料](References/Nanhu/)
 
-本项目用 Blender 建模，在 Unity 中整合校园场景并测试漫游。图书馆当前为 **V35-B**，已更新南北入口双扇门和阅览区家具，等待目视验收和整楼走查。
+南湖校区三维模型与图书馆漫游工程。校园总图包含道路、水体、运动场和现有建筑。橙色轮廓标记待核实高度的建筑，部分立面与室内细节按照片估算。
 
-[![南湖图书馆南入口，V35-B](Reviews/2026-12-30/Library-V35B/After/ref003.jpg)](Reviews/2026-12-30/Library-V35B/)
+| [校园鸟瞰](Reviews/V1.0/01-campus.jpg) | [南湖图书馆](Reviews/V1.0/main-14.jpg) |
+| --- | --- |
+| ![校园总图](Reviews/V1.0/01-campus.jpg) | ![图书馆南入口](Reviews/V1.0/main-14.jpg) |
 
 ## 打开工程
 
-安装 Git LFS，克隆后在仓库根目录执行 `git lfs pull`。用 Unity Hub 添加根目录，选择 **Unity 6000.3.31f1**。
+安装 Git LFS 后执行以下命令。用 **Unity Hub** 添加克隆后的仓库根目录，选择 **Unity 6000.3.31f1**。
 
-| 用途 | 入口 |
+```sh
+git lfs install
+git clone https://github.com/momobeibiluke-pixel/WHUT-Nanhu-3D.git
+cd WHUT-Nanhu-3D
+git lfs pull
+git lfs fsck
+```
+
+| 用途 | Unity 场景 |
 | --- | --- |
-| 核对校园与建筑 | [NanhuBlender27.unity](Assets/NanhuBlender27.unity) |
-| 测试漫游 | [NanhuWalk.unity](Assets/NanhuWalk.unity) |
-| 编辑 Blender 模型 | [南湖图书馆](Modeling/Library/V35B/NanhuLibrary.blend) · [博学主楼](Modeling/Boxue2/Boxue.blend) |
-| 查看第八版校园基线 | [NanhuDistrict.unity](Assets/NanhuDistrict.unity) · [建模记录](Modeling/NanhuV8/Notes.txt) |
+| 查看校园、建筑和门扇交互 | [NanhuMain](Assets/Scenes/NanhuMain.unity) |
+| 图书馆第一、第三人称漫游 | [NanhuWalk](Assets/Scenes/NanhuWalk.unity) |
+| 核对校区、白模和测绘底图 | [校区](Assets/Scenes/NanhuDistrict.unity) · [白模](Assets/Scenes/NanhuWhite.unity) · [底图](Assets/Scenes/NanhuSurvey.unity) |
 
-[建模源文件](Modeling/) · [评审记录](Reviews/) · [参考资料](References/Nanhu/) · [导出与核对工具](Tools/)
+漫游时用 WASD 移动，鼠标环视，空格跳跃，Shift 冲刺，Ctrl 切换步速。F 切换视角，L 切换天气，1 至 6 切换定位点，F6 和 F7 前往两侧步道，H 隐藏帮助，Esc 释放鼠标。
 
-部分建筑高度和细节由照片估算。素材仅供项目内部建模与核对，使用前请阅读[资料和使用范围](PROGRESS.md#资料和使用范围)。
+## 继续开发
+
+- [建模说明](Modeling/)列出 Blender 源文件、重建命令和输入数据。模型与场景更新后，用[复验脚本](Tools/verify.py)检查。
+- [阶段记录与素材使用范围](PROGRESS.md)列出 V1.0 的验收边界和旧版归档。请保留来源标注，勿将角色或第三方照片另行分发。
