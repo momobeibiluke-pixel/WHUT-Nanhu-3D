@@ -79,7 +79,7 @@
 
 1. 原版复现堵塞、余量和构件交叠，保留原版模型、角色及客户端。核查楼层、入口端头与留空后，先改中庭、四座核心梯，再改次梯与门廊。前三轮对象相交记录从 254 降至 160、144、97，对应原始表保存在 [Iterations](Iterations/)。
 2. 第一轮处理后仍发现柱脚和栏杆衔接问题。复查补齐楼板支承、顶层安全边界、幕墙角部、灯和柱脚。第七次记录仍有 23 对，最后再处理花格支承、门头和屋面收边，留下 7 对限定范围外的记录。拍摄完整终版后执行通行与独立客户端测试。
-3. 主场景 Assets/NanhuBlender27.unity 与漫游 Assets/NanhuWalk.unity 分别更新 106 处渲染网格，漫游另更新 75 处碰撞网格。原控制脚本和碰撞启用状态不变。新版模型在 V35A/NanhuLibrary.blend，Unity 网格 Library35A.asset。旧版 d8fc92a 和 WalkPlayer-Free 保留。
+3. 主场景 Assets/NanhuBlender27.unity 与漫游 Assets/NanhuWalk.unity 分别更新 106 处渲染网格，漫游另更新 75 处碰撞网格。原控制脚本和碰撞启用状态不变。新版模型在 Modeling/Library/V35A/NanhuLibrary.blend，Unity 网格 Library35A.asset。旧版 d8fc92a 和 WalkPlayer-Free 保留。
 4. 人工复核建议先看原堵点、南门两端与北平台，再走一次核心梯，确认后决定下一步。没有更新远程分支。
 
 [七个原坐标](after-priority.csv)　·　[153 处入口关系](portal-audit.csv)　·　[254 对相交记录](pair-audit.csv)　·　[分层净高](after-levels.csv)　·　[柱脚与支承](after-bearings.csv)　·　[构件接触](after-contacts.csv)　·　[花格逐片](screen-seats.csv)　·　[64 条通行](after-routes.csv)　·　[16 处临边](after-barriers.csv)　·　[802 个实走点](Walk/markers.csv)　·　[客户端日志摘录](Walk/checks.txt)　·　[交付校验值](delivery.csv)　·　[全部机位](cameras.csv)　·　[32 项记录](issues.csv)

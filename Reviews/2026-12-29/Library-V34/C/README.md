@@ -6,7 +6,7 @@
 
 |实拍|B|C|
 |---|---|---|
-|![正面](../../../../References/Nanhu/refs/03.jpg)|![B](B-public03.jpg)|![C](C-public03.jpg)|
+|![正面](../../../../References/Nanhu/refs/03.jpg)|![B](../B/B34-public03.jpg)|![C](C-public03.jpg)|
 |![西南](../../../../References/Nanhu/refs/04.jpg)|![B](B-heroSW.jpg)|![C](C-heroSW.jpg)|
 |![入口](../../../../References/Nanhu/refs/05.jpg)|![B](B-public05.jpg)|![C](C-public05.jpg)|
 
@@ -26,4 +26,4 @@
 
 [结果](results.json) · [B 记录](B.csv) · [C 记录](C.csv) · [路线](route.csv)。独立测试客户端以 1280×720 固定路线各采 987 帧，均保持接地，无侧撞。C 帧耗时中位数 3.668 ms，P95 为 4.242 ms，峰值 78.755 ms。单次离屏测试不能代表实际游玩帧率。另在 Unity 运行模式下复测三种天气的自动门往返。915 为第三人称切换检查。
 
-复拍使用独立 Unity 工程副本，按 [ReviewC](../../../../V34/ReviewC.cs.txt) 与 [机位](../../../../V34/posesC.txt)、[移轴机位](../../../../V34/heroC.txt) 分别输出 baseC、finalC，客户端按 Bench.cs.txt 采集。来源见 [实拍记录](../A/references.md) 与 [材质许可](../../../../V29/LICENSES.md)。
+复拍使用独立 Unity 工程副本，按 [ReviewC](../../../../Modeling/Library/V34/ReviewC.cs.txt) 与 [机位](../../../../Modeling/Library/V34/posesC.txt)、[移轴机位](../../../../Modeling/Library/V34/heroC.txt) 分别输出 baseC、finalC，客户端按 Bench.cs.txt 采集。来源见 [实拍记录](../A/references.md) 与 [材质许可](../../../../Modeling/Library/V29/LICENSES.md)。

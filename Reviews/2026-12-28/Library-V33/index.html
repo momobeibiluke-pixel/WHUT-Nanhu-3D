@@ -9,7 +9,7 @@ body{background:#101b25;color:#f6f1e7;font:16px system-ui;margin:3vw auto;width:
 <input type="range" id="bar" aria-label="对照分界" value="50"><script>
 const data={"A": ["core", "corner", "eastIn", "eastN", "eastOrtho", "eastS", "eZoomOrtho", "westBase", "westIn", "westN", "westOrtho", "westS", "wZoomOrtho"], "B": ["doors", "endL", "endR", "fit", "fromHall", "gate", "joint", "lowL", "lowR", "match", "photo1", "photo2", "soffit", "southOrtho", "stair"], "C": ["core", "hall", "lower", "nEast", "nHall", "nLink", "northDoor", "northOrtho", "northOver", "northSide", "northWord", "nRoom", "nWest"], "D": ["atrium", "court", "eastIn", "eSample", "front", "handrail", "middle", "northOrtho", "patio", "rail", "read", "roof", "sample", "sky", "southOrtho", "spiral", "steps", "terrace", "westIn"]},get=id=>document.getElementById(id),st=get('stage'),po=get('pose'),bar=get('bar');
 function reset(){po.replaceChildren(...data[st.value[0]].map(k=>new Option(k,k)));show()}
-function show(){let s=st.value[0],k=po.value;get('old').src=s+'/before-'+k+'.jpg';get('top').src=s+'/after-'+k+'.jpg';get('counter').textContent=(po.selectedIndex+1)+' / '+po.length}
+function show(){let s=st.value[0],k=po.value;get('old').src=(s==='D' && k==='northOrtho')?'C/after-northOrtho.jpg':s+'/before-'+k+'.jpg';get('top').src=s+'/after-'+k+'.jpg';get('counter').textContent=(po.selectedIndex+1)+' / '+po.length}
 function step(i){po.selectedIndex=(po.selectedIndex+i+po.length)%po.length;show()}
 function move(){get('top').style.clipPath='inset(0 0 0 '+bar.value+'%)';get('line').style.left=bar.value+'%'}
 bar.oninput=move;get('pair').onclick=()=>{bar.value=bar.value==0?100:0;move()};st.onchange=reset;po.onchange=show;reset()

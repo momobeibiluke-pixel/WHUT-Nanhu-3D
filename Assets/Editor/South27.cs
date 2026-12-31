@@ -8,18 +8,18 @@ public static class South27{
  [InitializeOnLoadMethod] static void Init(){EditorApplication.delayCall+=Run;}
  static void Run(){
  var sc=SceneManager.GetActiveScene();
- if(!File.Exists("V27/request")||sc.isDirty||!(sc.name=="NanhuBoxue02"||sc.name=="NanhuBlender27"))return;
- File.Delete("V27/request");
+ if(!File.Exists("Modeling/Library/V27/request")||sc.isDirty||!(sc.name=="NanhuBoxue02"||sc.name=="NanhuBlender27"))return;
+ File.Delete("Modeling/Library/V27/request");
  var t=GameObject.Find("Library V4").transform;
- string rev=File.ReadAllText("V27/rev").Trim();
+ string rev=File.ReadAllText("Modeling/Library/V27/rev").Trim();
  if(rev!="old"){
  var all=t.parent.GetComponentsInChildren<MeshFilter>(true);
-  var keys=File.ReadAllLines("V27/keys.txt");
+  var keys=File.ReadAllLines("Modeling/Library/V27/keys.txt");
  var ids=new[]{15,16,17,21,22,23,24,64,68,69,70,71,72,113,114};
  var objects=ids.ToDictionary(id=>id,id=>all.Single(a=>a.gameObject.activeInHierarchy&&a.GetComponent<MeshRenderer>().enabled&&a.sharedMesh&&a.transform.parent.name==keys[id].Split('|')[1]&&a.name==keys[id].Split('|')[2]));
 objects.Add(103,all.Single(a=>a.sharedMesh&&(a.sharedMesh.name=="BL12_103"||(a.sharedMesh.name.StartsWith("BL27")&&a.sharedMesh.name.EndsWith("_103")))&&a.gameObject.activeInHierarchy));
   int count=0;
- using(var r=new BinaryReader(File.OpenRead("V27/shell.bin"))){
+ using(var r=new BinaryReader(File.OpenRead("Modeling/Library/V27/shell.bin"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int id=r.ReadInt32(),n=r.ReadInt32();if(!objects.ContainsKey(id)){r.BaseStream.Seek(n*12,SeekOrigin.Current);continue;}
  var f=objects[id];
@@ -44,10 +44,10 @@ objects.Add(103,all.Single(a=>a.sharedMesh&&(a.sharedMesh.name=="BL12_103"||(a.s
  cam.transform.position=t.TransformPoint(pos);cam.transform.LookAt(t.TransformPoint(aim));cam.fieldOfView=new float[]{50,54,70,52,35,56,42,50,91}[j];
  var rt=RenderTexture.GetTemporary(1680,1200,24);cam.targetTexture=rt;cam.aspect=1.4f;
  if(j==0){cam.transform.rotation=t.rotation;cam.fieldOfView=2*Mathf.Atan(9.57f/18.95f)*Mathf.Rad2Deg;var pr=cam.projectionMatrix;pr.m02=.031f;pr.m12=7.98f/9.57f;cam.projectionMatrix=pr;}else cam.ResetProjectionMatrix();
- var signs=t.parent.GetComponentsInChildren<MeshFilter>(true).Where(a=>a.sharedMesh && (a.sharedMesh.name=="BL12_103" || (a.sharedMesh.name.StartsWith("BL27")&&a.sharedMesh.name.EndsWith("_103")) || (a.transform.parent.name=="Approach" && (a.name=="Paving"||a.name=="Shade")))).Select(a=>a.GetComponent<MeshRenderer>()).Where(a=>a.enabled).ToArray();try{if(j<=1)foreach(var sign in signs)sign.enabled=false;cam.Render();}finally{foreach(var sign in signs)sign.enabled=true;}RenderTexture.active=rt;var tex=new Texture2D(1680,1200,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1680,1200),0,0);tex.Apply();File.WriteAllBytes("V27/"+rev+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);}
+ var signs=t.parent.GetComponentsInChildren<MeshFilter>(true).Where(a=>a.sharedMesh && (a.sharedMesh.name=="BL12_103" || (a.sharedMesh.name.StartsWith("BL27")&&a.sharedMesh.name.EndsWith("_103")) || (a.transform.parent.name=="Approach" && (a.name=="Paving"||a.name=="Shade")))).Select(a=>a.GetComponent<MeshRenderer>()).Where(a=>a.enabled).ToArray();try{if(j<=1)foreach(var sign in signs)sign.enabled=false;cam.Render();}finally{foreach(var sign in signs)sign.enabled=true;}RenderTexture.active=rt;var tex=new Texture2D(1680,1200,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1680,1200),0,0);tex.Apply();File.WriteAllBytes("Modeling/Library/V27/"+rev+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);}
  }finally{sun.rotation=original;Object.DestroyImmediate(cam.gameObject);}
  if(rev!="old"){var sv=EditorWindow.GetWindow<SceneView>();sv.orthographic=false;sv.LookAtDirect(t.TransformPoint(new Vector3(0,14,-31)),t.rotation*Quaternion.Euler(-12,0,0),20);sv.Repaint();}
- File.AppendAllText("V27/report",rev+" rendered\n");}
+ File.AppendAllText("Modeling/Library/V27/report",rev+" rendered\n");}
 }// A
 // B
 // C

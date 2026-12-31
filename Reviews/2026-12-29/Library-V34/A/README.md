@@ -1,6 +1,6 @@
 # 图书馆 V34-A　南入口样段视觉验收
 
-[交互叠图](index.html)（在本地仓库打开） · [27 组全幅、5 组走测、10 组原像素裁图](pairs.md) · [实景登记](references.md) · [模型](../../../../V34/NanhuLibrary.blend) · [复现](../../../../V34/README.md)
+[交互叠图](index.html)（在本地仓库打开） · [27 组全幅、5 组走测、10 组原像素裁图](pairs.md) · [实景登记](references.md) · [模型](../../../../Modeling/Library/V34/NanhuLibrary.blend) · [复现](../../../../Modeling/Library/V34/README.md)
 
 以 a5451cb 和 [Issue #1](https://github.com/momobeibiluke-pixel/WHUT-Nanhu-3D/issues/1) 为准，模型及证据提交 cdb1634。南门朝向广场，从外向内看的右侧，Blender X=4 至5 m 固定玻璃跨，连同入口平台、东侧踏步及回廊端部。未向其他立面推广。旧 V34.md 的中庭楼梯未并入本次。视觉验收待用户确认。
 

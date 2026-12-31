@@ -46,7 +46,7 @@ def render(label,hi=False,campus=False,base=0):
   sc.display.light_direction=(.45,.53,-.72)
   sc.render.filepath=str(path);bpy.ops.render.render(write_still=True)
 if args[1] in ('main','both'):
- for label,path in [('Library','V27/NanhuLibrary.blend'),('Boxue','Boxue2/Boxue.blend')]:
+ for label,path in [('Library','Modeling/Library/V27/NanhuLibrary.blend'),('Boxue','Modeling/Boxue2/Boxue.blend')]:
   bpy.ops.wm.open_mainfile(filepath=str(root/path),load_ui=False)
   render(label,True)
 if args[1] in ('campus','both'):

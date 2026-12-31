@@ -2,7 +2,7 @@
 
 A 版未通过视觉验收。B 版模型及图像提交 3494261，基线 ceb500c。达到本轮走测条件，暂不扩大到其他立面。
 
-[交互对照，下载仓库后打开](index.html) · [30 组晴天全幅、5 组客户端、8 组原像素近景](pairs.md) · [独立客户端和场景记录](results.json) · [梁架测量](beams.csv) · [模型](../../../../V34/NanhuLibrary.blend)
+[交互对照，下载仓库后打开](index.html) · [30 组晴天全幅、5 组客户端、8 组原像素近景](pairs.md) · [独立客户端和场景记录](results.json) · [梁架测量](beams.csv) · [模型](../../../../Modeling/Library/V34/NanhuLibrary.blend)
 
 |实景 05|A|B|
 |---|---|---|
@@ -21,5 +21,5 @@ A 版未通过视觉验收。B 版模型及图像提交 3494261，基线 ceb500c
 
 - 依项目建模技能保留A基线、灰模、试渲、返工决定和未决问题。实景来源、授权及控制点见 [A 参考登记](../A/references.md)。本轮未引入新第三方素材。材质写在共用着色器中，按入口坐标、类别或门厅标记限制范围。
 - 主场景和漫游各替换#21、22、64，共用同一组资源。[主场景](NanhuBlender27.tsv) · [漫游](NanhuWalk.tsv)。三组由58888至59712三角形。编辑器回归六条路线及三种天气门扇往返。独立客户端同条件1280×720显式渲染，广场登阶、到门前、沿廊回望及切换视角。各987帧均接地无侧撞。A沿用同版本原始运行记录，B重新打包。帧间隔中位4.030→4.043 ms，P95为4.931→5.094 ms，包含截图时峰值83.889→85.336 ms。单次比较不足以说明稳定性能差异。
-- 从 ceb500c 的 V34/NanhuLibrary.blend 副本后台运行 V34/build.py -- B。沿用 [A 复现环境](../../../../V34/README.md)，导入 pass33 写 B，apply.py 阶段 B。测试副本用 posesB.txt 作 views33.txt，A34、B34 分别运行 Review33 及 clay32 灰模。D 标识运行 Walk33，独立客户端参数 -bench34 b34，collectB.py 读取副本。trialB 试渲和 residue 截图已归档。测试工具日志保留原类名。
+- 从 ceb500c 的 Modeling/Library/V34/NanhuLibrary.blend 副本后台运行 Modeling/Library/V34/build.py -- B。沿用 [A 复现环境](../../../../Modeling/Library/V34/README.md)，导入 pass33 写 B，apply.py 阶段 B。测试副本用 posesB.txt 作 views33.txt，A34、B34 分别运行 Review33 及 clay32 灰模。D 标识运行 Walk33，独立客户端参数 -bench34 b34，collectB.py 读取副本。trialB 试渲和 residue 截图已归档。测试工具日志保留原类名。
 - 接下来等待对支座轻重、石材亮度、玻璃反射、台座比例及木构质感的视觉判断。未扩大样段。

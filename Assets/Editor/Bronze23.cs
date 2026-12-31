@@ -8,16 +8,16 @@ public static class Bronze23{
  [InitializeOnLoadMethod] static void Init(){EditorApplication.delayCall+=Run;}
  static void Run(){
  var sc=SceneManager.GetActiveScene();
- if(!File.Exists("V23/request")||sc.isDirty||!sc.path.StartsWith("Assets/NanhuBlender")||!(sc.name=="NanhuBlender22"||sc.name=="NanhuBlender23"))return;
- File.Delete("V23/request");
+ if(!File.Exists("Modeling/Library/V23/request")||sc.isDirty||!sc.path.StartsWith("Assets/NanhuBlender")||!(sc.name=="NanhuBlender22"||sc.name=="NanhuBlender23"))return;
+ File.Delete("Modeling/Library/V23/request");
  var t=GameObject.Find("Library V4").transform;
  if(sc.name=="NanhuBlender22"){
  var all=t.parent.GetComponentsInChildren<MeshFilter>(true);
  var oldWhite=all.Single(a=>a.sharedMesh&&a.sharedMesh.name=="BL16_102").sharedMesh;
- var keys=File.ReadAllLines("V23/keys.txt");
+ var keys=File.ReadAllLines("Modeling/Library/V23/keys.txt");
  var ids=new[]{63,64,68,69,70,71,72,112};
  var objects=ids.ToDictionary(id=>id,id=>all.Single(a=>a.gameObject.activeInHierarchy&&a.sharedMesh&&a.transform.parent.name==keys[id].Split('|')[1]&&a.name==keys[id].Split('|')[2]));
- foreach(var line in File.ReadAllLines("V23/parts.tsv")){
+ foreach(var line in File.ReadAllLines("Modeling/Library/V23/parts.tsv")){
  var cols=line.Split((char)9);if(int.Parse(cols[0])<251||int.Parse(cols[0])>252)continue;var label=cols[1];var child=t.Find(label);
  if(!child){child=new GameObject(label).transform;child.SetParent(t,false);
  child.gameObject.AddComponent<MeshRenderer>().sharedMaterial=objects[int.Parse(cols[2])].GetComponent<MeshRenderer>().sharedMaterial;
@@ -27,7 +27,7 @@ public static class Bronze23{
  objects.Add(int.Parse(cols[0]),child.GetComponent<MeshFilter>());
  }
  int count=0;
- using(var r=new BinaryReader(File.OpenRead("V23/shell.bin"))){
+ using(var r=new BinaryReader(File.OpenRead("Modeling/Library/V23/shell.bin"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  int id=r.ReadInt32(),n=r.ReadInt32();if(!objects.ContainsKey(id)){r.BaseStream.Seek(n*12,SeekOrigin.Current);continue;}
  var f=objects[id];
@@ -73,7 +73,7 @@ public static class Bronze23{
  cam.transform.position=t.TransformPoint(pos);cam.transform.LookAt(t.TransformPoint(aim));cam.fieldOfView=new float[]{50,54,70,52}[j];
  var rt=RenderTexture.GetTemporary(1680,1200,24);cam.targetTexture=rt;cam.aspect=1.4f;
  if(j==0){cam.transform.rotation=t.rotation;cam.fieldOfView=2*Mathf.Atan(9.57f/18.95f)*Mathf.Rad2Deg;var pr=cam.projectionMatrix;pr.m02=.031f;pr.m12=7.98f/9.57f;cam.projectionMatrix=pr;}else cam.ResetProjectionMatrix();
- var signs=t.parent.GetComponentsInChildren<MeshFilter>(true).Where(a=>a.sharedMesh && (a.sharedMesh.name=="BL12_103" || (a.transform.parent.name=="Approach" && a.name=="Paving"))).Select(a=>a.GetComponent<MeshRenderer>()).Where(a=>a.enabled).ToArray();try{if(j<=1)foreach(var sign in signs)sign.enabled=false;cam.Render();}finally{foreach(var sign in signs)sign.enabled=true;}RenderTexture.active=rt;var tex=new Texture2D(1680,1200,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1680,1200),0,0);tex.Apply();File.WriteAllBytes("V23/view"+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);}
+ var signs=t.parent.GetComponentsInChildren<MeshFilter>(true).Where(a=>a.sharedMesh && (a.sharedMesh.name=="BL12_103" || (a.transform.parent.name=="Approach" && a.name=="Paving"))).Select(a=>a.GetComponent<MeshRenderer>()).Where(a=>a.enabled).ToArray();try{if(j<=1)foreach(var sign in signs)sign.enabled=false;cam.Render();}finally{foreach(var sign in signs)sign.enabled=true;}RenderTexture.active=rt;var tex=new Texture2D(1680,1200,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1680,1200),0,0);tex.Apply();File.WriteAllBytes("Modeling/Library/V23/view"+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);}
  }finally{sun.rotation=original;Object.DestroyImmediate(cam.gameObject);}
  var sv=EditorWindow.GetWindow<SceneView>();sv.orthographic=false;sv.LookAtDirect(t.TransformPoint(new Vector3(0,10,-28)),t.rotation*Quaternion.Euler(-10,-10,0),9);sv.Focus();sv.Repaint();Debug.Log("BRONZE23 OK");}
 }

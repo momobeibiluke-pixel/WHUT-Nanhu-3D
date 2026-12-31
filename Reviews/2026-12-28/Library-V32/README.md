@@ -1,19 +1,19 @@
 # 南湖图书馆 V32 · 从广场到门厅
 
-[20 组晴天同机位对比、14 张走查截图及 6 张侧光灰模](index.html) · [相机参数](../../../V32/views32.txt) · [连续走查记录](route.csv)
+[20 组晴天同机位对比、14 张走查截图及 6 张侧光灰模](index.html) · [相机参数](../../../Modeling/Library/V32/views32.txt) · [连续走查记录](route.csv)
 
 基线为 0b1593e，合并远程 3b24bd8 后在 Unity 6000.3.31f1 独立副本验证。未找到单独的 V31 诊断报告，按 V32 要求先对照本轮入口部位。保留 V30 字形、字距、22 mm 凹深、入口主体比例、连续檐底和既有扶手封端。
 
 |观察位置|V30|V32|
 |---|---|---|
-|原图一 · 馆名|![原](before-photo1.jpg)|![新](after-photo1.jpg)|
-|原图二 · 侧壁与檐底|![原](before-photo2.jpg)|![新](after-photo2.jpg)|
+|原图一 · 馆名|![原](../Library-V30/after-photo1.jpg)|![新](after-photo1.jpg)|
+|原图二 · 侧壁与檐底|![原](../Library-V30/after-photo2.jpg)|![新](after-photo2.jpg)|
 |玻璃门拉手|![原](before-handle.jpg)|![新](after-handle.jpg)|
 |门槛|![原](before-sill.jpg)|![新](after-sill.jpg)|
 |幕墙嵌装|![原](before-mullion.jpg)|![新](after-mullion.jpg)|
 |支座|![原](before-foot.jpg)|![新](after-foot.jpg)|
 |踏步|![原](before-nose.jpg)|![新](after-nose.jpg)|
-|梁端|![原](before-joint.jpg)|![新](after-joint.jpg)|
+|梁端|![原](../Library-V30/after-joint.jpg)|![新](after-joint.jpg)|
 |栏杆|![原](before-rail.jpg)|![新](after-rail.jpg)|
 
 ## 证据和判断
@@ -39,6 +39,6 @@
 
 ## 复现
 
-从 0b1593e 创建独立 Unity 副本。先用 V32/Review32.cs.txt 去掉 .txt 放进 Assets/Editor，复制 V32/views32.txt 到副本根目录。运行 Review32.Run 并传 -check32 生成 before。全程使用可渲染的 batchmode。
+从 0b1593e 创建独立 Unity 副本。先用 Modeling/Library/V32/Review32.cs.txt 去掉 .txt 放进 Assets/Editor，复制 Modeling/Library/V32/views32.txt 到副本根目录。运行 Review32.Run 并传 -check32 生成 before。全程使用可渲染的 batchmode。
 
-仓库根目录用 Blender 5.2.6 后台加载 V30/NanhuLibrary.blend，执行 V32/build.py，依赖沿用 [V30 配置](../Library-V30/README.md)。样段使用 -- --sample 和独立副本标记 clay32。正式版从干净基线执行，复制本次更新的运行时代码及着色器、V32/mesh.bin 为 mesh32.bin、V30/keys30.txt 和 V27/parts.tsv 到相应位置。将 V32 的 Import32 和 Walk32 脚本同样放进副本 Editor，运行 Import32.Run。退出后用 python V32/apply.py 副本路径更新场景，复跑 Review32.Run -check32 和 Walk32.Run -roundtrip32。V32/review.py 从 .git/ReviewUnity/shots32 读取结果，需要 Pillow 和样段灰模截图。
+仓库根目录用 Blender 5.2.6 后台加载 Modeling/Library/V30/NanhuLibrary.blend，执行 Modeling/Library/V32/build.py，依赖沿用 [V30 配置](../Library-V30/README.md)。样段使用 -- --sample 和独立副本标记 clay32。正式版从干净基线执行，复制本次更新的运行时代码及着色器、Modeling/Library/V32/mesh.bin 为 mesh32.bin、Modeling/Library/V30/keys30.txt 和 Modeling/Library/V27/parts.tsv 到相应位置。将 V32 的 Import32 和 Walk32 脚本同样放进副本 Editor，运行 Import32.Run。退出后用 python Modeling/Library/V32/apply.py 副本路径更新场景，复跑 Review32.Run -check32 和 Walk32.Run -roundtrip32。Modeling/Library/V32/review.py 从 .git/ReviewUnity/shots32 读取结果，需要 Pillow 和样段灰模截图。

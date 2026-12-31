@@ -30,11 +30,11 @@
 |book|![D](D-book.jpg)|![E](E-book.jpg)|
 |cross|![D](D-cross.jpg)|![E](E-cross.jpg)|
 |trees|![D](D-trees.jpg)|![E](E-trees.jpg)|
-|150|![D](D-150.jpg)|![E](E-150.jpg)|
-|615|![D](D-615.jpg)|![E](E-615.jpg)|
-|778|![D](D-778.jpg)|![E](E-778.jpg)|
-|915|![D](D-915.jpg)|![E](E-915.jpg)|
-|1000|![D](D-1000.jpg)|![E](E-1000.jpg)|
+|150|![D](../D/D-150.jpg)|![E](E-150.jpg)|
+|615|![D](../D/D-615.jpg)|![E](E-615.jpg)|
+|778|![D](../D/D-778.jpg)|![E](E-778.jpg)|
+|915|![D](../D/D-915.jpg)|![E](E-915.jpg)|
+|1000|![D](../D/D-1000.jpg)|![E](E-1000.jpg)|
 
 ### westLeaf · 原像素近看
 ![局部](crop-westLeaf.png)

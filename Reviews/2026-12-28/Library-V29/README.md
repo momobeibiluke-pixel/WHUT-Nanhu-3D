@@ -1,6 +1,6 @@
 # 图书馆 V29 · 视觉评审
 
-基线 050a1b8。保留 [V28 模型](../../../V28/NanhuLibrary.blend) 与既有场景。优先看同机位下白色格栅、入口梁头、台阶和湿地反光。所有图均为 Unity 实际截图，1920 × 1080。点击可看大图。
+基线 050a1b8。保留 [V28 模型](../../../Modeling/Library/V28/NanhuLibrary.blend) 与既有场景。优先看同机位下白色格栅、入口梁头、台阶和湿地反光。所有图均为 Unity 实际截图，1920 × 1080。点击可看大图。
 
 ## 操作
 
@@ -48,7 +48,7 @@ Windows，Unity 6000.3.31f1，内置管线，Gamma，Direct3D 12，RTX 5060 Lapt
 
 ### 读数边界
 
-[采样脚本](../../../V29/Review29.cs.txt) 在编辑器 Play 批处理下预热 15 帧，记录接下来的 30 帧墙钟时间，以均值换算 FPS。三角面和 Draw Calls 为自动渲染的末帧计数，含场景与额外渲染通道。另取 30 次 Camera.Render 加单像素同步回读的时间，原始毫秒序列在各行链接内。图形内存为 Unity Profiler 的图形驱动分配量，未取得独显物理驻留量或峰值。数据仅代表该设备和短时测试，不能外推为独立发行版或全校漫游的稳定帧率。
+[采样脚本](../../../Modeling/Library/V29/Review29.cs.txt) 在编辑器 Play 批处理下预热 15 帧，记录接下来的 30 帧墙钟时间，以均值换算 FPS。三角面和 Draw Calls 为自动渲染的末帧计数，含场景与额外渲染通道。另取 30 次 Camera.Render 加单像素同步回读的时间，原始毫秒序列在各行链接内。图形内存为 Unity Profiler 的图形驱动分配量，未取得独显物理驻留量或峰值。数据仅代表该设备和短时测试，不能外推为独立发行版或全校漫游的稳定帧率。
 
 正面晴天比 V28 多约 0.32 ms，雨夜增加平面倒影通道，较晴天多约 3.04 ms。第一人称在门廊内关闭室外倒影和贴脸雨丝，测试数值与全景不同。V28/V29 保持建筑几何，场景三角面计数变化同时受阴影通道、相机剔除、植被与镜像影响。
 
@@ -58,7 +58,7 @@ Windows，Unity 6000.3.31f1，内置管线，Gamma，Direct3D 12，RTX 5060 Lapt
 - 玻璃在运行时按外窗、入口、门扇切换实例。入口按局部坐标识别正面，门扇最后绘制。以菲涅耳、探针反射、蓝灰透色和分区暖窗近似日夜光线。间接光用三色环境光近似，128 像素实时反射探针随天气刷新。叠加深度邻域接触阴影、轻量分级和低分辨率亮部扩散。未烘焙 GI，未逐块验证所有透视角度，暖窗分布为视觉模拟。
 - 广场和花台增加 8 个树池，固定种子改变树高、分枝和冠幅。叶丛共享两级网格和 GPU 实例化材质。树位和品种为参考实拍的近似，树池无新增碰撞。运行时太阳、雾、天空、探针随天气变化，其他楼也受全局天气影响，本轮没有替换其他楼资产。
 - 雨夜在广场附近使用 640 × 360 平面反射、动态波纹、屏幕雨丝和轻雾。镜像和屋檐遮雨按区域近似，未模拟排水、雨滴物理碰撞或逐窗真实室内照明。下一步可降低雨夜远景倒影刷新频率，并检查更多门廊侧视和遮雨边界。
-- [许可与来源](../../../V29/LICENSES.md) · [运行时控制](../../../Assets/V29/NanhuVisual29.cs) · [植被生成](../../../Assets/V29/Garden29.cs) · [着色器和材质资源](../../../Assets/V29/Resources/NH29/)
+- [许可与来源](../../../Modeling/Library/V29/LICENSES.md) · [运行时控制](../../../Assets/V29/NanhuVisual29.cs) · [植被生成](../../../Assets/V29/Garden29.cs) · [着色器和材质资源](../../../Assets/V29/Resources/NH29/)
 
 ## 运行与通行复核
 
@@ -68,4 +68,4 @@ Windows，Unity 6000.3.31f1，内置管线，Gamma，Direct3D 12，RTX 5060 Lapt
 
 三轮均由原 CharacterController 沿门中线从 z=-32 m 走至 -22.28 m 后退回，进出时左右门扇移至 ±1.96 m，内外停留时均关闭。每轮 86 个记录点，首帧定位后均接地，未记录侧碰。另执行项目已有的 -walktest，角色定位、前行和入馆通过。旧自测在更深处 z=-13.54 m 仍记录到 Brass 碰撞，未改动。未验证斜向拥挤、角色换装或所有楼层。
 
-在隔离 Unity 工程将 [Review29.cs.txt](../../../V29/Review29.cs.txt)、[Walk29.cs.txt](../../../V29/Walk29.cs.txt)、[Controls29.cs.txt](../../../V29/Controls29.cs.txt) 去掉 .txt 放入 Assets/Editor。带图形设备执行 -batchmode -executeMethod Review29.Run -check29，追加 -tour29 测漫游。V28 只复制 Review29。另用 -executeMethod Walk29.Run -roundtrip29 和 -executeMethod Controls29.Run -walktest 分别复核。测试自动退出，勿加 -quit。截图输出到 shots29，旧自测写入工程同级 Walk，须在隔离副本运行。
+在隔离 Unity 工程将 [Review29.cs.txt](../../../Modeling/Library/V29/Review29.cs.txt)、[Walk29.cs.txt](../../../Modeling/Library/V29/Walk29.cs.txt)、[Controls29.cs.txt](../../../Modeling/Library/V29/Controls29.cs.txt) 去掉 .txt 放入 Assets/Editor。带图形设备执行 -batchmode -executeMethod Review29.Run -check29，追加 -tour29 测漫游。V28 只复制 Review29。另用 -executeMethod Walk29.Run -roundtrip29 和 -executeMethod Controls29.Run -walktest 分别复核。测试自动退出，勿加 -quit。截图输出到 shots29，旧自测写入工程同级 Walk，须在隔离副本运行。

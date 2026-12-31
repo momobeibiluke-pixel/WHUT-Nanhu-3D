@@ -1,6 +1,6 @@
 # 南湖图书馆 V30 ｜ 构件连接复查
 
-[打开 40 组前后对比，点击查看原图](index.html) · [修复前数据](before.csv) · [修复后数据](after.csv) · [相机参数](../../../V30/views30.txt)
+[打开 40 组前后对比，点击查看原图](index.html) · [修复前数据](before.csv) · [修复后数据](after.csv) · [相机参数](../../../Modeling/Library/V30/views30.txt)
 
 |复现机位|V29 修复前|V30 修复后|
 |---|---|---|
@@ -31,6 +31,6 @@
 
 ## 复现
 
-基线为本地分支 archive/library-v29 的 68e2e0b。在独立副本根目录以 Blender 后台加载 V28/NanhuLibrary.blend，运行 V30/build.py。Blender Python 3.13 依赖 shapely 2.1.2 和 manifold3d 4.0.0，分别装入 .git/v28deps 和 .git/v30deps。对生成的 V30/NanhuLibrary.blend 运行 V30/verify.py。
+基线为本地分支 archive/library-v29 的 68e2e0b。在独立副本根目录以 Blender 后台加载 Modeling/Library/V28/NanhuLibrary.blend，运行 Modeling/Library/V30/build.py。Blender Python 3.13 依赖 shapely 2.1.2 和 manifold3d 4.0.0，分别装入 .git/v28deps 和 .git/v30deps。对生成的 Modeling/Library/V30/NanhuLibrary.blend 运行 Modeling/Library/V30/verify.py。
 
-Unity 复测使用基线场景副本。将 V30 下三个 .cs.txt 去掉 .txt 放入副本 Assets/Editor，复制 keys30.txt、views30.txt、V27/parts.tsv 到副本根目录，mesh.bin 复制为 mesh30.bin。先执行 Review30.Run -check30 采集旧图，再执行 Import30.Run，退出编辑器后运行 python V30/apply.py 副本路径，重复拍摄。执行 Walk30.Run -roundtrip30 检查门厅。V30/review.py 从 .git/ReviewUnity/shots30 整理原图，需要 Pillow。
+Unity 复测使用基线场景副本。将 V30 下三个 .cs.txt 去掉 .txt 放入副本 Assets/Editor，复制 keys30.txt、views30.txt、Modeling/Library/V27/parts.tsv 到副本根目录，mesh.bin 复制为 mesh30.bin。先执行 Review30.Run -check30 采集旧图，再执行 Import30.Run，退出编辑器后运行 python Modeling/Library/V30/apply.py 副本路径，重复拍摄。执行 Walk30.Run -roundtrip30 检查门厅。Modeling/Library/V30/review.py 从 .git/ReviewUnity/shots30 整理原图，需要 Pillow。

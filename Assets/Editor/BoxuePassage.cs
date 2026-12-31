@@ -10,8 +10,8 @@ public static class BoxuePassage{
  static Vector3 origin=q*new Vector3(20.64f,0,343.58f);
  static void Run(){
  var sc=SceneManager.GetActiveScene();
- if(!File.Exists("Boxue2/request")||sc.isDirty||!(sc.name=="NanhuBoxue02"||sc.name=="NanhuBoxue01"))return;
- string rev=File.ReadAllText("Boxue2/request").Trim();File.Delete("Boxue2/request");
+ if(!File.Exists("Modeling/Boxue2/request")||sc.isDirty||!(sc.name=="NanhuBoxue02"||sc.name=="NanhuBoxue01"))return;
+ string rev=File.ReadAllText("Modeling/Boxue2/request").Trim();File.Delete("Modeling/Boxue2/request");
  var old=Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Single(t=>t.name.StartsWith("NH-W240370956 "));
  if(rev=="A")Render("old");
  var prev=GameObject.Find("Boxue refined");
@@ -23,7 +23,7 @@ public static class BoxuePassage{
  foreach(var m in old.GetComponentsInChildren<MeshRenderer>())m.enabled=false;
  var t=new GameObject("Boxue refined").transform;t.SetParent(old,false);t.SetPositionAndRotation(origin,q);
  string dir="Assets/Boxue02"+rev;AssetDatabase.CreateFolder("Assets","Boxue02"+rev);
- using(var r=new BinaryReader(File.OpenRead("Boxue2/mesh.bin"))){
+ using(var r=new BinaryReader(File.OpenRead("Modeling/Boxue2/mesh.bin"))){
  while(r.BaseStream.Position<r.BaseStream.Length){
  string Read(int n)=>System.Text.Encoding.ASCII.GetString(r.ReadBytes(n)).TrimEnd('\0');
  var key=Read(16);var hex=Read(8);int n=r.ReadInt32();
@@ -41,10 +41,10 @@ public static class BoxuePassage{
  for(int x=-5;x<=5;x++)for(int h=1;h<=15;h++)
  foreach(var hit in Physics.RaycastAll(origin+q*new Vector3(x,h,32),q*Vector3.forward,31))
  if(hit.transform.IsChildOf(old))blocked++;
- File.AppendAllText("Boxue2/report.txt","165 passage rays, blocked "+blocked+"\n");
+ File.AppendAllText("Modeling/Boxue2/report.txt","165 passage rays, blocked "+blocked+"\n");
  Render(rev);
  var sv=EditorWindow.GetWindow<SceneView>();sv.orthographic=false;sv.LookAtDirect(origin+q*new Vector3(0,13,15),q*Quaternion.Euler(3,0,0),94);sv.Repaint();
- File.AppendAllText("Boxue2/report.txt",rev+" "+t.childCount+" "+t.position+" "+t.rotation.eulerAngles+" "+t.lossyScale+"\n");
+ File.AppendAllText("Modeling/Boxue2/report.txt",rev+" "+t.childCount+" "+t.position+" "+t.rotation.eulerAngles+" "+t.lossyScale+"\n");
  }
  static void Render(string rev){
  var cam=Object.Instantiate(GameObject.Find("Campus").GetComponent<Camera>());cam.orthographic=false;cam.ResetProjectionMatrix();cam.backgroundColor=new Color(.59f,.72f,.8f);
@@ -59,7 +59,7 @@ public static class BoxuePassage{
  cam.transform.position=origin+q*p;cam.transform.LookAt(origin+q*target);cam.fieldOfView=new float[]{36,49,44,49,62,51,61,61,44}[j];
  sun.rotation=q*Quaternion.Euler(41,j==4?155:27,0);
  cam.ResetProjectionMatrix();var rt=RenderTexture.GetTemporary(1920,1024,24);cam.targetTexture=rt;cam.aspect=1.875f;
- cam.Render();RenderTexture.active=rt;var tex=new Texture2D(1920,1024,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1920,1024),0,0);tex.Apply();File.WriteAllBytes("Boxue2/"+rev+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);}}finally{foreach(var m in nr)m.forceRenderingOff=false;}
+ cam.Render();RenderTexture.active=rt;var tex=new Texture2D(1920,1024,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1920,1024),0,0);tex.Apply();File.WriteAllBytes("Modeling/Boxue2/"+rev+j+".jpg",tex.EncodeToJPG(97));cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);}}finally{foreach(var m in nr)m.forceRenderingOff=false;}
  }finally{sun.rotation=original;QualitySettings.shadowDistance=sd;Object.DestroyImmediate(cam.gameObject);}
  }
 }

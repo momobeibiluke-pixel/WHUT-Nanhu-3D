@@ -3,7 +3,7 @@
 |机位|前 · C|后 · D|
 |---|---|---|
 |southOrtho|![前](before-southOrtho.jpg)|![后](after-southOrtho.jpg)|
-|northOrtho|![前](before-northOrtho.jpg)|![后](after-northOrtho.jpg)|
+|northOrtho|![前](../C/after-northOrtho.jpg)|![后](after-northOrtho.jpg)|
 |steps|![前](before-steps.jpg)|![后](after-steps.jpg)|
 |middle|![前](before-middle.jpg)|![后](after-middle.jpg)|
 |spiral|![前](before-spiral.jpg)|![后](after-spiral.jpg)|

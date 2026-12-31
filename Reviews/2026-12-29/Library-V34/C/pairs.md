@@ -25,8 +25,8 @@
 |joint|![B](B-joint.jpg)|![C](C-joint.jpg)|
 |gate|![B](B-gate.jpg)|![C](C-gate.jpg)|
 |bay|![B](B-bay.jpg)|![C](C-bay.jpg)|
-|oblique|![B](B-oblique.jpg)|![C](C-oblique.jpg)|
-|public03|![B](B-public03.jpg)|![C](C-public03.jpg)|
+|oblique|![B](../B/B34-oblique.jpg)|![C](C-oblique.jpg)|
+|public03|![B](../B/B34-public03.jpg)|![C](C-public03.jpg)|
 |public05|![B](B-public05.jpg)|![C](C-public05.jpg)|
 |bracket|![B](B-bracket.jpg)|![C](C-bracket.jpg)|
 |oak|![B](B-oak.jpg)|![C](C-oak.jpg)|
