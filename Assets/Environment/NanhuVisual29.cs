@@ -218,6 +218,13 @@ public sealed partial class NanhuVisual29:MonoBehaviour{
  }
  void OnRenderImage(RenderTexture source,RenderTexture dest){
   if(!grade){Graphics.Blit(source,dest);return;}
+  if(Weather==0){Graphics.Blit(source,dest,grade,1);return;}
+  Vector4 center=Vector4.zero;
+  if(walk&&walk.skin.enabled&&walk.skin.shadowCastingMode!=ShadowCastingMode.ShadowsOnly){
+   center=walk.transform.position+Vector3.up*.82f;
+   center.w=1;
+  }
+  grade.SetVector("_WalkCenter",center);
   var glow=RenderTexture.GetTemporary(Mathf.Max(1,source.width/6),Mathf.Max(1,source.height/6),0);
   Graphics.Blit(source,glow,grade,0);grade.SetTexture("_Halo",glow);Graphics.Blit(source,dest,grade,1);RenderTexture.ReleaseTemporary(glow);
  }

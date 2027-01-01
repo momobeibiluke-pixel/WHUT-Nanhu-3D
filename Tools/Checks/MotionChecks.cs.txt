@@ -19,11 +19,92 @@ public class MotionChecks:MonoBehaviour{
  File.WriteAllBytes(Path.Combine(folder,key+".jpg"),img.EncodeToJPG(96));Destroy(img);
  cam.targetTexture=null;RenderTexture.active=null;RenderTexture.ReleaseTemporary(rt);
  }
- Transform hair,skirt,hand,other;Quaternion h0,q0;
+ // Same frame, same shadows. Only the avatar's colour/depth contribution varies.
+ // Sample the background 2..12 pixels outside both sides of the head.
+ const int Width=896,Height=1056;
+ static int Delta(Color32[] a,Color32[] b,int i){
+  return Mathf.Max(Mathf.Abs(a[i].r-b[i].r),Mathf.Max(Mathf.Abs(a[i].g-b[i].g),Mathf.Abs(a[i].b-b[i].b)));
+ }
+ void Silhouette(int weather){
+  var t=w.transform;
+  var rot=t.rotation*Quaternion.Euler(25,0,0);
+  var savedFov=cam.fieldOfView;
+  var saved=RenderTexture.active;
+  var prior=cam.targetTexture;
+  var casting=w.skin.shadowCastingMode;
+  var rt=RenderTexture.GetTemporary(Width,Height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,2);
+  var img=new Texture2D(Width,Height,TextureFormat.RGB24,false);
+  Color32[] Read(){
+   cam.Render();
+   RenderTexture.active=rt;
+   img.ReadPixels(new Rect(0,0,Width,Height),0,0);
+   img.Apply();
+   return img.GetPixels32();
+  }
+  try{
+   cam.transform.SetPositionAndRotation(t.position+Vector3.up*.845f+rot*Vector3.back*2.59f,rot);
+   cam.fieldOfView=44;
+   cam.targetTexture=rt;
+   var shown=Read();
+   File.WriteAllBytes(Path.Combine(folder,"silhouette-"+weather+".png"),img.EncodeToPNG());
+   w.skin.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+   var empty=Read();
+   int count=0,outliers=0,sum=0;
+   for(int y=240;y<372;y++){
+    int row=(Height-1-y)*Width;
+    int left=Width,right=-1;
+    for(int x=0;x<Width;x++){
+     if(Delta(shown,empty,row+x)<=46)continue;
+     left=Mathf.Min(left,x);
+     right=x;
+    }
+    if(right-left<120||left<12||right>=Width-12)continue;
+    for(int offset=2;offset<=12;offset++){
+     int l=Delta(shown,empty,row+left-offset),r=Delta(shown,empty,row+right+offset);
+     count+=2;
+     sum+=l+r;
+     if(l>3)outliers++;
+     if(r>3)outliers++;
+    }
+   }
+   File.AppendAllText(Path.Combine(folder,"silhouette.csv"),$"{weather},{count},{sum},{outliers}\n");
+  }finally{
+   cam.fieldOfView=savedFov;
+   w.skin.shadowCastingMode=casting;
+   cam.targetTexture=prior;
+   RenderTexture.active=saved;
+   RenderTexture.ReleaseTemporary(rt);
+   Destroy(img);
+  }
+ }
+ Transform hair,skirt,hand,other,tip,index,pinky,elbow;Quaternion h0,q0;
+ StreamWriter gesture;
  void LateUpdate(){
  int f=++frame;
  var t=w.transform;var hall=w.hall;
- if(f==1)foreach(var b in w.skin.bones){if(b.name=="手首.R")hand=b;if(b.name=="手首.L")other=b;if(b.name=="Hair_2_2"){hair=b;h0=b.localRotation;}if(b.name=="Q_0_0"){skirt=b;q0=b.localRotation;}}
+ if(f==1){
+  File.WriteAllText(Path.Combine(folder,"silhouette.csv"),"weather,samples,totalDelta,overThree\n");
+  gesture=new StreamWriter(Path.Combine(folder,"greeting.csv"));
+  gesture.WriteLine("frame,tilt,palmFacing,elbowY,tipX,tipY");
+  foreach(var b in w.skin.bones){
+   if(b.name=="手首.R")hand=b;
+   if(b.name=="手首.L")other=b;
+   if(b.name=="Hair_2_2"){hair=b;h0=b.localRotation;}
+   if(b.name=="Q_0_0"){skirt=b;q0=b.localRotation;}
+   if(b.name=="ひじD.R")elbow=b;
+   if(b.name=="中指先.R")tip=b;
+   if(b.name=="人指１.R")index=b;
+   if(b.name=="小指１.R")pinky=b;
+  }
+ }
+ if(f==12||f==16||f==20)Silhouette((f-12)/4);
+ if(f==13||f==17||f==21)cam.GetComponent<NanhuVisual29>().SetWeather(((f-13)/4+1)%3);
+ if(f>=263&&f<=380){
+  var axis=t.InverseTransformDirection(tip.position-hand.position);
+  var normal=Vector3.Cross(tip.position-hand.position,index.position-pinky.position).normalized;
+  var p=t.InverseTransformPoint(tip.position);
+  gesture.WriteLine($"{f},{Mathf.Atan2(axis.x,axis.y)*Mathf.Rad2Deg:F2},{Vector3.Dot(t.forward,normal):F3},{t.InverseTransformPoint(elbow.position).y:F4},{p.x:F4},{p.y:F4}");
+ }
  if(f==5||f==6||f==7){
  var a=f==5?new Vector3(1,7,135):f==6?new Vector3(25,18,99):new Vector3(0,1.65f,-125);
  Shot(hall.TransformPoint(a),hall.TransformPoint(f==7?new Vector3(0,1.65f,-33):new Vector3(0,4,55)),f==7?21.9f:32,"view"+f,1280,720);}
@@ -34,11 +115,11 @@ public class MotionChecks:MonoBehaviour{
  Vector3 right=t.InverseTransformPoint(hand.position),left=t.InverseTransformPoint(other.position);
  float clearance=Physics.Raycast(t.position+Vector3.up*.3f,Vector3.down,out var hit,2,1<<28)?t.position.y+lo-hit.point.y:99;
  stats.WriteLine($"{f},{hall.InverseTransformPoint(t.position).y:F4},{lo:F4},{hi:F4},{Quaternion.Angle(h0,hair.localRotation):F3},{Quaternion.Angle(q0,skirt.localRotation):F3},{right.x:F4},{left.x:F4},{right.y:F4},{clearance:F4}");
- if(f==20||f==58||f==98||f==106||f==114||f==123||f==132||f==138||f==162||f==198||f==286||f==402||f==516){
+ if(f==20||f==58||f==98||f==106||f==114||f==123||f==132||f==138||f==162||f==198||f==286||f==289||f==306||f==321||f==402||f==516){
  var center=t.position+Vector3.up*.81f;
  Shot(center+t.rotation*new Vector3(1.1f,.14f,2.7f),center,35,"front"+f);
  Shot(center+t.rotation*new Vector3(-2.9f,.18f,-.4f),center,35,"side"+f);
  Shot(center+t.rotation*new Vector3(.4f,.24f,-2.85f),center,35,"back"+f);}
- if(f==555){stats.Close();Debug.Log("Motion done");Application.Quit();}
+ if(f==555){gesture.Close();stats.Close();Debug.Log("Motion done");Application.Quit();}
  }
 }

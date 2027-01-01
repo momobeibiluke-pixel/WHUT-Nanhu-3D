@@ -26,6 +26,7 @@ public partial class NanhuWalk {
         for(int i=0;i<2;i++)
             restAnkle[i] = transform.InverseTransformPoint(bones[Ankle[i]].position).y - model.localPosition.y;
         for(int j=0;j<panels.Length;j++) panels[j]="Q_0_"+j;
+        BindGreeting();
         // The FBX includes terminal markers. Only rotate joints with a child.
         foreach(var b in skin.bones) {
             if(b.parent!=bones["頭"] || !b.name.Contains("Hair") || !b.name.Contains("_0_")) continue;
@@ -77,11 +78,14 @@ public partial class NanhuWalk {
             if(Input.GetKeyDown(KeyCode.C)) StartGesture(3);
         }
         gestureTime+=dt;
-        float duration=gesture==1?1.65f:1.4f;
-        if(inFlight||blend>.1f||cancel<1) cancel=Mathf.Max(0,cancel-dt*10);
+        float duration=gesture==1?WaveDuration:1.4f;
+        // A raised, forward-facing palm has farther to travel than the
+        // resting arms. Start blending immediately, even during take-off.
+        if(inFlight||blend>.1f||cancel<1) cancel=Mathf.Max(0,cancel-dt*(gesture==1?4.5f:10));
         if(gestureTime>=duration||cancel<=0) gesture=0;
         float env=cancel*Mathf.SmoothStep(0,1,Mathf.Min(gestureTime,duration-gestureTime)/.32f);
-        float wave=gesture==1?env:0, bow=gesture==2?env:0, cheer=gesture==3?env:0;
+        float wave=gesture==1?Mathf.SmoothStep(0,1,cancel)*WaveWeight(gestureTime):0;
+        float bow=gesture==2?env:0, cheer=gesture==3?env:0;
         float heading=transform.eulerAngles.y;
         float rate=Mathf.DeltaAngle(lastHeading,heading)/Mathf.Max(.001f,dt);
         lastHeading=heading;
@@ -92,8 +96,9 @@ public partial class NanhuWalk {
         float step=Mathf.Sin(phase)*gait;
         float breath=Mathf.Sin(clock*2.35f);
         float lean=(3+4*run)*gait+5*tuck+7*land+bow*24+breath*.8f;
-        Rotate("上半身",lean,step*4-wave*5,-turn*5);
-        Rotate("頭", -lean*.58f+bow*16-5*cheer,-step*3+turn*9,breath*1.35f+wave*5);
+        Rotate("上半身",lean+wave*2,step*4-wave*5,-turn*5+wave*1.6f);
+        Rotate("肩D.R",0,0,9*wave);
+        Rotate("頭", -lean*.58f+bow*16-5*cheer,-step*3+turn*9,breath*1.35f+wave*(4+1.5f*WaveBeat(gestureTime-.06f)));
         float ankleMin=1;
         for(int i=0;i<2;i++){
             int k=i==0?1:-1;
@@ -108,17 +113,16 @@ public partial class NanhuWalk {
             ankleMin=Mathf.Min(ankleMin,transform.InverseTransformPoint(bones[Ankle[i]].position).y-model.localPosition.y-restAnkle[i]);
 
             // Arms start 35 degrees below horizontal. Keep elbows outside the flared hem.
-            float hello=i==0?wave:0;
             float armX=k*step*(23+run*9)-air*(9+k*10)-land*11;
-            float spread=-15+air*20+land*7+hello*53+cheer*(72+5*Mathf.Sin(gestureTime*12));
+            float spread=-15+air*20+land*7+cheer*(72+5*Mathf.Sin(gestureTime*12));
             // Keep the raised sleeve in front of the side braid. Fold forward at a wall.
-            float forward=24*hello+31*cheer;
+            float forward=31*cheer;
             if((air>0 || env>0) && Physics.SphereCast(transform.position+Vector3.up*.82f,.105f,
                 transform.right*k,out var wall,.43f,Solid,QueryTriggerInteraction.Ignore))
                 forward+=Mathf.Clamp01((.43f-wall.distance)/.25f)*50;
             Rotate(Arm[i],armX,-k*forward,k*spread);
-            Rotate(Elbow[i],-12-run*17-12*air,k*2,k*(hello*(60+13*Mathf.Sin(gestureTime*15))+cheer*15));
-            Rotate(Wrist[i],0,0,k*(hello*19*Mathf.Sin(gestureTime*15)+cheer*7));
+            Rotate(Elbow[i],-12-run*17-12*air,k*2,k*cheer*15);
+            Rotate(Wrist[i],0,0,k*cheer*7);
         }
         // Ground from the lower boot, preserving vertical travel from the capsule.
         float sole=Mathf.Clamp(-ankleMin,-.058f,.026f);
@@ -136,6 +140,7 @@ public partial class NanhuWalk {
         }
         HairMotion(dt,land,step,breath);
         if(blink>=0) skin.SetBlendShapeWeight(blink,100*Mathf.Max(bow,Mathf.Clamp01(1-Mathf.Abs(clock%3.65f-3.48f)*12)));
+        PoseGreeting(wave);
     }
 
     void HairMotion(float dt,float land,float step,float breath) {

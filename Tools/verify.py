@@ -51,6 +51,24 @@ def validate(project):
     require(all(-.001 <= frames[i]['clearance'] < 1.2 for i in range(12,151)), 'Lobby floor clearance')
     require(frames[286]['handHeight']>.92 and frames[402]['top']<frames[20]['top']-.03
             and frames[516]['handHeight']>.95, 'Standing gestures')
+    with (project/'motion-results/greeting.csv').open(encoding='utf-8-sig') as stream:
+        greeting = {int(row['frame']): {key:float(value) for key,value in row.items()}
+                    for row in csv.DictReader(stream)}
+    require(len(greeting)==118, 'Incomplete greeting capture')
+    require(all(greeting[i]['palmFacing']>.85 and greeting[i]['tipX']>.34
+                and greeting[i]['tipY']>frames[i]['handHeight']+.10
+                and greeting[i]['elbowY']<frames[i]['handHeight']-.085
+                for i in range(289,356)), 'Hand must face forward and clear the braid')
+    for peak, trough in [(289,306),(321,338)]:
+        require(greeting[peak]['tilt']-greeting[trough]['tilt']>16, 'Missing wrist sweep')
+    require(abs(greeting[380]['tilt']-greeting[263]['tilt'])<2, 'Hand did not return to rest')
+    with (project/'motion-results/silhouette.csv').open(encoding='utf-8-sig') as stream:
+        contours = list(csv.DictReader(stream))
+    require([int(row['weather']) for row in contours]==[0,1,2], 'Missing lighting captures')
+    for row in contours:
+        n = int(row['samples'])
+        require(n>=2200 and int(row['totalDelta'])<n and int(row['overThree'])<.05*n,
+                f"Excess light on background around the player in weather {row['weather']}")
     expected = json.loads((EVIDENCE/'baseline.json').read_text('utf8'))
     for name, digest in expected.items():
         if name.endswith('.deps'):

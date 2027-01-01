@@ -2,6 +2,10 @@
 
 2026-12-31 · [阶段复验](Reviews/V1.0/) · [建模与复现](Modeling/) · [整合前快照](https://github.com/momobeibiluke-pixel/WHUT-Nanhu-3D/tree/420ed7147a8a665ad58b25f372841a53e030f859)
 
+## 人物光影和招手
+
+从本地提交 4fc63a0 继续。修复人物外侧的屏幕空间遮蔽断层与夜间泛光，重做 Z 键招手。保留 V1.0 和北广场静态基线。见[动作参考、测试和局限](Reviews/PlazaMotion/Greeting.md)。
+
 ## 北广场与角色动作更新
 
 以 V1.0 标签 d4da0e0 为回退点。已按北广场实景移除背墙旧字，更新校园总图、两个 Unity 场景和漫游动作。保留原角色 FBX、南入口馆名和整合基线。看[复验与限制](Reviews/PlazaMotion/)及[动作脚本](Assets/Scripts/NanhuMotion.cs)。后续若取得北广场测量或正对石牌的近照，复核石牌距离、字形和尺寸。若发现其他穿模，请记录定位点、面向、动作与帧。

@@ -2,6 +2,8 @@
 
 基于 V1.0（d4da0e0）。保留[整合基线](../V1.0/)，本次[复验摘要](baseline.json)单独记录。场景与动作修改分别见 [PlazaImport](../../Assets/Editor/PlazaImport.cs) 和 [NanhuMotion](../../Assets/Scripts/NanhuMotion.cs)。
 
+[后续光影与招手复验](Greeting.md)记录三种天气的背景对照与真人挥手参考。以下记录保留整合时的动作数据。
+
 ## 图书馆背面
 
 [设计单位实景图集](https://www.gooood.cn/library-of-south-lake-campus-of-wuhan-university-of-technology-china-by-architectural-design-and-research-institute-of-scut.htm)中「北广场视角」是朝南看向图书馆的照片。以楼体中轴、平台顶边和广场基座为锚点，北墙没有原先的整行校名，前方低石牌有四字题名。[图书馆报道](https://news.yunnan.cn/system/2026/12/07/034210732.shtml)也将北侧标为博学广场。原片不随项目分发。实景不足以确定石牌精确尺寸、字帖、背面和距离。采用楷体近似，位置与尺度为模型估计。
