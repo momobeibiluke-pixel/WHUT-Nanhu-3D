@@ -13,6 +13,7 @@ public class MotionChecks:MonoBehaviour{
  w=FindFirstObjectByType<NanhuWalk>();cam=w.eye;baked=new Mesh();Time.captureFramerate=60;
  stats=new StreamWriter(Path.Combine(folder,"metrics.csv"));stats.WriteLine("frame,root,foot,top,hair,skirt,wristR,wristL,handHeight,clearance");}
  void Shot(Vector3 from,Vector3 target,float fov,string key,int x=640,int y=720){
+ if(!NanhuWalk.SaveReviewShots)return;
  cam.transform.position=from;cam.transform.LookAt(target);cam.fieldOfView=fov;
  var rt=RenderTexture.GetTemporary(x,y,24);cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
  var img=new Texture2D(x,y,TextureFormat.RGB24,false);img.ReadPixels(new Rect(0,0,x,y),0,0);img.Apply();
@@ -46,7 +47,7 @@ public class MotionChecks:MonoBehaviour{
    cam.fieldOfView=44;
    cam.targetTexture=rt;
    var shown=Read();
-   File.WriteAllBytes(Path.Combine(folder,"silhouette-"+weather+".png"),img.EncodeToPNG());
+   if(NanhuWalk.SaveReviewShots)File.WriteAllBytes(Path.Combine(folder,"silhouette-"+weather+".png"),img.EncodeToPNG());
    w.skin.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
    var empty=Read();
    int count=0,outliers=0,sum=0;

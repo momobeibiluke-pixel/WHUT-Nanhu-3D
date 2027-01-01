@@ -1,3 +1,4 @@
+internal static readonly bool SaveReviewShots=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-nanhuNoShots")<0;
 string mode;
 int weatherTick;
 void PhaseInput(ref Vector3 move, ref bool fast){

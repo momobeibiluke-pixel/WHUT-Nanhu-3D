@@ -29,4 +29,6 @@ Windows 上从仓库根目录执行，将最后一个参数换成本机 Unity 60
 python Tools/verify.py "D:/WHUT-Tools/Unity/Hub/Editor/6000.3.31f1/Editor/Unity.exe"
 ```
 
-脚本复制 Assets、Packages、ProjectSettings 到新的 `Build/verify-*`，先打包原始控制器并运行内置测试，再在副本中加入路线输入和门扇、天气检查。Windows 客户端以 Direct3D 11、1280 × 720 运行。记录中的 1152 × 648 与 1600 × 900 是离屏截图尺寸。复验会比较[基线摘要](baseline.json)，运行结果和截图留在测试副本内。前后比较时按新场景名统一统计，未改动原始场景内容。
+V1.0 当时将结果和截图留在 `Build/verify-*` 内，并比较[当期基线摘要](baseline.json)。前后比较按新场景名统一统计，未改动原始场景内容。Windows 客户端以 Direct3D 11、1280 × 720 运行。记录中的 1152 × 648 与 1600 × 900 是离屏截图尺寸。
+
+当前脚本先打包原始控制器并运行内置测试，再在同一隔离工程内加入路线输入和门扇、天气、动作检查。结束时自动清理工程，按[当前复验说明](../../README.md#windows-自动复验)保留最新报告。

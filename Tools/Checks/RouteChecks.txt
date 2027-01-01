@@ -66,6 +66,7 @@ foreach(int s in new[]{1,-1}){
  Debug.Log("REPLAY35 route count="+trials.Count);
 }
 void Record35(string id,int stage){
+ if(!SaveReviewShots)return;
  var rt=RenderTexture.GetTemporary(1600,900,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,2);
  var old=RenderTexture.active;var output=eye.targetTexture;
  eye.targetTexture=rt;eye.Render();RenderTexture.active=rt;

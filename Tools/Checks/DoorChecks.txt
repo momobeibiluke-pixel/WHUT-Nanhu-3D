@@ -39,6 +39,7 @@ int gTrial=-1,gState,gTick,gHold,gError,gTotal;
   GPlace(++gTrial);
  }
  void GSave(string key){
+  if(!SaveReviewShots)return;
   var rt=RenderTexture.GetTemporary(1600,900,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
   var old=eye.targetTexture;var active=RenderTexture.active;
   eye.targetTexture=rt;eye.Render();RenderTexture.active=rt;

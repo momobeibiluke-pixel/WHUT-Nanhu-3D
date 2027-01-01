@@ -40,7 +40,7 @@ public class MainChecks : MonoBehaviour {
    cam.transform.LookAt(hall.TransformPoint(k==0?new Vector3(0,1.65f,-33):k==1?new Vector3(0,7.61f,-26.84f):new Vector3(0,7.65f,32.61f)));
    cam.fieldOfView=k==0?21.9f:61;
   }
-  if(tick==14||tick==98||tick==179){
+  if(NanhuWalk.SaveReviewShots&&(tick==14||tick==98||tick==179)){
    var rt=RenderTexture.GetTemporary(1600,900,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
    var old=cam.targetTexture;var active=RenderTexture.active;
    cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
